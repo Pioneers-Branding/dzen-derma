@@ -10420,6 +10420,19 @@ html body:where(.dz-hf-layout) #related-services .hf-related-card:hover .hf-rela
     stroke: #FAF9F6 !important;
 }
 
+/* Only "Learn More" is a link; the rest of the card stays draggable */
+html body:where(.dz-hf-layout) #related-services a.hf-related-card__action {
+    align-self: center;
+    text-decoration: none !important;
+    cursor: pointer;
+    -webkit-user-drag: none;
+}
+
+html body:where(.dz-hf-layout) #related-services a.hf-related-card__action:hover span {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
 @media (max-width: 767px) {
     html body:where(.dz-hf-layout) #related-services .hf-related-track {
         gap: 16px;
