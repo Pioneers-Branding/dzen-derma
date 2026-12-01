@@ -1954,6 +1954,13 @@
         }
 
         /* ── Responsive ── */
+        /* Double chin: first bucket fills the left column, other two stack on the right */
+        @media (min-width: 992px) {
+            .pg-buckets-grid--split>.pg-bucket-group:first-child {
+                grid-row: span 2;
+            }
+        }
+
         @media (max-width: 991.98px) {
             .pg-buckets-grid {
                 grid-template-columns: 1fr;
@@ -2165,7 +2172,7 @@
                     <!-- Fat-Related Double Chin -->
                     <article class="service-arch-card">
                         <div class="service-arch-card__media">
-                            <img loading="lazy" decoding="async" src="images/sagging-skin/Jawline-Sagging.webp"
+                            <img loading="lazy" decoding="async" src="images/double-chin/Fat-Related-Double-Chin.webp"
                                 alt="Fat-related fullness beneath the chin" />
                         </div>
                         <div class="service-arch-card__body">
@@ -2178,7 +2185,7 @@
                     <!-- Age-Related Double Chin -->
                     <article class="service-arch-card">
                         <div class="service-arch-card__media">
-                            <img loading="lazy" decoding="async" src="images/sagging-skin/Facial-Skin-Laxity.webp"
+                            <img loading="lazy" decoding="async" src="images/double-chin/Age-Related-Double-Chin.webp"
                                 alt="Age-related looseness beneath the chin" />
                         </div>
                         <div class="service-arch-card__body">
@@ -2191,7 +2198,7 @@
                     <!-- Genetic Double Chin -->
                     <article class="service-arch-card">
                         <div class="service-arch-card__media">
-                            <img loading="lazy" decoding="async" src="images/sagging-skin/Structural-contouring.webp"
+                            <img loading="lazy" decoding="async" src="images/double-chin/Genetic-Double-Chin.webp"
                                 alt="Genetic fullness beneath the chin" />
                         </div>
                         <div class="service-arch-card__body">
@@ -2204,7 +2211,8 @@
                     <!-- Skin Laxity-Related Double Chin -->
                     <article class="service-arch-card">
                         <div class="service-arch-card__media">
-                            <img loading="lazy" decoding="async" src="images/sagging-skin/Neck-Skin-Laxity.webp"
+                            <img loading="lazy" decoding="async"
+                                src="images/double-chin/Skin-Laxity-Related-Double-Chin.webp"
                                 alt="Loose skin beneath the chin and neck" />
                         </div>
                         <div class="service-arch-card__body">
@@ -2217,7 +2225,8 @@
                     <!-- Post-Weight-Loss Double Chin -->
                     <article class="service-arch-card">
                         <div class="service-arch-card__media">
-                            <img loading="lazy" decoding="async" src="images/sagging-skin/Thread-Lifts.webp"
+                            <img loading="lazy" decoding="async"
+                                src="images/double-chin/Post-Weight-Loss-Double-Chin.webp"
                                 alt="Residual fullness beneath the chin after weight loss" />
                         </div>
                         <div class="service-arch-card__body">
@@ -2242,7 +2251,7 @@
                         <img src="logo-header.png" alt="nemonic" class="nemonic-icon" />
                         <div class="nemonic-line"></div>
                     </div>
-                    <h2 class="hf-heading mb-3" id="recommended-title">Recommended Treatments for Double
+                    <h2 class="hf-heading mb-3" id="recommended-title">Treatments for Double
                         Chin</h2>
                     <p class="hf-lead mb-0">
                         Double chins need both fat loss and tightening for the best possible results. The suitable
@@ -2251,45 +2260,8 @@
                     </p>
                 </div>
 
-                <div class="pg-buckets-grid">
-                    <!-- Bucket 1: Fat Reduction &amp; Contouring -->
-                    <div class="pg-bucket-group">
-                        <div class="pg-bucket-header">
-                            <h3 class="pg-bucket-title">Fat Reduction &amp; Contouring</h3>
-                        </div>
-                        <ul class="pg-bucket-list">
-                            <li>
-                                <a href="#t-fat-dissolving">
-                                    <span class="pg-rec__body">
-                                        <span class="pg-rec__tag">Injectable</span>
-                                        <span class="pg-rec__name">Fat-Dissolving Injections</span>
-                                    </span>
-                                    <span class="pg-rec__arrow"><svg width="15" height="15" viewBox="0 0 24 24"
-                                            fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
-                                            stroke-linejoin="round" aria-hidden="true">
-                                            <path d="M7 17 17 7" />
-                                            <path d="M8 7h9v9" />
-                                        </svg></span>
-                                </a>
-                            </li>
-                            <li>
-                                <a href="#t-endolaser">
-                                    <span class="pg-rec__body">
-                                        <span class="pg-rec__tag">Laser</span>
-                                        <span class="pg-rec__name">Endo-Laser</span>
-                                    </span>
-                                    <span class="pg-rec__arrow"><svg width="15" height="15" viewBox="0 0 24 24"
-                                            fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
-                                            stroke-linejoin="round" aria-hidden="true">
-                                            <path d="M7 17 17 7" />
-                                            <path d="M8 7h9v9" />
-                                        </svg></span>
-                                </a>
-                            </li>
-                        </ul>
-                    </div>
-
-                    <!-- Bucket 2: Skin Tightening &amp; Lifting -->
+                <div class="pg-buckets-grid pg-buckets-grid--split">
+                    <!-- Bucket 1 (left column): Skin Tightening &amp; Lifting -->
                     <div class="pg-bucket-group">
                         <div class="pg-bucket-header">
                             <h3 class="pg-bucket-title">Skin Tightening &amp; Lifting</h3>
@@ -2354,7 +2326,44 @@
                         </ul>
                     </div>
 
-                    <!-- Bucket 3: Collagen Remodelling &amp; Skin Quality -->
+                    <!-- Bucket 2 (right, top): Fat Reduction &amp; Contouring -->
+                    <div class="pg-bucket-group">
+                        <div class="pg-bucket-header">
+                            <h3 class="pg-bucket-title">Fat Reduction &amp; Contouring</h3>
+                        </div>
+                        <ul class="pg-bucket-list">
+                            <li>
+                                <a href="#t-fat-dissolving">
+                                    <span class="pg-rec__body">
+                                        <span class="pg-rec__tag">Injectable</span>
+                                        <span class="pg-rec__name">Fat-Dissolving Injections</span>
+                                    </span>
+                                    <span class="pg-rec__arrow"><svg width="15" height="15" viewBox="0 0 24 24"
+                                            fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                                            stroke-linejoin="round" aria-hidden="true">
+                                            <path d="M7 17 17 7" />
+                                            <path d="M8 7h9v9" />
+                                        </svg></span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#t-endolaser">
+                                    <span class="pg-rec__body">
+                                        <span class="pg-rec__tag">Laser</span>
+                                        <span class="pg-rec__name">Endo-Laser</span>
+                                    </span>
+                                    <span class="pg-rec__arrow"><svg width="15" height="15" viewBox="0 0 24 24"
+                                            fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                                            stroke-linejoin="round" aria-hidden="true">
+                                            <path d="M7 17 17 7" />
+                                            <path d="M8 7h9v9" />
+                                        </svg></span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Bucket 3 (right, bottom): Collagen Remodelling &amp; Skin Quality -->
                     <div class="pg-bucket-group">
                         <div class="pg-bucket-header">
                             <h3 class="pg-bucket-title">Collagen Remodelling &amp; Skin Quality</h3>
@@ -2417,7 +2426,7 @@
                         <!-- 1. Fat-Dissolving Injections -->
                         <article class="dz-treatment-card" id="t-fat-dissolving">
                             <div class="dz-card-media">
-                                <img src="images/sagging-skin/Skin-Boosters.webp"
+                                <img src="images/double-chin/Fat-Dissolving-Injections.webp"
                                     alt="Fat-Dissolving Injections treatment" class="dz-card-img" loading="lazy" />
                             </div>
                             <div class="dz-card-body">
@@ -2447,7 +2456,7 @@
                         <!-- 2. EndoLaser -->
                         <article class="dz-treatment-card" id="t-endolaser">
                             <div class="dz-card-media">
-                                <img src="images/sagging-skin/Endo-Laser-skin-Tightening.webp" alt="EndoLaser treatment"
+                                <img src="images/double-chin/Endo-Laser.webp" alt="EndoLaser treatment"
                                     class="dz-card-img" loading="lazy" />
                             </div>
                             <div class="dz-card-body">
@@ -2478,7 +2487,7 @@
                         <!-- 3. Advanced Ultrasound Tightening (RIFU) -->
                         <article class="dz-treatment-card" id="t-rifu">
                             <div class="dz-card-media">
-                                <img src="images/sagging-skin/RIFU.webp"
+                                <img src="images/double-chin/Advanced-Ultrasound-Tightening.webp"
                                     alt="Advanced Ultrasound Tightening (RIFU) treatment" class="dz-card-img"
                                     loading="lazy" />
                             </div>
@@ -2509,8 +2518,8 @@
                         <!-- 4. RF Skin Firming -->
                         <article class="dz-treatment-card" id="t-rf-firming">
                             <div class="dz-card-media">
-                                <img src="images/sagging-skin/Collagen-Biostimulators.webp"
-                                    alt="RF Skin Firming treatment" class="dz-card-img" loading="lazy" />
+                                <img src="images/double-chin/RF-Skin-Firming.webp" alt="RF Skin Firming treatment"
+                                    class="dz-card-img" loading="lazy" />
                             </div>
                             <div class="dz-card-body">
                                 <div class="dz-card-main">
@@ -2539,7 +2548,7 @@
                         <!-- 5. Neuromodulator injections (Nefertiti Lift) -->
                         <article class="dz-treatment-card" id="t-nefertiti">
                             <div class="dz-card-media">
-                                <img src="images/sagging-skin/Neuromodulators.webp"
+                                <img src="images/double-chin/Nefertiti-Lift.webp"
                                     alt="Neuromodulator injections (Nefertiti Lift) treatment" class="dz-card-img"
                                     loading="lazy" />
                             </div>
@@ -2570,7 +2579,7 @@
                         <!-- 6. RF Microneedling (MNRF) -->
                         <article class="dz-treatment-card" id="t-mnrf">
                             <div class="dz-card-media">
-                                <img src="images/sagging-skin/RF-Collagen-Remodelling.webp"
+                                <img src="images/double-chin/RF-Microneedling.webp"
                                     alt="RF Microneedling (MNRF) treatment" class="dz-card-img" loading="lazy" />
                             </div>
                             <div class="dz-card-body">
