@@ -275,6 +275,72 @@
             width: 100%;
         }
 
+        /* ── Mobile: compact horizontal list cards (image left, title + meta right) ── */
+        @media (max-width: 640px) {
+            .blog-card-grid-custom {
+                gap: 16px;
+            }
+
+            .blog-card-inner {
+                flex-direction: row;
+                align-items: stretch;
+                border-radius: 16px;
+                border-color: rgba(196, 146, 74, 0.12);
+                box-shadow: 0 8px 24px rgba(43, 26, 18, 0.06);
+                min-height: 132px;
+            }
+
+            .blog-card-inner:hover {
+                transform: none;
+            }
+
+            .blog-card-img-holder {
+                flex: 0 0 40%;
+                max-width: 40%;
+                padding-top: 0;
+            }
+
+            .blog-card-body-custom {
+                padding: 16px 16px 16px 18px;
+                justify-content: center;
+                min-width: 0;
+            }
+
+            .blog-title-custom {
+                order: 1;
+                font-size: 17px;
+                font-weight: 600;
+                line-height: 1.35;
+                margin-bottom: 8px;
+                display: -webkit-box;
+                -webkit-line-clamp: 2;
+                line-clamp: 2;
+                -webkit-box-orient: vertical;
+                overflow: hidden;
+            }
+
+            .blog-meta-custom {
+                order: 2;
+                margin-bottom: 0;
+                gap: 6px;
+                font-size: 12.5px;
+                font-weight: 400;
+                letter-spacing: 0;
+                text-transform: none;
+                color: #9A8A80;
+                flex-wrap: wrap;
+            }
+
+            .blog-meta-custom span:first-child {
+                color: #8B5E3C;
+            }
+
+            .blog-excerpt-custom,
+            .blog-card-inner .blog-card-link {
+                display: none !important;
+            }
+        }
+
         /* ── Category Filter Bar ── */
         .blog-filter-bar {
             display: flex;

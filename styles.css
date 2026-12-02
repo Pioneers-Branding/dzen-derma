@@ -747,7 +747,7 @@ body {
    ========================================================= */
 .about-v2 {
     position: relative;
-    padding: clamp(50px, 5vw, 80px) 0;
+    padding: 35px 0px 40px;
     background: linear-gradient(to top, #F4EFE8, #FDF8F3);
 
 }
@@ -1469,7 +1469,7 @@ html body #brand-philosophy .nemonic-icon {
    ========================================================= */
 .doctors-v2 {
     position: relative;
-    padding: 32px 0 clamp(75px, 8vw, 105px) 0;
+    padding: 32px 0 clamp(75px, 8vw, 85px) 0;
     background: linear-gradient(to top, #F4EFE8, #FDF8F3) !important;
 }
 
@@ -1880,7 +1880,7 @@ html body #brand-philosophy .nemonic-icon {
 
 .service-arch-section {
     position: relative;
-    padding: 37px 0px clamp(32px, 3.5vw, 50px);
+    padding: 50px 0px clamp(32px, 3.5vw, 50px);
     background: #FAF9F6;
     color: #2B1A12;
 }
@@ -6016,7 +6016,7 @@ html body .embossed-tagline {
 .trainer-v3-section {
     position: relative;
     background: linear-gradient(to top, #F4EFE8, #FDF8F3);
-    padding: clamp(50px, 5vw, 80px) 0 clamp(50px, 6vw, 90px);
+    padding: 50px 0px;
     overflow: hidden;
 }
 
@@ -16195,6 +16195,7 @@ html:root body .thankyou-eyebrow {
     font-size: 13px !important;
     font-weight: 700 !important;
 }
+
 /* Recommended Treatments: brand mark in front of each treatment name */
 .pg-bucket-list .pg-rec__icon {
     width: 14px;
