@@ -16211,6 +16211,32 @@ html:root body .thankyou-eyebrow {
 .pg-bucket-list a:hover .pg-rec__icon {
     transform: rotate(45deg);
 }
+
+/* Recommended Treatments: curved fading side lines framing every bucket */
+html body:where(.dz-concern-page) #recommended .pg-bucket-group {
+    position: relative;
+    padding: clamp(18px, 2.2vw, 24px) clamp(18px, 2.4vw, 26px);
+    border-radius: 22px;
+    text-align: center;
+}
+
+html body:where(.dz-concern-page) #recommended .pg-bucket-group::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    border: 1px solid rgba(232, 201, 154, 0.7);
+    -webkit-mask-image:
+        linear-gradient(90deg, #000 0%, rgba(0, 0, 0, 0.4) 14px, transparent 38px, transparent calc(100% - 38px), rgba(0, 0, 0, 0.4) calc(100% - 14px), #000 100%),
+        linear-gradient(180deg, rgba(0, 0, 0, 0.18) 0%, #000 22%, #000 78%, rgba(0, 0, 0, 0.18) 100%);
+    -webkit-mask-composite: source-in;
+    mask-image:
+        linear-gradient(90deg, #000 0%, rgba(0, 0, 0, 0.4) 14px, transparent 38px, transparent calc(100% - 38px), rgba(0, 0, 0, 0.4) calc(100% - 14px), #000 100%),
+        linear-gradient(180deg, rgba(0, 0, 0, 0.18) 0%, #000 22%, #000 78%, rgba(0, 0, 0, 0.18) 100%);
+    mask-composite: intersect;
+    pointer-events: none;
+    z-index: 1;
+}
 /* =========================================================
    UNDERSTANDING THE TREATMENTS: arch cards in the brand browns
    (overrides the per-page horizontal card styles)
