@@ -9711,7 +9711,7 @@ html body:where(.dz-hf-layout) .hf-why-section .hf-eyebrow {
     :where(.dz-hf-layout) .hf-why-minimal-grid {
         display: grid;
         grid-template-columns: 1fr;
-        gap: 25px;
+        gap: 33px;
         margin-top: 20px;
         padding: 0 16px;
         max-width: 640px;
@@ -16237,6 +16237,7 @@ html body:where(.dz-concern-page) #recommended .pg-bucket-group::before {
     pointer-events: none;
     z-index: 1;
 }
+
 /* =========================================================
    UNDERSTANDING THE TREATMENTS: arch cards in the brand browns
    (overrides the per-page horizontal card styles)
