@@ -13269,6 +13269,12 @@ html body:where(.dz-page-prebridal) .pb-plan--dark .pb-plan__best b {
     background-size: 480px 480px;
 }
 
+/* Deeper warm-brown gradient only for Recommended Treatments & Why D'Zen on concern pages */
+html body:where(.dz-concern-page) #recommended.hf-why-section,
+html body:where(.dz-concern-page) #why-dzen.hf-why-section {
+    background: linear-gradient(35deg, #4b2b20 0%, #783b10 100%) !important;
+}
+
 :where(.dz-concern-page) #overview {
     background: linear-gradient(to top, #F4EFE8, #FDF8F3);
     padding: 30px 0 50px !important;
