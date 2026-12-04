@@ -1361,7 +1361,7 @@
                 -webkit-overflow-scrolling: touch;
                 scrollbar-width: none;
                 gap: 16px !important;
-                padding: 10px 20px 10px !important;
+                padding: 0px 20px 10px !important;
                 margin-left: -16px !important;
                 margin-right: -16px !important;
                 width: calc(100% + 32px) !important;
@@ -1829,8 +1829,12 @@
             background: #F7F2EB !important;
             border: 1px solid rgba(43, 26, 18, 0.10) !important;
             border-radius: 28px !important;
-            box-shadow: 0 14px 40px rgba(43, 26, 18, 0.14), inset 0 0 0 1px rgba(255, 255, 255, 0.6) !important;
+            box-shadow: none !important;
             -webkit-mask-image: none !important;
+        }
+
+        html body.dz-page-pigmentation #video-showcase .hf-vcard.hf-vcard--short:hover {
+            box-shadow: none !important;
         }
 
         html body.dz-page-pigmentation #video-showcase .hf-vcard.hf-vcard--short .hf-vcard__poster {
@@ -2860,8 +2864,8 @@
                         data-title="Under-Eye Care at D&rsquo;Zen Derma"
                         data-video="https://www.youtube-nocookie.com/embed/51PvTtcbcvo"
                         data-external="https://www.youtube.com/shorts/51PvTtcbcvo">
-                        <img src="https://i.ytimg.com/vi/51PvTtcbcvo/oar2.jpg"
-                            alt="Under-Eye Care at D&rsquo;Zen Derma" class="hf-vcard__poster" loading="lazy" />
+                        <img src="https://i.ytimg.com/vi/51PvTtcbcvo/oar2.jpg" alt="Under-Eye Care at D&rsquo;Zen Derma"
+                            class="hf-vcard__poster" loading="lazy" />
                         <div class="hf-vcard__play-wrap">
                             <span class="hf-vcard__play" aria-hidden="true">
                                 <svg viewBox="0 0 24 24" fill="currentColor">
