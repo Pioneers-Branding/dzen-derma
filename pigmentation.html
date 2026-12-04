@@ -1822,12 +1822,22 @@
             padding-bottom: 0 !important;
         }
 
-        /* Desktop: keep each Short at the same compact size as a single video, centred as a row */
-        @media (min-width: 992px) {
-            html body.dz-page-pigmentation #video-showcase .hf-video-grid:not(.is-single) {
-                grid-template-columns: repeat(3, minmax(0, 300px)) !important;
-                justify-content: center !important;
-            }
+        /* Framed Shorts: a broad cream border around each video, like a polaroid-style frame */
+        html body.dz-page-pigmentation #video-showcase .hf-vcard.hf-vcard--short {
+            --dz-frame: 12px;
+            padding: var(--dz-frame) !important;
+            background: #F7F2EB !important;
+            border: 1px solid rgba(43, 26, 18, 0.10) !important;
+            border-radius: 28px !important;
+            box-shadow: 0 14px 40px rgba(43, 26, 18, 0.14), inset 0 0 0 1px rgba(255, 255, 255, 0.6) !important;
+            -webkit-mask-image: none !important;
+        }
+
+        html body.dz-page-pigmentation #video-showcase .hf-vcard.hf-vcard--short .hf-vcard__poster {
+            inset: var(--dz-frame) !important;
+            width: calc(100% - var(--dz-frame) * 2) !important;
+            height: calc(100% - var(--dz-frame) * 2) !important;
+            border-radius: 18px !important;
         }
 
         /* Related concerns */
