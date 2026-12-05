@@ -212,6 +212,38 @@
             overflow: hidden !important;
         }
 
+        /* ── Same framed look as the Clinical Videos Shorts: broad cream border,
+           hairline edge, rounded inner video, no shadow or glow ── */
+        html body.dz-page-pigmentation #overview .sig-arch-glow {
+            display: none !important;
+        }
+
+        html body.dz-page-pigmentation #overview .sig-oval-frame.sig-oval-frame--video {
+            --dz-frame: 12px;
+            padding: var(--dz-frame) !important;
+            background: #F7F2EB !important;
+            border: 1px solid rgba(43, 26, 18, 0.10) !important;
+            border-radius: 28px !important;
+            box-shadow: none !important;
+        }
+
+        html body.dz-page-pigmentation #overview .sig-oval-frame--video .pg-video-facade {
+            inset: var(--dz-frame);
+            width: calc(100% - var(--dz-frame) * 2);
+            height: calc(100% - var(--dz-frame) * 2);
+            border-radius: 18px;
+            overflow: hidden;
+        }
+
+        /* Player after click: inset to the frame, top 64px still clipped off, same rounded corners */
+        html body.dz-page-pigmentation #overview .sig-oval-frame--video iframe {
+            left: var(--dz-frame);
+            top: calc(var(--dz-frame) - 64px);
+            width: calc(100% - var(--dz-frame) * 2);
+            height: calc(100% - var(--dz-frame) * 2 + 64px);
+            clip-path: inset(64px 0 0 0 round 18px);
+        }
+
         /* Player is pushed up so YouTube's title bar + channel logo sit outside the frame */
         .sig-oval-frame--video iframe {
             position: absolute;
