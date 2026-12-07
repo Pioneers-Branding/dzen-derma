@@ -212,6 +212,38 @@
             overflow: hidden !important;
         }
 
+        /* ── Same framed look as the Clinical Videos Shorts: broad cream border,
+           hairline edge, rounded inner video, no shadow or glow ── */
+        html body.dz-page-pigmentation #overview .sig-arch-glow {
+            display: none !important;
+        }
+
+        html body.dz-page-pigmentation #overview .sig-oval-frame.sig-oval-frame--video {
+            --dz-frame: 12px;
+            padding: var(--dz-frame) !important;
+            background: #F7F2EB !important;
+            border: 1px solid rgba(43, 26, 18, 0.10) !important;
+            border-radius: 28px !important;
+            box-shadow: none !important;
+        }
+
+        html body.dz-page-pigmentation #overview .sig-oval-frame--video .pg-video-facade {
+            inset: var(--dz-frame);
+            width: calc(100% - var(--dz-frame) * 2);
+            height: calc(100% - var(--dz-frame) * 2);
+            border-radius: 18px;
+            overflow: hidden;
+        }
+
+        /* Player after click: inset to the frame, top 64px still clipped off, same rounded corners */
+        html body.dz-page-pigmentation #overview .sig-oval-frame--video iframe {
+            left: var(--dz-frame);
+            top: calc(var(--dz-frame) - 64px);
+            width: calc(100% - var(--dz-frame) * 2);
+            height: calc(100% - var(--dz-frame) * 2 + 64px);
+            clip-path: inset(64px 0 0 0 round 18px);
+        }
+
         /* Player is pushed up so YouTube's title bar + channel logo sit outside the frame */
         .sig-oval-frame--video iframe {
             position: absolute;
@@ -1782,6 +1814,89 @@
             padding-bottom: 0 !important;
         }
 
+        /* Desktop: horizontal slider showing 3 full Shorts + 20% of the 4th peeking.
+           Drag with the mouse, use the wheel or a trackpad to move through the row. */
+        @media (min-width: 992px) {
+            html body.dz-page-pigmentation #video-showcase .hf-video-grid {
+                --dz-vgap: 24px;
+                display: flex !important;
+                flex-direction: row !important;
+                flex-wrap: nowrap !important;
+                justify-content: flex-start !important;
+                align-items: stretch !important;
+                gap: var(--dz-vgap) !important;
+                overflow-x: auto !important;
+                overflow-y: hidden !important;
+                scroll-snap-type: x mandatory !important;
+                scroll-behavior: smooth;
+                -webkit-overflow-scrolling: touch;
+                scrollbar-width: none;
+                padding: 0 0 10px !important;
+            }
+
+            html body.dz-page-pigmentation #video-showcase .hf-video-grid::-webkit-scrollbar {
+                display: none !important;
+            }
+
+            html body.dz-page-pigmentation #video-showcase .hf-video-grid.is-single {
+                justify-content: center !important;
+            }
+
+            html body.dz-page-pigmentation #video-showcase .hf-vcard.hf-vcard--short {
+                /* 3 cards + 3 gaps + 0.2 of a card = full width */
+                flex: 0 0 calc((100% - var(--dz-vgap) * 3) / 3.2) !important;
+                max-width: none !important;
+                scroll-snap-align: start !important;
+            }
+
+            html body.dz-page-pigmentation #video-showcase .hf-video-grid.ba-can-drag {
+                cursor: grab;
+            }
+        }
+
+        html body.dz-page-pigmentation #video-showcase .hf-video-grid.is-dragging,
+        html body.dz-page-pigmentation #video-showcase .hf-video-grid.is-gliding {
+            scroll-snap-type: none !important;
+            scroll-behavior: auto !important;
+        }
+
+        html body.dz-page-pigmentation #video-showcase .hf-video-grid.is-dragging {
+            cursor: grabbing !important;
+        }
+
+        html body.dz-page-pigmentation #video-showcase .hf-video-grid.is-dragging .hf-vcard {
+            pointer-events: none;
+        }
+
+        @media (max-width: 991.98px) {
+            html body.dz-page-pigmentation #video-showcase .hf-vcard.hf-vcard--short {
+                flex: 0 0 clamp(210px, 62vw, 260px) !important;
+            }
+        }
+
+        /* Framed Shorts: a broad cream border around each video, like a polaroid-style frame */
+        html body.dz-page-pigmentation #video-showcase .hf-vcard.hf-vcard--short {
+            --dz-frame: 12px;
+            padding: var(--dz-frame) !important;
+            background: #F7F2EB !important;
+            border: 1px solid rgba(43, 26, 18, 0.10) !important;
+            border-radius: 28px !important;
+            box-shadow: none !important;
+            -webkit-mask-image: none !important;
+        }
+
+        html body.dz-page-pigmentation #video-showcase .hf-vcard.hf-vcard--short:hover {
+            box-shadow: none !important;
+        }
+
+        html body.dz-page-pigmentation #video-showcase .hf-vcard.hf-vcard--short .hf-vcard__poster {
+            inset: var(--dz-frame) !important;
+            width: calc(100% - var(--dz-frame) * 2) !important;
+            height: calc(100% - var(--dz-frame) * 2) !important;
+            border-radius: 18px !important;
+        }
+
+
         /* ── Related Concerns Section (Horizontal Scroll like laser-hair-removal.html) ── */
         html body #related-services.hf-related-section {
             position: relative;
@@ -2955,17 +3070,80 @@
                     </div>
                 </div>
 
-                <!-- Video cards -->
-                <div class="hf-video-grid is-single">
+                <!-- Video cards: five YouTube Shorts (swap the id in data-video, data-external
+                     and the poster to show a different Short) -->
+                <div class="hf-video-grid">
 
-                    <!-- Pigmentation YouTube Short (swap the id 2vbew720tLo
-                         in data-video, data-external and the poster to show a different Short) -->
                     <article class="hf-vcard hf-vcard--short" data-type="youtube" data-format="short"
-                        data-title="Under-Eye Care at D&rsquo;Zen Derma"
-                        data-video="https://www.youtube-nocookie.com/embed/OEtxp92ZwYE"
-                        data-external="https://www.youtube.com/shorts/OEtxp92ZwYE">
-                        <img src="images/under-eye-darkness/under-eye-darkness-video-1.webp"
-                            alt="Under-Eye Care at D&rsquo;Zen Derma" class="hf-vcard__poster" loading="lazy" />
+                        data-title="Honest, Client-First Care at D&rsquo;Zen Derma"
+                        data-video="https://www.youtube-nocookie.com/embed/VhTDjnAEGkA"
+                        data-external="https://www.youtube.com/shorts/VhTDjnAEGkA">
+                        <img src="https://i.ytimg.com/vi/VhTDjnAEGkA/oar2.jpg" alt="Honest, Client-First Care at D&rsquo;Zen Derma"
+                            class="hf-vcard__poster" loading="lazy" />
+                        <div class="hf-vcard__play-wrap">
+                            <span class="hf-vcard__play" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="currentColor">
+                                    <path
+                                        d="M8 5.14v13.72a1 1 0 0 0 1.5.86l11-6.86a1 1 0 0 0 0-1.72l-11-6.86A1 1 0 0 0 8 5.14z" />
+                                </svg>
+                            </span>
+                        </div>
+                    </article>
+
+                    <article class="hf-vcard hf-vcard--short" data-type="youtube" data-format="short"
+                        data-title="Regen X Laser Resurfacing at D&rsquo;Zen Derma"
+                        data-video="https://www.youtube-nocookie.com/embed/qI6-nC9Dw10"
+                        data-external="https://www.youtube.com/shorts/qI6-nC9Dw10">
+                        <img src="https://i.ytimg.com/vi/qI6-nC9Dw10/oar2.jpg" alt="Regen X Laser Resurfacing at D&rsquo;Zen Derma"
+                            class="hf-vcard__poster" loading="lazy" />
+                        <div class="hf-vcard__play-wrap">
+                            <span class="hf-vcard__play" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="currentColor">
+                                    <path
+                                        d="M8 5.14v13.72a1 1 0 0 0 1.5.86l11-6.86a1 1 0 0 0 0-1.72l-11-6.86A1 1 0 0 0 8 5.14z" />
+                                </svg>
+                            </span>
+                        </div>
+                    </article>
+
+                    <article class="hf-vcard hf-vcard--short" data-type="youtube" data-format="short"
+                        data-title="Preventive Anti-Ageing at D&rsquo;Zen Derma"
+                        data-video="https://www.youtube-nocookie.com/embed/SjmoFlLNcIo"
+                        data-external="https://www.youtube.com/shorts/SjmoFlLNcIo">
+                        <img src="https://i.ytimg.com/vi/SjmoFlLNcIo/oar2.jpg" alt="Preventive Anti-Ageing at D&rsquo;Zen Derma"
+                            class="hf-vcard__poster" loading="lazy" />
+                        <div class="hf-vcard__play-wrap">
+                            <span class="hf-vcard__play" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="currentColor">
+                                    <path
+                                        d="M8 5.14v13.72a1 1 0 0 0 1.5.86l11-6.86a1 1 0 0 0 0-1.72l-11-6.86A1 1 0 0 0 8 5.14z" />
+                                </svg>
+                            </span>
+                        </div>
+                    </article>
+
+                    <article class="hf-vcard hf-vcard--short" data-type="youtube" data-format="short"
+                        data-title="Questions to Ask Before Injectables at D&rsquo;Zen Derma"
+                        data-video="https://www.youtube-nocookie.com/embed/IiCUZ6JLj1s"
+                        data-external="https://www.youtube.com/shorts/IiCUZ6JLj1s">
+                        <img src="https://i.ytimg.com/vi/IiCUZ6JLj1s/oar2.jpg" alt="Questions to Ask Before Injectables at D&rsquo;Zen Derma"
+                            class="hf-vcard__poster" loading="lazy" />
+                        <div class="hf-vcard__play-wrap">
+                            <span class="hf-vcard__play" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="currentColor">
+                                    <path
+                                        d="M8 5.14v13.72a1 1 0 0 0 1.5.86l11-6.86a1 1 0 0 0 0-1.72l-11-6.86A1 1 0 0 0 8 5.14z" />
+                                </svg>
+                            </span>
+                        </div>
+                    </article>
+
+                    <article class="hf-vcard hf-vcard--short" data-type="youtube" data-format="short"
+                        data-title="Botox Masseter Jawline Slimming at D&rsquo;Zen Derma"
+                        data-video="https://www.youtube-nocookie.com/embed/SqrMhnt6N8c"
+                        data-external="https://www.youtube.com/shorts/SqrMhnt6N8c">
+                        <img src="https://i.ytimg.com/vi/SqrMhnt6N8c/oar2.jpg" alt="Botox Masseter Jawline Slimming at D&rsquo;Zen Derma"
+                            class="hf-vcard__poster" loading="lazy" />
                         <div class="hf-vcard__play-wrap">
                             <span class="hf-vcard__play" aria-hidden="true">
                                 <svg viewBox="0 0 24 24" fill="currentColor">
@@ -4172,7 +4350,7 @@
             }
 
             function initAll() {
-                document.querySelectorAll('#before-after .rg-gallery-grid').forEach(initBeforeAfterDrag);
+                document.querySelectorAll('#before-after .rg-gallery-grid, #video-showcase .hf-video-grid').forEach(initBeforeAfterDrag);
             }
 
             if (document.readyState === 'loading') {
