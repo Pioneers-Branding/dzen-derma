@@ -356,10 +356,22 @@
             font-family: 'Playfair Display', Georgia, serif;
             font-style: italic;
             font-weight: 400;
-            font-size: clamp(22px, 2.4vw, 30px);
+            font-size: 23px;
             color: #2B1A12;
             margin: 0;
             white-space: nowrap;
+        }
+
+        /* Site-wide heading scale: 23px mobile, 30px from 768px up */
+        .blog-section-title {
+            font-size: 23px;
+        }
+
+        @media (min-width: 768px) {
+            .blog-filter-title,
+            .blog-section-title {
+                font-size: 30px;
+            }
         }
 
         @media (max-width: 991.98px) {
@@ -491,8 +503,8 @@
                         style="font-family: 'Inter', system-ui, sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 2.6px; color: #8B4513;">
                         EDITOR'S PICK
                     </span>
-                    <h2
-                        style="font-family: 'Playfair Display', Georgia, serif; font-style: italic; font-weight: 400; font-size: clamp(24px, 3vw, 36px); color: #2B1A12; margin: 0;">
+                    <h2 class="blog-section-title"
+                        style="font-family: 'Playfair Display', Georgia, serif; font-style: italic; font-weight: 400; color: #2B1A12; margin: 0;">
                         Featured Perspective
                     </h2>
                 </div>

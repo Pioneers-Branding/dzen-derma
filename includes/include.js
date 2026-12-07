@@ -139,7 +139,7 @@
                         </div>
                         <div class="footer-contact-item">
                             <span class="footer-contact-label">Delhi Clinic</span>
-                            <span class="footer-contact-value">Vikram Vihar, Lajpat Nagar 4, New Delhi</span>
+                            <span class="footer-contact-value">Lajpat Nagar 4, New Delhi</span>
                         </div>
                         <div class="footer-contact-item">
                             <span class="footer-contact-label">Phone &amp; WhatsApp</span>

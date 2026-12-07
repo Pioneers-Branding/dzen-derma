@@ -123,10 +123,17 @@
             font-family: 'Playfair Display', Georgia, serif;
             font-style: italic;
             font-weight: 400;
-            font-size: clamp(28px, 3.5vw, 42px);
+            font-size: 23px;
             color: #2B1A12;
             line-height: 1.25;
             margin-bottom: 16px;
+        }
+
+        /* Site-wide heading scale: 23px mobile, 30px from 768px up */
+        @media (min-width: 768px) {
+            .thankyou-title {
+                font-size: 30px;
+            }
         }
 
         .thankyou-lead {

@@ -169,6 +169,23 @@
         }
 
         /* ── Featured Cover Banner ── */
+        /* Subtitle (second half of the post title) + nemonic, shown under the cover image */
+        .dz-post-subtitle {
+            max-width: 860px;
+            margin: clamp(22px, 3vw, 32px) auto 0;
+            text-align: center;
+        }
+
+        .dz-post-subtitle__text {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-style: italic;
+            font-weight: 400;
+            color: #4B2B20;
+            font-size: 23px;
+            line-height: 1.3;
+            margin: 0;
+        }
+
         .dz-post-cover-wrap {
             max-width: 960px;
             margin: clamp(24px, 3vw, 38px) auto 0;
@@ -291,9 +308,9 @@
 
         .dz-post-meta-row {
             display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            gap: 10px;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 8px;
             font-family: 'Inter', system-ui, sans-serif;
             font-size: 13.5px;
             color: #5C4A3A;
@@ -314,6 +331,12 @@
 
         .dz-meta-dot {
             color: rgba(92, 74, 58, 0.45);
+        }
+
+        .dz-post-meta-line {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
         }
 
         .dz-reviewed-bar {
@@ -391,12 +414,20 @@
 
         .dz-post-h2 {
             font-family: 'Playfair Display', Georgia, serif;
-            font-size: clamp(25px, 2.6vw, 32px);
-            font-weight: 500;
+            font-size: 23px;  /* mobile; 30px from 768px up, see media rule below */
+            font-weight: 400;
             font-style: normal;
             line-height: 1.28;
             color: #2B1A12;
             margin: 0 0 18px;
+        }
+
+        /* Match the site-wide heading sizes: 23px mobile, 30px tablet/laptop/desktop */
+        @media (min-width: 768px) {
+            .dz-post-h2,
+            .dz-post-subtitle__text {
+                font-size: 30px;
+            }
         }
 
         .dz-post-h2 .scribble {
@@ -463,7 +494,7 @@
         .dz-factor-title {
             font-family: 'Playfair Display', Georgia, serif;
             font-size: 20px;
-            font-weight: 500;
+            font-weight: 400;
             font-style: normal;
             line-height: 1.3;
             color: #2B1A12;
@@ -601,7 +632,7 @@
             list-style: none;
             font-family: 'Playfair Display', Georgia, serif;
             font-size: 18px;
-            font-weight: 500;
+            font-weight: 400;
             color: #2B1A12;
         }
 
@@ -694,7 +725,7 @@
             <div class="container hf-hero-container position-relative" style="z-index: 2;">
                 <h1 class="page-title mb-0 hf-hero-title"
                     style="font-family: 'Playfair Display', Georgia, serif !important; font-style: italic !important; font-weight: 400 !important; color: #FAF9F6 !important; -webkit-text-fill-color: #FAF9F6 !important; font-size: clamp(22px, 3.6vw, 44px) !important; margin: 0 auto !important; text-align: center !important; max-width: 860px; line-height: 1.24; text-shadow: 0 2px 24px rgba(0, 0, 0, 0.35);">
-                    Beauty Beyond the Surface: Understanding the Skin&ndash;Gut Connection
+                    Beauty Beyond the Surface
                 </h1>
                 <div class="nemonic-separator mt-3 mb-0">
                     <div class="nemonic-line" style="background-color: rgba(255, 255, 255, 0.4);"></div>
@@ -722,6 +753,10 @@
                             alt="Beauty Beyond the Surface: Understanding the Skin–Gut Connection at D'Zen Derma"
                             loading="eager" />
                     </figure>
+
+                <div class="dz-post-subtitle">
+                    <h2 class="dz-post-subtitle__text">Understanding the Skin&ndash;Gut Connection</h2>
+                </div>
                 </div>
             </div>
         </section>
@@ -752,10 +787,11 @@
                         <header class="dz-post-meta-header">
                             <div class="dz-post-meta-row">
                                 <span class="dz-meta-pill">Integrative Wellness</span>
-                                <span class="dz-meta-dot" aria-hidden="true">&bull;</span>
-                                <span>04 Dec 2026</span>
-                                <span class="dz-meta-dot" aria-hidden="true">&bull;</span>
-                                <span>3 min read</span>
+                                <span class="dz-post-meta-line">
+                                    <span>04 Dec 2026</span>
+                                    <span class="dz-meta-dot" aria-hidden="true">&bull;</span>
+                                    <span>3 min read</span>
+                                </span>
                             </div>
 
                             <div class="dz-reviewed-bar">
