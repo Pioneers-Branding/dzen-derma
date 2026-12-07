@@ -4138,14 +4138,18 @@
                     scrollStart = track.scrollLeft;
                     lastTime = performance.now();
                     velocity = 0;
-                    track.classList.add('is-dragging');
+                    // drag mode starts only after real movement (see mousemove), so a plain
+                    // click still reaches the card and opens the video / lightbox
                     e.preventDefault();
                 });
 
                 window.addEventListener('mousemove', function (e) {
                     if (!isDown) return;
                     var walk = e.pageX - startX;
-                    if (Math.abs(walk) > 5) hasDragged = true;
+                    if (Math.abs(walk) > 5 && !hasDragged) {
+                        hasDragged = true;
+                        track.classList.add('is-dragging');
+                    }
                     track.scrollLeft = scrollStart - walk;
 
                     var now = performance.now();
