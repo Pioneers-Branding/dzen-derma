@@ -287,6 +287,33 @@
             margin-top: 10px !important;
         }
 
+        /* Hero: one fixed video behind all slides; only the text layer changes */
+        html body .hero.hero-boxed .hero-bg--fixed {
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+        }
+
+        html body .hero.hero-boxed .hero-bg--fixed video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        html body .hero.hero-boxed>.hero-overlay {
+            z-index: 2;
+        }
+
+        html body .hero.hero-boxed .hero-slider {
+            z-index: 3;
+        }
+
+        /* Slides are text-only now, so they must not paint over the video */
+        html body .hero.hero-boxed .hero-slide {
+            background: transparent;
+        }
+
         /* Hero slides 2, 3, 4: Keep title and subline on a single line across all viewports */
         html body .hero-slide:nth-child(n+2) .hero-title {
             white-space: nowrap !important;
@@ -326,52 +353,38 @@
     <main>
         <div class="hero-wrapper" style="background-color: #FDF8F3; display: flow-root;">
             <section class="hero hero-boxed">
+                <!-- One video behind every slide. It sits outside .hero-slider so it keeps
+                     playing while only the text fades/slides between the four messages.
+                     muted + playsinline are both required or mobile Safari and Chrome
+                     refuse to autoplay; the poster shows until the first frame paints. -->
+                <div class="hero-bg hero-bg--fixed">
+                    <video autoplay muted loop playsinline preload="auto" poster="photos/hero-poster.webp">
+                        <source src="photos/hero-new-video.mp4" type="video/mp4" media="(max-width: 767px)">
+                        <source src="photos/hero-new-video.mp4" type="video/mp4">
+                    </video>
+                </div>
+                <div class="hero-overlay"></div>
+
                 <div class="hero-slider">
                     <div class="hero-slide active">
-                        <div class="hero-bg">
-                            <!-- muted + playsinline are both required or mobile Safari and
-                                 Chrome refuse to autoplay. The Unsplash still this replaced
-                                 is now the poster, so the slide looks right before the first
-                                 frame paints and if autoplay is blocked. -->
-                            <video autoplay muted loop playsinline preload="auto" poster="photos/hero-poster.webp">
-                                <source src="photos/hero-video-720.mp4" type="video/mp4" media="(max-width: 767px)">
-                                <source src="photos/hero-video-1080.mp4" type="video/mp4">
-                            </video>
-                        </div>
-                        <div class="hero-overlay"></div>
                         <div class="hero-content">
                             <h1 class="hero-title"><span class="hero-title__lead">True Beauty defined by</span> <span
                                     class="hero-title__word">'Balance'</span></h1>
                         </div>
                     </div>
                     <div class="hero-slide">
-                        <div class="hero-bg">
-                            <img src="https://images.unsplash.com/photo-1568124473866-26ad000f2831?q=80&w=1014&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
-                                alt="Luxury Spa Treatment">
-                        </div>
-                        <div class="hero-overlay"></div>
                         <div class="hero-content">
                             <h2 class="hero-title">Science & Serenity</h2>
                             <p class="hero-subline">Evidence-led care, Delivered without Haste.</p>
                         </div>
                     </div>
                     <div class="hero-slide">
-                        <div class="hero-bg">
-                            <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?q=80&w=1600&auto=format&fit=crop"
-                                alt="Facial Treatment at D'Zen Derma">
-                        </div>
-                        <div class="hero-overlay"></div>
                         <div class="hero-content">
                             <h2 class="hero-title">Inner & Outer</h2>
                             <p class="hero-subline">Radiance follows Health, Not the Reverse.</p>
                         </div>
                     </div>
                     <div class="hero-slide">
-                        <div class="hero-bg">
-                            <img src="https://images.unsplash.com/photo-1643624769675-303b961d6f7c?q=80&w=1041&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
-                                alt="Premium Skincare Ingredients">
-                        </div>
-                        <div class="hero-overlay"></div>
                         <div class="hero-content">
                             <h2 class="hero-title">D’Zen Experience</h2>
                             <p class="hero-subline">Enhancing You, Never Replacing You.</p>
