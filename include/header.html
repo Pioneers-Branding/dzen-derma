@@ -30,17 +30,52 @@
             <path d="M18 6L6 18M6 6l12 12" />
         </svg>
     </button>
-    <ul class="pnav-drawer__list">
-        <li><a href="#">Who we are <span>→</span></a></li>
-        <li><a href="#">Treatments <span>→</span></a></li>
-        <li><a href="#">Concerns <span>→</span></a></li>
-        <li><a href="#">Medicine &amp; Wellness Programmes <span>→</span></a></li>
-        <li><a href="#">Signature Treatments <span>→</span></a></li>
-        <li><a href="#">Bridal Programs <span>→</span></a></li>
-        <li><a href="#">Men's Aesthetics <span>→</span></a></li>
-        <li><a href="#">Workshops &amp; Training <span>→</span></a></li>
-        <li><a href="#">Press &amp; Media <span>→</span></a></li>
-    </ul>
+    <div class="pnav-drawer__panels">
+        <!-- Level 1 -->
+        <ul class="pnav-drawer__list pnav-drawer__panel pnav-drawer__panel--root" data-panel="root">
+            <li><a href="#">Who we are <span>→</span></a></li>
+            <li><a href="#" class="pnav-drawer__step" data-step="aesthetics" aria-haspopup="true"
+                    aria-expanded="false" aria-controls="pnav-panel-aesthetics">Aesthetics <span>→</span></a></li>
+            <li><a href="#">Treatments <span>→</span></a></li>
+            <li><a href="#">Concerns <span>→</span></a></li>
+            <li><a href="#">Medicine &amp; Wellness Programmes <span>→</span></a></li>
+            <li><a href="#">Signature Treatments <span>→</span></a></li>
+            <li><a href="#">Bridal Programs <span>→</span></a></li>
+            <li><a href="#">Men's Aesthetics <span>→</span></a></li>
+            <li><a href="#">Workshops &amp; Training <span>→</span></a></li>
+            <li><a href="#">Press &amp; Media <span>→</span></a></li>
+        </ul>
+
+        <!-- Level 2: Aesthetics (step menu) -->
+        <div class="pnav-drawer__panel pnav-drawer__panel--sub" data-panel="aesthetics" data-parent="root" id="pnav-panel-aesthetics"
+            aria-hidden="true">
+            <button type="button" class="pnav-drawer__back" data-back>
+                <span aria-hidden="true">←</span> Back
+            </button>
+            <p class="pnav-drawer__panel-title">Aesthetics</p>
+            <ul class="pnav-drawer__list">
+                <li><a href="#" class="pnav-drawer__step" data-step="area" aria-haspopup="true" aria-expanded="false"
+                        aria-controls="pnav-panel-area">Explore by Area <span>→</span></a></li>
+                <li><a href="treatments.html">Explore by Treatment <span>→</span></a></li>
+                <li><a href="concerns.html">Explore by Concern <span>→</span></a></li>
+            </ul>
+        </div>
+
+        <!-- Level 3: Explore by Area -->
+        <div class="pnav-drawer__panel pnav-drawer__panel--sub" data-panel="area" data-parent="aesthetics"
+            id="pnav-panel-area" aria-hidden="true">
+            <button type="button" class="pnav-drawer__back" data-back>
+                <span aria-hidden="true">←</span> Back
+            </button>
+            <p class="pnav-drawer__panel-title">Explore by Area</p>
+            <ul class="pnav-drawer__list">
+                <li><a href="treatments.html#cat-face">Face <span>→</span></a></li>
+                <li><a href="treatments.html#cat-body">Body <span>→</span></a></li>
+                <li><a href="treatments.html#cat-hair">Hair <span>→</span></a></li>
+                <li><a href="treatments.html#cat-anti-ageing">Ageing &amp; Longevity <span>→</span></a></li>
+            </ul>
+        </div>
+    </div>
 </aside>
 
 <!-- Injection point for VS Code Live Server: without a closing body tag here,

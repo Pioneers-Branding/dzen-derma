@@ -446,6 +446,103 @@ body {
     transform: translateX(4px);
 }
 
+/* ── Drawer step menu (level 1 → level 2 panel with Back) ── */
+.pnav-drawer__panels {
+    position: relative;
+}
+
+.pnav-drawer__panel--root {
+    transition: transform 0.4s cubic-bezier(.62, .05, .2, .99), opacity 0.3s ease, visibility 0s;
+}
+
+.pnav-drawer.is-stepped .pnav-drawer__panel--root {
+    transform: translateX(-32px);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: transform 0.4s cubic-bezier(.62, .05, .2, .99), opacity 0.3s ease, visibility 0s 0.4s;
+}
+
+.pnav-drawer__panel--sub {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    transform: translateX(48px);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: transform 0.4s cubic-bezier(.62, .05, .2, .99), opacity 0.3s ease, visibility 0s 0.4s;
+}
+
+.pnav-drawer__panel--sub.is-active {
+    transform: translateX(0);
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transition: transform 0.4s cubic-bezier(.62, .05, .2, .99) 0.05s, opacity 0.3s ease 0.05s, visibility 0s;
+}
+
+/* A parent panel while a deeper panel is open: slides out to the left like the root list */
+.pnav-drawer__panel--sub.is-behind {
+    transform: translateX(-32px);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.pnav-drawer__back {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 18px;
+    padding: 8px 0;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #8B4513;
+    cursor: pointer;
+    transition: color 0.25s ease;
+}
+
+.pnav-drawer__back span {
+    font-size: 16px;
+    line-height: 1;
+    transition: transform 0.25s ease;
+}
+
+.pnav-drawer__back:hover {
+    color: #4B2B20;
+}
+
+.pnav-drawer__back:hover span {
+    transform: translateX(-4px);
+}
+
+.pnav-drawer__panel-title {
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(75, 43, 32, 0.55);
+    margin: 0 0 6px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(139, 69, 19, 0.18);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pnav-drawer__panel--root,
+    .pnav-drawer__panel--sub {
+        transition: none !important;
+    }
+}
+
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
 

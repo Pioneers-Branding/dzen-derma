@@ -39,17 +39,52 @@
             <path d="M18 6L6 18M6 6l12 12" />
         </svg>
     </button>
-    <ul class="pnav-drawer__list">
-        <li><a href="our-philosophy.html">Who we are <span>→</span></a></li>
-        <li><a href="treatments.html">Treatments <span>→</span></a></li>
-        <li><a href="concerns.html">Concerns <span>→</span></a></li>
-        <li><a href="treatments.html#cat-wellness">Medicine &amp; Wellness Programmes <span>→</span></a></li>
-        <li><a href="dzen-signatures.html">Signature Treatments <span>→</span></a></li>
-        <li><a href="pre-bridal.html">Bridal Programs <span>→</span></a></li>
-        <li><a href="men.html">Men's Aesthetics <span>→</span></a></li>
-        <li><a href="workshops-training.html">Workshops &amp; Training <span>→</span></a></li>
-        <li><a href="media.html">Press &amp; Media <span>→</span></a></li>
-    </ul>
+    <div class="pnav-drawer__panels">
+        <!-- Level 1 -->
+        <ul class="pnav-drawer__list pnav-drawer__panel pnav-drawer__panel--root" data-panel="root">
+            <li><a href="our-philosophy.html">Who we are <span>→</span></a></li>
+            <li><a href="#" class="pnav-drawer__step" data-step="aesthetics" aria-haspopup="true"
+                    aria-expanded="false" aria-controls="pnav-panel-aesthetics">Aesthetics <span>→</span></a></li>
+            <li><a href="treatments.html">Treatments <span>→</span></a></li>
+            <li><a href="concerns.html">Concerns <span>→</span></a></li>
+            <li><a href="treatments.html#cat-wellness">Medicine &amp; Wellness Programmes <span>→</span></a></li>
+            <li><a href="dzen-signatures.html">Signature Treatments <span>→</span></a></li>
+            <li><a href="pre-bridal.html">Bridal Programs <span>→</span></a></li>
+            <li><a href="men.html">Men's Aesthetics <span>→</span></a></li>
+            <li><a href="workshops-training.html">Workshops &amp; Training <span>→</span></a></li>
+            <li><a href="media.html">Press &amp; Media <span>→</span></a></li>
+        </ul>
+
+        <!-- Level 2: Aesthetics (step menu) -->
+        <div class="pnav-drawer__panel pnav-drawer__panel--sub" data-panel="aesthetics" data-parent="root" id="pnav-panel-aesthetics"
+            aria-hidden="true">
+            <button type="button" class="pnav-drawer__back" data-back>
+                <span aria-hidden="true">←</span> Back
+            </button>
+            <p class="pnav-drawer__panel-title">Aesthetics</p>
+            <ul class="pnav-drawer__list">
+                <li><a href="#" class="pnav-drawer__step" data-step="area" aria-haspopup="true" aria-expanded="false"
+                        aria-controls="pnav-panel-area">Explore by Area <span>→</span></a></li>
+                <li><a href="treatments.html">Explore by Treatment <span>→</span></a></li>
+                <li><a href="concerns.html">Explore by Concern <span>→</span></a></li>
+            </ul>
+        </div>
+
+        <!-- Level 3: Explore by Area -->
+        <div class="pnav-drawer__panel pnav-drawer__panel--sub" data-panel="area" data-parent="aesthetics"
+            id="pnav-panel-area" aria-hidden="true">
+            <button type="button" class="pnav-drawer__back" data-back>
+                <span aria-hidden="true">←</span> Back
+            </button>
+            <p class="pnav-drawer__panel-title">Explore by Area</p>
+            <ul class="pnav-drawer__list">
+                <li><a href="treatments.html#cat-face">Face <span>→</span></a></li>
+                <li><a href="treatments.html#cat-body">Body <span>→</span></a></li>
+                <li><a href="treatments.html#cat-hair">Hair <span>→</span></a></li>
+                <li><a href="treatments.html#cat-anti-ageing">Ageing &amp; Longevity <span>→</span></a></li>
+            </ul>
+        </div>
+    </div>
 </aside>`;
 
     const EMBEDDED_FOOTER = `<!-- ═══════════════════════════════════════════════════════════
@@ -238,6 +273,85 @@
         document.addEventListener('keydown', function (e) {
             if (e.key === 'Escape') closeDrawer();
         });
+
+        // ── Step menu: a level-1 item marked .pnav-drawer__step opens its own
+        //    panel (data-panel = its data-step); the panel's Back button returns.
+        // Panels can nest (data-parent = the panel that opened it). The active
+        // panel is shown; its ancestors sit "behind" (slid left); all others are off.
+        function parentsOf(panel) {
+            const chain = [];
+            let p = panel;
+            while (p) {
+                const name = p.getAttribute('data-parent');
+                if (!name || name === 'root') break;
+                p = drawer.querySelector('.pnav-drawer__panel--sub[data-panel="' + name + '"]');
+                if (p) chain.push(p);
+            }
+            return chain;
+        }
+        function openStep(name, focusBack) {
+            const panel = drawer.querySelector('.pnav-drawer__panel--sub[data-panel="' + name + '"]');
+            if (!panel) return;
+            const behind = parentsOf(panel);
+            drawer.querySelectorAll('.pnav-drawer__panel--sub').forEach(function (p) {
+                const isActive = p === panel;
+                const isBehind = behind.indexOf(p) !== -1;
+                p.classList.toggle('is-active', isActive);
+                p.classList.toggle('is-behind', isBehind);
+                p.setAttribute('aria-hidden', isActive ? 'false' : 'true');
+            });
+            drawer.classList.add('is-stepped');
+            drawer.querySelectorAll('.pnav-drawer__step').forEach(function (t) {
+                const n = t.getAttribute('data-step');
+                const open = n === name || behind.some(function (p) { return p.getAttribute('data-panel') === n; });
+                t.setAttribute('aria-expanded', open ? 'true' : 'false');
+            });
+            drawer.scrollTop = 0;
+            if (focusBack !== false) {
+                const first = panel.querySelector('.pnav-drawer__back');
+                if (first) first.focus({ preventScroll: true });
+            }
+        }
+        function closeStep(returnFocusTo) {
+            drawer.classList.remove('is-stepped');
+            drawer.querySelectorAll('.pnav-drawer__panel--sub').forEach(function (p) {
+                p.classList.remove('is-active', 'is-behind');
+                p.setAttribute('aria-hidden', 'true');
+            });
+            drawer.querySelectorAll('.pnav-drawer__step').forEach(function (t) {
+                t.setAttribute('aria-expanded', 'false');
+            });
+            if (returnFocusTo) returnFocusTo.focus({ preventScroll: true });
+        }
+        drawer.addEventListener('click', function (e) {
+            const step = e.target.closest('.pnav-drawer__step');
+            if (step) {
+                e.preventDefault();
+                openStep(step.getAttribute('data-step'));
+                return;
+            }
+            const back = e.target.closest('[data-back]');
+            if (back) {
+                e.preventDefault();
+                const panel = back.closest('.pnav-drawer__panel--sub');
+                const name = panel && panel.getAttribute('data-panel');
+                const parent = panel && panel.getAttribute('data-parent');
+                const trigger = name && drawer.querySelector('.pnav-drawer__step[data-step="' + name + '"]');
+                if (parent && parent !== 'root') {
+                    openStep(parent, false);            // one level up
+                    if (trigger) trigger.focus({ preventScroll: true });
+                } else {
+                    closeStep(trigger);                 // back to the main list
+                }
+            }
+        });
+        // Closing the drawer always returns it to level 1 for the next open
+        // (after the slide-out so the reset is not visible).
+        const _closeDrawer = closeDrawer;
+        closeDrawer = function () {
+            _closeDrawer();
+            setTimeout(function () { closeStep(); }, 450);
+        };
 
         // Scroll listener for sticky & opaque transition
         let ticking = false;
