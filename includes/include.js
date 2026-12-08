@@ -78,7 +78,7 @@
             </button>
             <p class="pnav-drawer__panel-title">Explore by Area</p>
             <ul class="pnav-drawer__list">
-                <li><a href="treatments.html#cat-face">Face <span>→</span></a></li>
+                <li><a href="face.html">Face <span>→</span></a></li>
                 <li><a href="treatments.html#cat-body">Body <span>→</span></a></li>
                 <li><a href="treatments.html#cat-hair">Hair <span>→</span></a></li>
                 <li><a href="treatments.html#cat-anti-ageing">Ageing &amp; Longevity <span>→</span></a></li>

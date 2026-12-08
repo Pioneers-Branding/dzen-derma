@@ -432,7 +432,7 @@
            concern pages; the arch itself comes from styles.css). Extras from that page:
            3-line description, 14px text, "Book Now" + "Read More" side by side, and
            Read More / a click on the "..." text unfolds the full description. ── */
-        html body .dz-treatments-page .dz-treatment-section .dz-card-text {
+        html body.dz-treatments-page .dz-treatment-section .dz-card-text {
             font-size: 14px !important;
             line-height: 1.5;
         }
@@ -456,10 +456,6 @@
             overflow: visible !important;
         }
 
-        /* Hide the Read More pill when the text already fits */
-        .dz-treatments-page .dz-treatment-card:not(.is-clamped):not(.is-expanded) button.dz-card-more-btn {
-            display: none;
-        }
 
         .dz-treatments-page .dz-treatment-card .dz-card-footer {
             gap: 8px;
@@ -513,6 +509,86 @@
             filter: brightness(0) invert(1);
             transform: rotate(45deg);
         }
+        /* ═══════ Concern hub: tab pill (home-page .concerns-tabs look) that pins under the
+           header once the page scrolls past it ═══════ */
+        .bx-toc-holder {
+            position: relative;
+            height: 64px;
+            margin-bottom: 10px;
+        }
+
+        .bx-toc {
+            position: absolute;
+            left: 0;
+            right: 0;
+            top: 0;
+            z-index: 900;
+            padding: 8px 0;
+            transition: box-shadow .3s ease, background-color .3s ease;
+        }
+
+        .bx-toc.is-fixed {
+            position: fixed;
+            top: var(--bx-toc-top, 80px);
+            padding: 10px clamp(12px, 3vw, 24px);
+            background: rgba(253, 248, 243, 0.96);
+            -webkit-backdrop-filter: blur(10px);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 10px 24px -14px rgba(43, 26, 18, 0.35);
+        }
+
+        .bx-toc .concerns-tabs-wrapper {
+            margin-bottom: 0;
+        }
+
+        .bx-toc.is-fixed .concerns-tabs-wrapper {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        @media (max-width: 767.98px) {
+            .bx-toc-holder {
+                height: 58px;
+            }
+        }
+
+        /* ═══════ Concern hub: arch cards in a Bootstrap grid, 4 / 3 / 1 per row ═══════ */
+        .cn-grid {
+            margin-top: 10px;
+        }
+
+        /* The shared arch rule sizes cards for a slider (fixed 300px); in the grid each
+           card fills its column and stretches to the row height. */
+        html body.dz-treatments-page .dz-treatment-section .cn-grid .dz-treatment-card {
+            flex: 1 1 auto !important;
+            width: 100% !important;
+            max-width: none !important;
+            margin: 0;
+        }
+
+        /* Phones: one card per row, filling the column width, with a taller photo so the
+           arch does not look cramped (the shared rule caps it at 300px / 220px tall) */
+        @media (max-width: 767.98px) {
+            html body.dz-treatments-page .dz-treatment-section .cn-grid .dz-treatment-card {
+                max-width: none !important;
+                margin: 0;
+                border-radius: 190px 190px 18px 18px;
+            }
+
+            html body.dz-treatments-page .dz-treatment-section .cn-grid .dz-treatment-card .dz-card-media {
+                flex-basis: 300px !important;
+                height: 300px !important;
+            }
+
+            html body.dz-treatments-page .dz-treatment-section .cn-grid .dz-treatment-card .dz-card-body {
+                padding: 24px 22px 26px !important;
+            }
+        }
+
+        /* Cards hidden by the filter */
+        .cn-grid .is-filtered-out {
+            display: none !important;
+        }
     </style>
 </head>
 
@@ -550,29 +626,46 @@
             </div>
         </section>
 
-
         <!-- ═══════════════════════════════════════════════════════════
-             SECTION: FACE AESTHETICS (15 Concerns)
+             CONCERN HUB — one heading, the area tabs under it (sticky on scroll),
+             then every concern in one 4 / 3 / 1 grid. "All" shows all 49 with no
+             category grouping; the other tabs filter the grid and retitle the heading.
              ═══════════════════════════════════════════════════════════ -->
-        <section class="dz-treatment-section" id="cat-face" aria-labelledby="cat-face-title"
+        <section class="dz-treatment-section" id="concerns-hub" aria-labelledby="hubTitle"
             style="padding-top: 35px !important;">
             <div class="container">
                 <div class="section-header text-center mb-3">
-                    <span class="section-subtitle">FACE AESTHETICS</span>
+                    <span class="section-subtitle" id="hubEyebrow">CLINICAL DIRECTORY</span>
                     <div class="nemonic-separator">
                         <div class="nemonic-line"></div>
                         <img src="logo-header.png" alt="nemonic" class="nemonic-icon" />
                         <div class="nemonic-line"></div>
                     </div>
-                    <h2 class="section-title" id="cat-face-title">Face <span class="scribble">Concerns</span></h2>
-                    <p class="section-desc mx-auto" style="max-width: 760px; color: #2b2b2b;">
-                        Evidence-led diagnostic analysis and physician protocols formulated for facial contouring,
-                        periorbital hollowing, pigmentary disorders, and structural symmetry.
+                    <h2 class="section-title" id="hubTitle">All <span class="scribble">Concerns</span></h2>
+                    <p class="section-desc mx-auto" id="hubDesc" style="max-width: 760px; color: #5C4A3A;">
+                        Every concern we treat across face, body, hair, ageing and wellness, in one place. Choose an
+                        area to narrow the list.
                     </p>
                 </div>
 
-                <div class="dz-carousel-track-wrapper">
-                    <div class="dz-carousel-track" role="region" aria-label="FACE AESTHETICS Carousel">
+                <!-- Area tabs (same pill as the home page); pin under the header while scrolling -->
+                <div class="bx-toc-holder" id="bxTocHolder">
+                    <div class="bx-toc" id="bxToc">
+                        <div class="concerns-tabs-wrapper">
+                            <div class="concerns-tabs" id="hubTabs" role="tablist" aria-label="Filter concerns by area">
+                                <button type="button" class="concern-tab-btn active" data-filter="all" aria-pressed="true">All</button>
+                                <button type="button" class="concern-tab-btn" data-filter="cat-face" aria-pressed="false">Face</button>
+                                <button type="button" class="concern-tab-btn" data-filter="cat-body" aria-pressed="false">Body</button>
+                                <button type="button" class="concern-tab-btn" data-filter="cat-hair" aria-pressed="false">Hair</button>
+                                <button type="button" class="concern-tab-btn" data-filter="cat-ageing" aria-pressed="false">Ageing</button>
+                                <button type="button" class="concern-tab-btn" data-filter="cat-wellness" aria-pressed="false">Wellness</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row g-4 cn-grid" id="hubGrid">
+                    <div class="col-12 col-md-4 col-xl-3 d-flex" data-cat="cat-face">
                         <article class="dz-treatment-card">
                             <div class="dz-card-media">
                                 <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=800&q=80"
@@ -598,6 +691,8 @@
                                 </div>
                             </div>
                         </article>
+                    </div>
+                    <div class="col-12 col-md-4 col-xl-3 d-flex" data-cat="cat-face">
                         <article class="dz-treatment-card">
                             <div class="dz-card-media">
                                 <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=800&q=80"
@@ -616,13 +711,15 @@
                                         <span>Book Now</span>
                                         <img src="nemonic1.png" class="btn-icon" alt="" />
                                     </a>
-                                    <button type="button" class="dz-card-more-btn" aria-expanded="false">
+                                    <a href="#" class="dz-card-more-btn">
                                         <span>Read More</span>
                                         <img src="nemonic1.png" class="btn-icon" alt="" />
-                                    </button>
+                                    </a>
                                 </div>
                             </div>
                         </article>
+                    </div>
+                    <div class="col-12 col-md-4 col-xl-3 d-flex" data-cat="cat-face">
                         <article class="dz-treatment-card">
                             <div class="dz-card-media">
                                 <img src="https://images.unsplash.com/photo-1588516903720-8ceb67f9ef84?w=800&q=80"
@@ -648,6 +745,8 @@
                                 </div>
                             </div>
                         </article>
+                    </div>
+                    <div class="col-12 col-md-4 col-xl-3 d-flex" data-cat="cat-face">
                         <article class="dz-treatment-card">
                             <div class="dz-card-media">
                                 <img src="https://images.unsplash.com/photo-1515377905703-c4788e51af15?w=800&q=80"
@@ -666,13 +765,15 @@
                                         <span>Book Now</span>
                                         <img src="nemonic1.png" class="btn-icon" alt="" />
                                     </a>
-                                    <button type="button" class="dz-card-more-btn" aria-expanded="false">
+                                    <a href="#" class="dz-card-more-btn">
                                         <span>Read More</span>
                                         <img src="nemonic1.png" class="btn-icon" alt="" />
-                                    </button>
+                                    </a>
                                 </div>
                             </div>
                         </article>
+                    </div>
+                    <div class="col-12 col-md-4 col-xl-3 d-flex" data-cat="cat-face">
                         <article class="dz-treatment-card">
                             <div class="dz-card-media">
                                 <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=800&q=80"
@@ -698,6 +799,8 @@
                                 </div>
                             </div>
                         </article>
+                    </div>
+                    <div class="col-12 col-md-4 col-xl-3 d-flex" data-cat="cat-face">
                         <article class="dz-treatment-card">
                             <div class="dz-card-media">
                                 <img src="https://images.unsplash.com/photo-1576426863848-c21f53c60b19?w=800&q=80"
@@ -723,6 +826,8 @@
                                 </div>
                             </div>
                         </article>
+                    </div>
+                    <div class="col-12 col-md-4 col-xl-3 d-flex" data-cat="cat-face">
                         <article class="dz-treatment-card">
                             <div class="dz-card-media">
                                 <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=800&q=80"
@@ -741,13 +846,15 @@
                                         <span>Book Now</span>
                                         <img src="nemonic1.png" class="btn-icon" alt="" />
                                     </a>
-                                    <button type="button" class="dz-card-more-btn" aria-expanded="false">
+                                    <a href="#" class="dz-card-more-btn">
                                         <span>Read More</span>
                                         <img src="nemonic1.png" class="btn-icon" alt="" />
-                                    </button>
+                                    </a>
                                 </div>
                             </div>
                         </article>
+                    </div>
+                    <div class="col-12 col-md-4 col-xl-3 d-flex" data-cat="cat-face">
                         <article class="dz-treatment-card">
                             <div class="dz-card-media">
                                 <img src="https://images.unsplash.com/photo-1519699047748-de8e457a634e?w=800&q=80"
@@ -773,6 +880,8 @@
                                 </div>
                             </div>
                         </article>
+                    </div>
+                    <div class="col-12 col-md-4 col-xl-3 d-flex" data-cat="cat-face">
                         <article class="dz-treatment-card">
                             <div class="dz-card-media">
                                 <img src="https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?w=800&q=80"
@@ -791,13 +900,15 @@
                                         <span>Book Now</span>
                                         <img src="nemonic1.png" class="btn-icon" alt="" />
                                     </a>
-                                    <button type="button" class="dz-card-more-btn" aria-expanded="false">
+                                    <a href="#" class="dz-card-more-btn">
                                         <span>Read More</span>
                                         <img src="nemonic1.png" class="btn-icon" alt="" />
-                                    </button>
+                                    </a>
                                 </div>
                             </div>
                         </article>
+                    </div>
+                    <div class="col-12 col-md-4 col-xl-3 d-flex" data-cat="cat-face">
                         <article class="dz-treatment-card">
                             <div class="dz-card-media">
                                 <img src="https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?w=800&q=80"
@@ -816,13 +927,15 @@
                                         <span>Book Now</span>
                                         <img src="nemonic1.png" class="btn-icon" alt="" />
                                     </a>
-                                    <button type="button" class="dz-card-more-btn" aria-expanded="false">
+                                    <a href="#" class="dz-card-more-btn">
                                         <span>Read More</span>
                                         <img src="nemonic1.png" class="btn-icon" alt="" />
-                                    </button>
+                                    </a>
                                 </div>
                             </div>
                         </article>
+                    </div>
+                    <div class="col-12 col-md-4 col-xl-3 d-flex" data-cat="cat-face">
                         <article class="dz-treatment-card">
                             <div class="dz-card-media">
                                 <img src="https://images.unsplash.com/photo-1594744803329-e58b31de8bf5?w=800&q=80"
@@ -841,13 +954,15 @@
                                         <span>Book Now</span>
                                         <img src="nemonic1.png" class="btn-icon" alt="" />
                                     </a>
-                                    <button type="button" class="dz-card-more-btn" aria-expanded="false">
+                                    <a href="#" class="dz-card-more-btn">
                                         <span>Read More</span>
                                         <img src="nemonic1.png" class="btn-icon" alt="" />
-                                    </button>
+                                    </a>
                                 </div>
                             </div>
                         </article>
+                    </div>
+                    <div class="col-12 col-md-4 col-xl-3 d-flex" data-cat="cat-face">
                         <article class="dz-treatment-card">
                             <div class="dz-card-media">
                                 <img src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=800&q=80"
@@ -866,13 +981,15 @@
                                         <span>Book Now</span>
                                         <img src="nemonic1.png" class="btn-icon" alt="" />
                                     </a>
-                                    <button type="button" class="dz-card-more-btn" aria-expanded="false">
+                                    <a href="#" class="dz-card-more-btn">
                                         <span>Read More</span>
                                         <img src="nemonic1.png" class="btn-icon" alt="" />
-                                    </button>
+                                    </a>
                                 </div>
                             </div>
                         </article>
+                    </div>
+                    <div class="col-12 col-md-4 col-xl-3 d-flex" data-cat="cat-face">
                         <article class="dz-treatment-card">
                             <div class="dz-card-media">
                                 <img src="https://images.unsplash.com/photo-1500917293891-ef795e70e1f6?w=800&q=80"
@@ -891,13 +1008,15 @@
                                         <span>Book Now</span>
                                         <img src="nemonic1.png" class="btn-icon" alt="" />
                                     </a>
-                                    <button type="button" class="dz-card-more-btn" aria-expanded="false">
+                                    <a href="#" class="dz-card-more-btn">
                                         <span>Read More</span>
                                         <img src="nemonic1.png" class="btn-icon" alt="" />
-                                    </button>
+                                    </a>
                                 </div>
                             </div>
                         </article>
+                    </div>
+                    <div class="col-12 col-md-4 col-xl-3 d-flex" data-cat="cat-face">
                         <article class="dz-treatment-card">
                             <div class="dz-card-media">
                                 <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=800&q=80"
@@ -923,6 +1042,8 @@
                                 </div>
                             </div>
                         </article>
+                    </div>
+                    <div class="col-12 col-md-4 col-xl-3 d-flex" data-cat="cat-face">
                         <article class="dz-treatment-card">
                             <div class="dz-card-media">
                                 <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=800&q=80"
@@ -941,40 +1062,15 @@
                                         <span>Book Now</span>
                                         <img src="nemonic1.png" class="btn-icon" alt="" />
                                     </a>
-                                    <button type="button" class="dz-card-more-btn" aria-expanded="false">
+                                    <a href="#" class="dz-card-more-btn">
                                         <span>Read More</span>
                                         <img src="nemonic1.png" class="btn-icon" alt="" />
-                                    </button>
+                                    </a>
                                 </div>
                             </div>
                         </article>
                     </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ═══════════════════════════════════════════════════════════
-             SECTION: BODY ARCHITECTURE (17 Concerns)
-             ═══════════════════════════════════════════════════════════ -->
-        <section class="dz-treatment-section" id="cat-body" aria-labelledby="cat-body-title"
-            style="padding-bottom: 20px !important;">
-            <div class="container">
-                <div class="section-header text-center mb-3">
-                    <span class="section-subtitle">BODY ARCHITECTURE</span>
-                    <div class="nemonic-separator">
-                        <div class="nemonic-line"></div>
-                        <img src="logo-header.png" alt="nemonic" class="nemonic-icon" />
-                        <div class="nemonic-line"></div>
-                    </div>
-                    <h2 class="section-title" id="cat-body-title">Body <span class="scribble">Concerns</span></h2>
-                    <p class="section-desc mx-auto" style="max-width: 760px; color: #2b2b2b;">
-                        Targeted medical dermatology and contouring therapies addressing stretch marks, localized
-                        adiposity, hyperhidrosis, vascular lesions, and textural irregularities.
-                    </p>
-                </div>
-
-                <div class="dz-carousel-track-wrapper">
-                    <div class="dz-carousel-track" role="region" aria-label="BODY ARCHITECTURE Carousel">
+                    <div class="col-12 col-md-4 col-xl-3 d-flex" data-cat="cat-body">
                         <article class="dz-treatment-card">
                             <div class="dz-card-media">
                                 <img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?w=800&q=80"
@@ -993,13 +1089,15 @@
                                         <span>Book Now</span>
                                         <img src="nemonic1.png" class="btn-icon" alt="" />
                                     </a>
-                                    <button type="button" class="dz-card-more-btn" aria-expanded="false">
+                                    <a href="#" class="dz-card-more-btn">
                                         <span>Read More</span>
                                         <img src="nemonic1.png" class="btn-icon" alt="" />
-                                    </button>
+                                    </a>
                                 </div>
                             </div>
                         </article>
+                    </div>
+                    <div class="col-12 col-md-4 col-xl-3 d-flex" data-cat="cat-body">
                         <article class="dz-treatment-card">
                             <div class="dz-card-media">
                                 <img src="https://images.unsplash.com/photo-1519823551278-64ac92734fb1?w=800&q=80"
@@ -1018,13 +1116,15 @@
                                         <span>Book Now</span>
                                         <img src="nemonic1.png" class="btn-icon" alt="" />
                                     </a>
-                                    <button type="button" class="dz-card-more-btn" aria-expanded="false">
+                                    <a href="#" class="dz-card-more-btn">
                                         <span>Read More</span>
                                         <img src="nemonic1.png" class="btn-icon" alt="" />
-                                    </button>
+                                    </a>
                                 </div>
                             </div>
                         </article>
+                    </div>
+                    <div class="col-12 col-md-4 col-xl-3 d-flex" data-cat="cat-body">
                         <article class="dz-treatment-card">
                             <div class="dz-card-media">
                                 <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?w=800&q=80"
@@ -1043,13 +1143,15 @@
                                         <span>Book Now</span>
                                         <img src="nemonic1.png" class="btn-icon" alt="" />
                                     </a>
-                                    <button type="button" class="dz-card-more-btn" aria-expanded="false">
+                                    <a href="#" class="dz-card-more-btn">
                                         <span>Read More</span>
                                         <img src="nemonic1.png" class="btn-icon" alt="" />
-                                    </button>
+                                    </a>
                                 </div>
                             </div>
                         </article>
+                    </div>
+                    <div class="col-12 col-md-4 col-xl-3 d-flex" data-cat="cat-body">
                         <article class="dz-treatment-card">
                             <div class="dz-card-media">
                                 <img src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=800&q=80"
@@ -1068,13 +1170,15 @@
                                         <span>Book Now</span>
                                         <img src="nemonic1.png" class="btn-icon" alt="" />
                                     </a>
-                                    <button type="button" class="dz-card-more-btn" aria-expanded="false">
+                                    <a href="#" class="dz-card-more-btn">
                                         <span>Read More</span>
                                         <img src="nemonic1.png" class="btn-icon" alt="" />
-                                    </button>
+                                    </a>
                                 </div>
                             </div>
                         </article>
+                    </div>
+                    <div class="col-12 col-md-4 col-xl-3 d-flex" data-cat="cat-body">
                         <article class="dz-treatment-card">
                             <div class="dz-card-media">
                                 <img src="https://images.unsplash.com/photo-1598256989800-fe5f95da9787?w=800&q=80"
@@ -1093,13 +1197,15 @@
                                         <span>Book Now</span>
                                         <img src="nemonic1.png" class="btn-icon" alt="" />
                                     </a>
-                                    <button type="button" class="dz-card-more-btn" aria-expanded="false">
+                                    <a href="#" class="dz-card-more-btn">
                                         <span>Read More</span>
                                         <img src="nemonic1.png" class="btn-icon" alt="" />
-                                    </button>
+                                    </a>
                                 </div>
                             </div>
                         </article>
+                    </div>
+                    <div class="col-12 col-md-4 col-xl-3 d-flex" data-cat="cat-body">
                         <article class="dz-treatment-card">
                             <div class="dz-card-media">
                                 <img src="https://images.unsplash.com/photo-1550345332-09e3ac987658?w=800&q=80"
@@ -1118,13 +1224,15 @@
                                         <span>Book Now</span>
                                         <img src="nemonic1.png" class="btn-icon" alt="" />
                                     </a>
-                                    <button type="button" class="dz-card-more-btn" aria-expanded="false">
+                                    <a href="#" class="dz-card-more-btn">
                                         <span>Read More</span>
                                         <img src="nemonic1.png" class="btn-icon" alt="" />
-                                    </button>
+                                    </a>
                                 </div>
                             </div>
                         </article>
+                    </div>
+                    <div class="col-12 col-md-4 col-xl-3 d-flex" data-cat="cat-body">
                         <article class="dz-treatment-card">
                             <div class="dz-card-media">
                                 <img src="https://images.unsplash.com/photo-1507652313519-d4e9174996dd?w=800&q=80"
@@ -1143,13 +1251,15 @@
                                         <span>Book Now</span>
                                         <img src="nemonic1.png" class="btn-icon" alt="" />
                                     </a>
-                                    <button type="button" class="dz-card-more-btn" aria-expanded="false">
+                                    <a href="#" class="dz-card-more-btn">
                                         <span>Read More</span>
                                         <img src="nemonic1.png" class="btn-icon" alt="" />
-                                    </button>
+                                    </a>
                                 </div>
                             </div>
                         </article>
+                    </div>
+                    <div class="col-12 col-md-4 col-xl-3 d-flex" data-cat="cat-body">
                         <article class="dz-treatment-card">
                             <div class="dz-card-media">
                                 <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?w=800&q=80"
@@ -1168,13 +1278,15 @@
                                         <span>Book Now</span>
                                         <img src="nemonic1.png" class="btn-icon" alt="" />
                                     </a>
-                                    <button type="button" class="dz-card-more-btn" aria-expanded="false">
+                                    <a href="#" class="dz-card-more-btn">
                                         <span>Read More</span>
                                         <img src="nemonic1.png" class="btn-icon" alt="" />
-                                    </button>
+                                    </a>
                                 </div>
                             </div>
                         </article>
+                    </div>
+                    <div class="col-12 col-md-4 col-xl-3 d-flex" data-cat="cat-body">
                         <article class="dz-treatment-card">
                             <div class="dz-card-media">
                                 <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=800&q=80"
@@ -1193,13 +1305,15 @@
                                         <span>Book Now</span>
                                         <img src="nemonic1.png" class="btn-icon" alt="" />
                                     </a>
-                                    <button type="button" class="dz-card-more-btn" aria-expanded="false">
+                                    <a href="#" class="dz-card-more-btn">
                                         <span>Read More</span>
                                         <img src="nemonic1.png" class="btn-icon" alt="" />
-                                    </button>
+                                    </a>
                                 </div>
                             </div>
                         </article>
+                    </div>
+                    <div class="col-12 col-md-4 col-xl-3 d-flex" data-cat="cat-body">
                         <article class="dz-treatment-card">
                             <div class="dz-card-media">
                                 <img src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?w=800&q=80"
@@ -1218,13 +1332,15 @@
                                         <span>Book Now</span>
                                         <img src="nemonic1.png" class="btn-icon" alt="" />
                                     </a>
-                                    <button type="button" class="dz-card-more-btn" aria-expanded="false">
+                                    <a href="#" class="dz-card-more-btn">
                                         <span>Read More</span>
                                         <img src="nemonic1.png" class="btn-icon" alt="" />
-                                    </button>
+                                    </a>
                                 </div>
                             </div>
                         </article>
+                    </div>
+                    <div class="col-12 col-md-4 col-xl-3 d-flex" data-cat="cat-body">
                         <article class="dz-treatment-card">
                             <div class="dz-card-media">
                                 <img src="https://images.unsplash.com/photo-1584515979956-d9f6e5d09982?w=800&q=80"
@@ -1244,13 +1360,15 @@
                                         <span>Book Now</span>
                                         <img src="nemonic1.png" class="btn-icon" alt="" />
                                     </a>
-                                    <button type="button" class="dz-card-more-btn" aria-expanded="false">
+                                    <a href="#" class="dz-card-more-btn">
                                         <span>Read More</span>
                                         <img src="nemonic1.png" class="btn-icon" alt="" />
-                                    </button>
+                                    </a>
                                 </div>
                             </div>
                         </article>
+                    </div>
+                    <div class="col-12 col-md-4 col-xl-3 d-flex" data-cat="cat-body">
                         <article class="dz-treatment-card">
                             <div class="dz-card-media">
                                 <img src="https://images.unsplash.com/photo-1515688594390-b649af70d282?w=800&q=80"
@@ -1269,13 +1387,15 @@
                                         <span>Book Now</span>
                                         <img src="nemonic1.png" class="btn-icon" alt="" />
                                     </a>
-                                    <button type="button" class="dz-card-more-btn" aria-expanded="false">
+                                    <a href="#" class="dz-card-more-btn">
                                         <span>Read More</span>
                                         <img src="nemonic1.png" class="btn-icon" alt="" />
-                                    </button>
+                                    </a>
                                 </div>
                             </div>
                         </article>
+                    </div>
+                    <div class="col-12 col-md-4 col-xl-3 d-flex" data-cat="cat-body">
                         <article class="dz-treatment-card">
                             <div class="dz-card-media">
                                 <img src="https://images.unsplash.com/photo-1519699047748-de8e457a634e?w=800&q=80"
@@ -1294,13 +1414,15 @@
                                         <span>Book Now</span>
                                         <img src="nemonic1.png" class="btn-icon" alt="" />
                                     </a>
-                                    <button type="button" class="dz-card-more-btn" aria-expanded="false">
+                                    <a href="#" class="dz-card-more-btn">
                                         <span>Read More</span>
                                         <img src="nemonic1.png" class="btn-icon" alt="" />
-                                    </button>
+                                    </a>
                                 </div>
                             </div>
                         </article>
+                    </div>
+                    <div class="col-12 col-md-4 col-xl-3 d-flex" data-cat="cat-body">
                         <article class="dz-treatment-card">
                             <div class="dz-card-media">
                                 <img src="https://images.unsplash.com/photo-1527799820374-dcf8d9d4a388?w=800&q=80"
@@ -1319,13 +1441,15 @@
                                         <span>Book Now</span>
                                         <img src="nemonic1.png" class="btn-icon" alt="" />
                                     </a>
-                                    <button type="button" class="dz-card-more-btn" aria-expanded="false">
+                                    <a href="#" class="dz-card-more-btn">
                                         <span>Read More</span>
                                         <img src="nemonic1.png" class="btn-icon" alt="" />
-                                    </button>
+                                    </a>
                                 </div>
                             </div>
                         </article>
+                    </div>
+                    <div class="col-12 col-md-4 col-xl-3 d-flex" data-cat="cat-body">
                         <article class="dz-treatment-card">
                             <div class="dz-card-media">
                                 <img src="https://images.unsplash.com/photo-1584515933487-779824d29309?w=800&q=80"
@@ -1344,13 +1468,15 @@
                                         <span>Book Now</span>
                                         <img src="nemonic1.png" class="btn-icon" alt="" />
                                     </a>
-                                    <button type="button" class="dz-card-more-btn" aria-expanded="false">
+                                    <a href="#" class="dz-card-more-btn">
                                         <span>Read More</span>
                                         <img src="nemonic1.png" class="btn-icon" alt="" />
-                                    </button>
+                                    </a>
                                 </div>
                             </div>
                         </article>
+                    </div>
+                    <div class="col-12 col-md-4 col-xl-3 d-flex" data-cat="cat-body">
                         <article class="dz-treatment-card">
                             <div class="dz-card-media">
                                 <img src="https://images.unsplash.com/photo-1532938911079-1b06ac7ceec7?w=800&q=80"
@@ -1369,13 +1495,15 @@
                                         <span>Book Now</span>
                                         <img src="nemonic1.png" class="btn-icon" alt="" />
                                     </a>
-                                    <button type="button" class="dz-card-more-btn" aria-expanded="false">
+                                    <a href="#" class="dz-card-more-btn">
                                         <span>Read More</span>
                                         <img src="nemonic1.png" class="btn-icon" alt="" />
-                                    </button>
+                                    </a>
                                 </div>
                             </div>
                         </article>
+                    </div>
+                    <div class="col-12 col-md-4 col-xl-3 d-flex" data-cat="cat-body">
                         <article class="dz-treatment-card">
                             <div class="dz-card-media">
                                 <img src="https://images.unsplash.com/photo-1517838277536-f5f99be501cd?w=800&q=80"
@@ -1394,45 +1522,15 @@
                                         <span>Book Now</span>
                                         <img src="nemonic1.png" class="btn-icon" alt="" />
                                     </a>
-                                    <button type="button" class="dz-card-more-btn" aria-expanded="false">
+                                    <a href="#" class="dz-card-more-btn">
                                         <span>Read More</span>
                                         <img src="nemonic1.png" class="btn-icon" alt="" />
-                                    </button>
+                                    </a>
                                 </div>
                             </div>
                         </article>
                     </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ═══════════════════════════════════════════════════════════
-             SECTION: BIO-REGENERATION (6 Concerns)
-             ═══════════════════════════════════════════════════════════ -->
-        <section class="dz-treatment-section" id="cat-ageing" aria-labelledby="cat-ageing-title">
-            <div class="dz-wave-divider" aria-hidden="true">
-                <svg viewBox="0 0 1440 90" preserveAspectRatio="none">
-                    <path d="M0 0 H1440 V52 C1300 38 1150 32 950 38 C700 46 450 62 250 63 C140 64 60 58 0 52 Z"
-                        fill="#F4EFE8" />
-                </svg>
-            </div>
-            <div class="container">
-                <div class="section-header text-center mb-3">
-                    <span class="section-subtitle">BIO-REGENERATION</span>
-                    <div class="nemonic-separator">
-                        <div class="nemonic-line"></div>
-                        <img src="logo-header.png" alt="nemonic" class="nemonic-icon" />
-                        <div class="nemonic-line"></div>
-                    </div>
-                    <h2 class="section-title" id="cat-ageing-title">Ageing <span class="scribble">Concerns</span></h2>
-                    <p class="section-desc mx-auto" style="max-width: 760px; color: #2b2b2b;">
-                        Advanced restorative and cellular longevity protocols designed to restore volumetric structural
-                        support, soften dynamic expression lines, and counter tissue laxity.
-                    </p>
-                </div>
-
-                <div class="dz-carousel-track-wrapper">
-                    <div class="dz-carousel-track" role="region" aria-label="BIO-REGENERATION Carousel">
+                    <div class="col-12 col-md-4 col-xl-3 d-flex" data-cat="cat-ageing">
                         <article class="dz-treatment-card">
                             <div class="dz-card-media">
                                 <img src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=800&q=80"
@@ -1458,6 +1556,8 @@
                                 </div>
                             </div>
                         </article>
+                    </div>
+                    <div class="col-12 col-md-4 col-xl-3 d-flex" data-cat="cat-ageing">
                         <article class="dz-treatment-card">
                             <div class="dz-card-media">
                                 <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=800&q=80"
@@ -1476,13 +1576,15 @@
                                         <span>Book Now</span>
                                         <img src="nemonic1.png" class="btn-icon" alt="" />
                                     </a>
-                                    <button type="button" class="dz-card-more-btn" aria-expanded="false">
+                                    <a href="#" class="dz-card-more-btn">
                                         <span>Read More</span>
                                         <img src="nemonic1.png" class="btn-icon" alt="" />
-                                    </button>
+                                    </a>
                                 </div>
                             </div>
                         </article>
+                    </div>
+                    <div class="col-12 col-md-4 col-xl-3 d-flex" data-cat="cat-ageing">
                         <article class="dz-treatment-card">
                             <div class="dz-card-media">
                                 <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=800&q=80"
@@ -1508,6 +1610,8 @@
                                 </div>
                             </div>
                         </article>
+                    </div>
+                    <div class="col-12 col-md-4 col-xl-3 d-flex" data-cat="cat-ageing">
                         <article class="dz-treatment-card">
                             <div class="dz-card-media">
                                 <img src="https://images.unsplash.com/photo-1515688594390-b649af70d282?w=800&q=80"
@@ -1526,13 +1630,15 @@
                                         <span>Book Now</span>
                                         <img src="nemonic1.png" class="btn-icon" alt="" />
                                     </a>
-                                    <button type="button" class="dz-card-more-btn" aria-expanded="false">
+                                    <a href="#" class="dz-card-more-btn">
                                         <span>Read More</span>
                                         <img src="nemonic1.png" class="btn-icon" alt="" />
-                                    </button>
+                                    </a>
                                 </div>
                             </div>
                         </article>
+                    </div>
+                    <div class="col-12 col-md-4 col-xl-3 d-flex" data-cat="cat-ageing">
                         <article class="dz-treatment-card">
                             <div class="dz-card-media">
                                 <img src="https://images.unsplash.com/photo-1588516903720-8ceb67f9ef84?w=800&q=80"
@@ -1551,13 +1657,15 @@
                                         <span>Book Now</span>
                                         <img src="nemonic1.png" class="btn-icon" alt="" />
                                     </a>
-                                    <button type="button" class="dz-card-more-btn" aria-expanded="false">
+                                    <a href="#" class="dz-card-more-btn">
                                         <span>Read More</span>
                                         <img src="nemonic1.png" class="btn-icon" alt="" />
-                                    </button>
+                                    </a>
                                 </div>
                             </div>
                         </article>
+                    </div>
+                    <div class="col-12 col-md-4 col-xl-3 d-flex" data-cat="cat-ageing">
                         <article class="dz-treatment-card">
                             <div class="dz-card-media">
                                 <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?w=800&q=80"
@@ -1576,40 +1684,15 @@
                                         <span>Book Now</span>
                                         <img src="nemonic1.png" class="btn-icon" alt="" />
                                     </a>
-                                    <button type="button" class="dz-card-more-btn" aria-expanded="false">
+                                    <a href="#" class="dz-card-more-btn">
                                         <span>Read More</span>
                                         <img src="nemonic1.png" class="btn-icon" alt="" />
-                                    </button>
+                                    </a>
                                 </div>
                             </div>
                         </article>
                     </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ═══════════════════════════════════════════════════════════
-             SECTION: FOLLICULAR RESTORATION (5 Concerns)
-             ═══════════════════════════════════════════════════════════ -->
-        <section class="dz-treatment-section" id="cat-hair" aria-labelledby="cat-hair-title"
-            style="padding-bottom: 20px !important;">
-            <div class="container">
-                <div class="section-header text-center mb-3">
-                    <span class="section-subtitle">FOLLICULAR RESTORATION</span>
-                    <div class="nemonic-separator">
-                        <div class="nemonic-line"></div>
-                        <img src="logo-header.png" alt="nemonic" class="nemonic-icon" />
-                        <div class="nemonic-line"></div>
-                    </div>
-                    <h2 class="section-title" id="cat-hair-title">Hair <span class="scribble">Concerns</span></h2>
-                    <p class="section-desc mx-auto" style="max-width: 760px; color: #2b2b2b;">
-                        Trichological diagnostics and autologous regenerative bio-therapies engineered to stimulate
-                        dormant dermal papilla cells, halt thinning, and fortify hair density.
-                    </p>
-                </div>
-
-                <div class="dz-carousel-track-wrapper">
-                    <div class="dz-carousel-track" role="region" aria-label="FOLLICULAR RESTORATION Carousel">
+                    <div class="col-12 col-md-4 col-xl-3 d-flex" data-cat="cat-hair">
                         <article class="dz-treatment-card">
                             <div class="dz-card-media">
                                 <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=800&q=80"
@@ -1628,13 +1711,15 @@
                                         <span>Book Now</span>
                                         <img src="nemonic1.png" class="btn-icon" alt="" />
                                     </a>
-                                    <button type="button" class="dz-card-more-btn" aria-expanded="false">
+                                    <a href="#" class="dz-card-more-btn">
                                         <span>Read More</span>
                                         <img src="nemonic1.png" class="btn-icon" alt="" />
-                                    </button>
+                                    </a>
                                 </div>
                             </div>
                         </article>
+                    </div>
+                    <div class="col-12 col-md-4 col-xl-3 d-flex" data-cat="cat-hair">
                         <article class="dz-treatment-card">
                             <div class="dz-card-media">
                                 <img src="https://images.unsplash.com/photo-1519699047748-de8e457a634e?w=800&q=80"
@@ -1653,13 +1738,15 @@
                                         <span>Book Now</span>
                                         <img src="nemonic1.png" class="btn-icon" alt="" />
                                     </a>
-                                    <button type="button" class="dz-card-more-btn" aria-expanded="false">
+                                    <a href="#" class="dz-card-more-btn">
                                         <span>Read More</span>
                                         <img src="nemonic1.png" class="btn-icon" alt="" />
-                                    </button>
+                                    </a>
                                 </div>
                             </div>
                         </article>
+                    </div>
+                    <div class="col-12 col-md-4 col-xl-3 d-flex" data-cat="cat-hair">
                         <article class="dz-treatment-card">
                             <div class="dz-card-media">
                                 <img src="https://images.unsplash.com/photo-1527799820374-dcf8d9d4a388?w=800&q=80"
@@ -1678,13 +1765,15 @@
                                         <span>Book Now</span>
                                         <img src="nemonic1.png" class="btn-icon" alt="" />
                                     </a>
-                                    <button type="button" class="dz-card-more-btn" aria-expanded="false">
+                                    <a href="#" class="dz-card-more-btn">
                                         <span>Read More</span>
                                         <img src="nemonic1.png" class="btn-icon" alt="" />
-                                    </button>
+                                    </a>
                                 </div>
                             </div>
                         </article>
+                    </div>
+                    <div class="col-12 col-md-4 col-xl-3 d-flex" data-cat="cat-hair">
                         <article class="dz-treatment-card">
                             <div class="dz-card-media">
                                 <img src="https://images.unsplash.com/photo-1576426863848-c21f53c60b19?w=800&q=80"
@@ -1703,13 +1792,15 @@
                                         <span>Book Now</span>
                                         <img src="nemonic1.png" class="btn-icon" alt="" />
                                     </a>
-                                    <button type="button" class="dz-card-more-btn" aria-expanded="false">
+                                    <a href="#" class="dz-card-more-btn">
                                         <span>Read More</span>
                                         <img src="nemonic1.png" class="btn-icon" alt="" />
-                                    </button>
+                                    </a>
                                 </div>
                             </div>
                         </article>
+                    </div>
+                    <div class="col-12 col-md-4 col-xl-3 d-flex" data-cat="cat-hair">
                         <article class="dz-treatment-card">
                             <div class="dz-card-media">
                                 <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=800&q=80"
@@ -1728,46 +1819,15 @@
                                         <span>Book Now</span>
                                         <img src="nemonic1.png" class="btn-icon" alt="" />
                                     </a>
-                                    <button type="button" class="dz-card-more-btn" aria-expanded="false">
+                                    <a href="#" class="dz-card-more-btn">
                                         <span>Read More</span>
                                         <img src="nemonic1.png" class="btn-icon" alt="" />
-                                    </button>
+                                    </a>
                                 </div>
                             </div>
                         </article>
                     </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ═══════════════════════════════════════════════════════════
-             SECTION: CELLULAR LONGEVITY (6 Concerns)
-             ═══════════════════════════════════════════════════════════ -->
-        <section class="dz-treatment-section" id="cat-wellness" aria-labelledby="cat-wellness-title">
-            <div class="dz-wave-divider" aria-hidden="true">
-                <svg viewBox="0 0 1440 90" preserveAspectRatio="none">
-                    <path d="M0 0 H1440 V52 C1300 38 1150 32 950 38 C700 46 450 62 250 63 C140 64 60 58 0 52 Z"
-                        fill="#F4EFE8" />
-                </svg>
-            </div>
-            <div class="container">
-                <div class="section-header text-center mb-3">
-                    <span class="section-subtitle">CELLULAR LONGEVITY</span>
-                    <div class="nemonic-separator">
-                        <div class="nemonic-line"></div>
-                        <img src="logo-header.png" alt="nemonic" class="nemonic-icon" />
-                        <div class="nemonic-line"></div>
-                    </div>
-                    <h2 class="section-title" id="cat-wellness-title">Wellness <span class="scribble">Concerns</span>
-                    </h2>
-                    <p class="section-desc mx-auto" style="max-width: 760px; color: #2b2b2b;">
-                        Integrative functional medicine protocols, endocrine balancing, and cellular nutrient therapies
-                        tailored to optimize hormonal harmony, sleep architecture, and metabolic vitality.
-                    </p>
-                </div>
-
-                <div class="dz-carousel-track-wrapper">
-                    <div class="dz-carousel-track" role="region" aria-label="CELLULAR LONGEVITY Carousel">
+                    <div class="col-12 col-md-4 col-xl-3 d-flex" data-cat="cat-wellness">
                         <article class="dz-treatment-card">
                             <div class="dz-card-media">
                                 <img src="https://images.unsplash.com/photo-1584515979956-d9f6e5d09982?w=800&q=80"
@@ -1786,13 +1846,15 @@
                                         <span>Book Now</span>
                                         <img src="nemonic1.png" class="btn-icon" alt="" />
                                     </a>
-                                    <button type="button" class="dz-card-more-btn" aria-expanded="false">
+                                    <a href="#" class="dz-card-more-btn">
                                         <span>Read More</span>
                                         <img src="nemonic1.png" class="btn-icon" alt="" />
-                                    </button>
+                                    </a>
                                 </div>
                             </div>
                         </article>
+                    </div>
+                    <div class="col-12 col-md-4 col-xl-3 d-flex" data-cat="cat-wellness">
                         <article class="dz-treatment-card">
                             <div class="dz-card-media">
                                 <img src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=800&q=80"
@@ -1811,13 +1873,15 @@
                                         <span>Book Now</span>
                                         <img src="nemonic1.png" class="btn-icon" alt="" />
                                     </a>
-                                    <button type="button" class="dz-card-more-btn" aria-expanded="false">
+                                    <a href="#" class="dz-card-more-btn">
                                         <span>Read More</span>
                                         <img src="nemonic1.png" class="btn-icon" alt="" />
-                                    </button>
+                                    </a>
                                 </div>
                             </div>
                         </article>
+                    </div>
+                    <div class="col-12 col-md-4 col-xl-3 d-flex" data-cat="cat-wellness">
                         <article class="dz-treatment-card">
                             <div class="dz-card-media">
                                 <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=800&q=80"
@@ -1836,13 +1900,15 @@
                                         <span>Book Now</span>
                                         <img src="nemonic1.png" class="btn-icon" alt="" />
                                     </a>
-                                    <button type="button" class="dz-card-more-btn" aria-expanded="false">
+                                    <a href="#" class="dz-card-more-btn">
                                         <span>Read More</span>
                                         <img src="nemonic1.png" class="btn-icon" alt="" />
-                                    </button>
+                                    </a>
                                 </div>
                             </div>
                         </article>
+                    </div>
+                    <div class="col-12 col-md-4 col-xl-3 d-flex" data-cat="cat-wellness">
                         <article class="dz-treatment-card">
                             <div class="dz-card-media">
                                 <img src="https://images.unsplash.com/photo-1517838277536-f5f99be501cd?w=800&q=80"
@@ -1861,13 +1927,15 @@
                                         <span>Book Now</span>
                                         <img src="nemonic1.png" class="btn-icon" alt="" />
                                     </a>
-                                    <button type="button" class="dz-card-more-btn" aria-expanded="false">
+                                    <a href="#" class="dz-card-more-btn">
                                         <span>Read More</span>
                                         <img src="nemonic1.png" class="btn-icon" alt="" />
-                                    </button>
+                                    </a>
                                 </div>
                             </div>
                         </article>
+                    </div>
+                    <div class="col-12 col-md-4 col-xl-3 d-flex" data-cat="cat-wellness">
                         <article class="dz-treatment-card">
                             <div class="dz-card-media">
                                 <img src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?w=800&q=80"
@@ -1886,13 +1954,15 @@
                                         <span>Book Now</span>
                                         <img src="nemonic1.png" class="btn-icon" alt="" />
                                     </a>
-                                    <button type="button" class="dz-card-more-btn" aria-expanded="false">
+                                    <a href="#" class="dz-card-more-btn">
                                         <span>Read More</span>
                                         <img src="nemonic1.png" class="btn-icon" alt="" />
-                                    </button>
+                                    </a>
                                 </div>
                             </div>
                         </article>
+                    </div>
+                    <div class="col-12 col-md-4 col-xl-3 d-flex" data-cat="cat-wellness">
                         <article class="dz-treatment-card">
                             <div class="dz-card-media">
                                 <img src="https://images.unsplash.com/photo-1584515933487-779824d29309?w=800&q=80"
@@ -1911,10 +1981,10 @@
                                         <span>Book Now</span>
                                         <img src="nemonic1.png" class="btn-icon" alt="" />
                                     </a>
-                                    <button type="button" class="dz-card-more-btn" aria-expanded="false">
+                                    <a href="#" class="dz-card-more-btn">
                                         <span>Read More</span>
                                         <img src="nemonic1.png" class="btn-icon" alt="" />
-                                    </button>
+                                    </a>
                                 </div>
                             </div>
                         </article>
@@ -1922,7 +1992,6 @@
                 </div>
             </div>
         </section>
-
 
     </main>
 
@@ -1937,69 +2006,86 @@
     <script src="script.js?v=3.3"></script>
 
     <script>
-            (function () {
-                'use strict';
+        // Concern hub tabs: pin the pill under the header while scrolling; a tab filters
+        // the single grid and retitles the heading. "All" shows every concern, ungrouped.
+        (function () {
+            var holder = document.getElementById('bxTocHolder');
+            var toc = document.getElementById('bxToc');
+            var tabs = Array.prototype.slice.call(document.querySelectorAll('#hubTabs .concern-tab-btn'));
+            var cols = Array.prototype.slice.call(document.querySelectorAll('#hubGrid [data-cat]'));
+            var eyebrow = document.getElementById('hubEyebrow');
+            var title = document.getElementById('hubTitle');
+            var desc = document.getElementById('hubDesc');
+            if (!holder || !toc || !tabs.length) return;
 
-                var tracks = document.querySelectorAll('.dz-carousel-track');
+            var HEAD = {
+                'all': ['CLINICAL DIRECTORY', 'All <span class="scribble">Concerns</span>',
+                    'Every concern we treat across face, body, hair, ageing and wellness, in one place. Choose an area to narrow the list.'],
+                'cat-face': ['FACE AESTHETICS', 'Face <span class="scribble">Concerns</span>',
+                    'Evidence-led diagnostic analysis and physician protocols formulated for facial contouring, periorbital hollowing, pigmentary disorders, and structural symmetry.'],
+                'cat-body': ['BODY ARCHITECTURE', 'Body <span class="scribble">Concerns</span>',
+                    'Targeted medical dermatology and contouring therapies addressing stretch marks, localized fat, pigmentation and skin texture across the body.'],
+                'cat-hair': ['FOLLICULAR RESTORATION', 'Hair <span class="scribble">Concerns</span>',
+                    'Trichological diagnostics and autologous regenerative bio-therapies engineered to stimulate follicles, density and scalp health.'],
+                'cat-ageing': ['BIO-REGENERATION', 'Ageing <span class="scribble">Concerns</span>',
+                    'Advanced restorative and cellular longevity protocols designed to restore volumetric structure, firmness and skin quality.'],
+                'cat-wellness': ['CELLULAR LONGEVITY', 'Wellness <span class="scribble">Concerns</span>',
+                    'Integrative functional medicine protocols, endocrine balancing, and cellular nutrient therapies for whole-body well-being.']
+            };
+            var ticking = false;
 
-                // Initialize mouse cursor scroll for each category track
-                tracks.forEach(function (track) {
-                    var isDown = false;
-                    var startX = 0;
-                    var scrollStart = 0;
-                    var hasDragged = false;
+            function headerH() {
+                var nav = document.getElementById('pill-nav');
+                return nav ? Math.max(0, nav.getBoundingClientRect().bottom) : 80;
+            }
 
-                    track.addEventListener('mousedown', function (e) {
-                        isDown = true;
-                        hasDragged = false;
-                        track.classList.add('is-dragging');
-                        startX = e.pageX - track.offsetLeft;
-                        scrollStart = track.scrollLeft;
-                    });
+            function update() {
+                ticking = false;
+                var top = headerH();
+                toc.style.setProperty('--bx-toc-top', top + 'px');
+                toc.classList.toggle('is-fixed', holder.getBoundingClientRect().top <= top);
+            }
 
-                    track.addEventListener('mouseleave', function () {
-                        if (isDown) {
-                            isDown = false;
-                            track.classList.remove('is-dragging');
-                        }
-                    });
+            function onScroll() {
+                if (!ticking) { ticking = true; requestAnimationFrame(update); }
+            }
 
-                    track.addEventListener('mouseup', function () {
-                        if (isDown) {
-                            isDown = false;
-                            track.classList.remove('is-dragging');
-                        }
-                    });
-
-                    track.addEventListener('mousemove', function (e) {
-                        if (!isDown) return;
-                        e.preventDefault();
-                        var x = e.pageX - track.offsetLeft;
-                        var walk = (x - startX) * 1.6;
-                        if (Math.abs(walk) > 4) {
-                            hasDragged = true;
-                        }
-                        track.scrollLeft = scrollStart - walk;
-                    });
-
-                    // Prevent accidental link clicks when dragging with cursor
-                    track.addEventListener('click', function (e) {
-                        if (hasDragged) {
-                            e.preventDefault();
-                            e.stopPropagation();
-                            hasDragged = false;
-                        }
-                    }, true);
-
-                    // Smooth horizontal wheel scroll support
-                    track.addEventListener('wheel', function (e) {
-                        if (Math.abs(e.deltaX) < Math.abs(e.deltaY)) {
-                            // User is scrolling vertically with wheel, assist horizontal scrolling gracefully
-                            track.scrollLeft += e.deltaY * 0.9;
-                        }
-                    }, { passive: true });
+            function applyFilter(key, scroll) {
+                tabs.forEach(function (b) {
+                    var on = b.dataset.filter === key;
+                    b.classList.toggle('active', on);
+                    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+                    if (on && b.scrollIntoView) b.scrollIntoView({ block: 'nearest', inline: 'center' });
                 });
-            })();
+                cols.forEach(function (c) {
+                    c.classList.toggle('is-filtered-out', key !== 'all' && c.dataset.cat !== key);
+                });
+                var h = HEAD[key] || HEAD.all;
+                if (eyebrow) eyebrow.textContent = h[0];
+                if (title) title.innerHTML = h[1];
+                if (desc) desc.textContent = h[2];
+                if (scroll && holder.getBoundingClientRect().top < headerH()) {
+                    // the list is shorter now: come back up to the heading
+                    var sec = document.getElementById('concerns-hub');
+                    var y = window.pageYOffset + sec.getBoundingClientRect().top - headerH();
+                    window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+                }
+                update();
+            }
+
+            tabs.forEach(function (b) {
+                b.addEventListener('click', function () { applyFilter(b.dataset.filter, true); });
+            });
+
+            // Deep link: concerns.html#cat-hair opens the page already filtered to Hair
+            var hash = (location.hash || '').replace('#', '');
+            if (hash && HEAD[hash]) applyFilter(hash, false);
+
+            window.addEventListener('scroll', onScroll, { passive: true });
+            window.addEventListener('resize', onScroll);
+            window.addEventListener('load', update);
+            update();
+        })();
     </script>
 
     <!-- Floating Bottom Action Bar -->
@@ -2036,8 +2122,8 @@
     </div>
 
     <script>
-        // Treatment cards: "Read More" (or a click on the clamped "..." text) unfolds the
-        // full description; click again to fold it back.
+        // Treatment cards: a click on the clamped "..." text shows the full description
+        // (click again to fold it back). "Read More" is a plain link to the treatment page.
         (function () {
             var cards = document.querySelectorAll('.dz-treatments-page .dz-treatment-card');
             function measure() {
@@ -2047,26 +2133,18 @@
                     card.classList.toggle('is-clamped', !!txt && txt.scrollHeight > txt.clientHeight + 1);
                 });
             }
-            function toggle(card) {
-                var btn = card.querySelector('.dz-card-more-btn');
-                var label = btn && btn.querySelector('span');
-                if (card.classList.contains('is-expanded')) {
-                    card.classList.remove('is-expanded');
-                    if (label) label.textContent = 'Read More';
-                    if (btn) btn.setAttribute('aria-expanded', 'false');
-                    measure();
-                } else if (card.classList.contains('is-clamped')) {
-                    card.classList.add('is-expanded');
-                    card.classList.remove('is-clamped');
-                    if (label) label.textContent = 'Read Less';
-                    if (btn) btn.setAttribute('aria-expanded', 'true');
-                }
-            }
             cards.forEach(function (card) {
                 var txt = card.querySelector('.dz-card-text');
-                var btn = card.querySelector('button.dz-card-more-btn');
-                if (txt) txt.addEventListener('click', function () { toggle(card); });
-                if (btn) btn.addEventListener('click', function (e) { e.preventDefault(); toggle(card); });
+                if (!txt) return;
+                txt.addEventListener('click', function () {
+                    if (card.classList.contains('is-expanded')) {
+                        card.classList.remove('is-expanded');
+                        measure();
+                    } else if (card.classList.contains('is-clamped')) {
+                        card.classList.add('is-expanded');
+                        card.classList.remove('is-clamped');
+                    }
+                });
             });
             measure();
             window.addEventListener('load', measure);
