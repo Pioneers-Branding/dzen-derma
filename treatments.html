@@ -625,7 +625,7 @@
                     <div class="nemonic-line hf-hero-line"></div>
                 </div>
                 <h1 class="page-title mb-3 hf-hero-title">
-                    Clinical <span class="scribble">Treatments</span>
+                    Treatments
                 </h1>
             </div>
 
@@ -644,30 +644,33 @@
             style="padding-top: 35px !important;">
             <div class="container">
                 <div class="section-header text-center mb-3">
-                    <span class="section-subtitle" id="hubEyebrow">CLINICAL DIRECTORY</span>
+
+                    <h2 class="section-title" id="hubTitle">All <span class="scribble">Treatments</span></h2>
                     <div class="nemonic-separator">
                         <div class="nemonic-line"></div>
                         <img src="logo-header.png" alt="nemonic" class="nemonic-icon" />
                         <div class="nemonic-line"></div>
                     </div>
-                    <h2 class="section-title" id="hubTitle">All <span class="scribble">Treatments</span></h2>
-                    <p class="section-desc mx-auto" id="hubDesc" style="max-width: 760px; color: #5C4A3A;">
-                        Every treatment we offer across face, body, hair, anti-ageing and wellness, in one place.
-                        Choose an area to narrow the list.
-                    </p>
                 </div>
 
                 <!-- Area tabs (same pill as the home page); pin under the header while scrolling -->
                 <div class="bx-toc-holder" id="bxTocHolder">
                     <div class="bx-toc" id="bxToc">
                         <div class="concerns-tabs-wrapper">
-                            <div class="concerns-tabs" id="hubTabs" role="tablist" aria-label="Filter treatments by area">
-                                <button type="button" class="concern-tab-btn active" data-filter="all" aria-pressed="true">All</button>
-                                <button type="button" class="concern-tab-btn" data-filter="cat-face" aria-pressed="false">Face</button>
-                                <button type="button" class="concern-tab-btn" data-filter="cat-body" aria-pressed="false">Body</button>
-                                <button type="button" class="concern-tab-btn" data-filter="cat-hair" aria-pressed="false">Hair</button>
-                                <button type="button" class="concern-tab-btn" data-filter="cat-anti-ageing" aria-pressed="false">Anti-Ageing</button>
-                                <button type="button" class="concern-tab-btn" data-filter="cat-wellness" aria-pressed="false">Wellness</button>
+                            <div class="concerns-tabs" id="hubTabs" role="tablist"
+                                aria-label="Filter treatments by area">
+                                <button type="button" class="concern-tab-btn active" data-filter="all"
+                                    aria-pressed="true">All</button>
+                                <button type="button" class="concern-tab-btn" data-filter="cat-face"
+                                    aria-pressed="false">Face</button>
+                                <button type="button" class="concern-tab-btn" data-filter="cat-body"
+                                    aria-pressed="false">Body</button>
+                                <button type="button" class="concern-tab-btn" data-filter="cat-hair"
+                                    aria-pressed="false">Hair</button>
+                                <button type="button" class="concern-tab-btn" data-filter="cat-anti-ageing"
+                                    aria-pressed="false">Anti-Ageing</button>
+                                <button type="button" class="concern-tab-btn" data-filter="cat-wellness"
+                                    aria-pressed="false">Wellness</button>
                             </div>
                         </div>
                     </div>
@@ -1694,86 +1697,86 @@
     <script src="script.js?v=3.3"></script>
 
     <script>
-        // Treatment hub tabs: pin the pill under the header while scrolling; a tab filters
-        // the single grid and retitles the heading. "All" shows every treatment, ungrouped.
-        (function () {
-            var holder = document.getElementById('bxTocHolder');
-            var toc = document.getElementById('bxToc');
-            var tabs = Array.prototype.slice.call(document.querySelectorAll('#hubTabs .concern-tab-btn'));
-            var cols = Array.prototype.slice.call(document.querySelectorAll('#hubGrid [data-cat]'));
-            var eyebrow = document.getElementById('hubEyebrow');
-            var title = document.getElementById('hubTitle');
-            var desc = document.getElementById('hubDesc');
-            if (!holder || !toc || !tabs.length) return;
+            // Treatment hub tabs: pin the pill under the header while scrolling; a tab filters
+            // the single grid and retitles the heading. "All" shows every treatment, ungrouped.
+            (function () {
+                var holder = document.getElementById('bxTocHolder');
+                var toc = document.getElementById('bxToc');
+                var tabs = Array.prototype.slice.call(document.querySelectorAll('#hubTabs .concern-tab-btn'));
+                var cols = Array.prototype.slice.call(document.querySelectorAll('#hubGrid [data-cat]'));
+                var eyebrow = document.getElementById('hubEyebrow');
+                var title = document.getElementById('hubTitle');
+                var desc = document.getElementById('hubDesc');
+                if (!holder || !toc || !tabs.length) return;
 
-            var HEAD = {
-                'all': ['CLINICAL DIRECTORY', 'All <span class="scribble">Treatments</span>',
-                    'Every treatment we offer across face, body, hair, anti-ageing and wellness, in one place. Choose an area to narrow the list.'],
-                'cat-face': ['FACE AESTHETICS', 'Face <span class="scribble">Treatments</span>',
-                    'Physician-led resurfacing, ultrasound SMAS contraction, and targeted facial micro-injections formulated to revitalize skin clarity, refine pore architecture, and sculpt youthful facial symmetry.'],
-                'cat-body': ['BODY ARCHITECTURE', 'Body <span class="scribble">Treatments</span>',
-                    'Advanced body resurfacing lasers, permanent sweat gland eradication, non-surgical vector lifting, and localized lipolysis calibrated to restore smooth skin and sculpted proportions.'],
-                'cat-hair': ['FOLLICULAR RESTORATION', 'Hair <span class="scribble">Treatments</span>',
-                    'Autologous plasma growth factors, cellular exosome signaling nanovesicles, and scalp micro-channeling designed to arrest thinning and reignite dormant root anchorage.'],
-                'cat-anti-ageing': ['BIO-REGENERATION', 'Anti-Ageing <span class="scribble">Treatments</span>',
-                    'Physician-executed volumetric replenishment, biocompatible structural thread vectoring, pure polynucleotide biostimulators, and wrinkle relaxation to honor natural youthful harmony.'],
-                'cat-wellness': ['CELLULAR LONGEVITY', 'Wellness <span class="scribble">Treatments</span>',
-                    'Physician-formulated intravenous micronutrient elixirs, hyperbaric oxygen chambers, medical ozone therapy, and bio-identical hormone balance to replenish cellular vitality from within.']
-            };
-            var ticking = false;
+                var HEAD = {
+                    'all': ['CLINICAL DIRECTORY', 'All <span class="scribble">Treatments</span>',
+                        'Every treatment we offer across face, body, hair, anti-ageing and wellness, in one place. Choose an area to narrow the list.'],
+                    'cat-face': ['FACE AESTHETICS', 'Face <span class="scribble">Treatments</span>',
+                        'Physician-led resurfacing, ultrasound SMAS contraction, and targeted facial micro-injections formulated to revitalize skin clarity, refine pore architecture, and sculpt youthful facial symmetry.'],
+                    'cat-body': ['BODY ARCHITECTURE', 'Body <span class="scribble">Treatments</span>',
+                        'Advanced body resurfacing lasers, permanent sweat gland eradication, non-surgical vector lifting, and localized lipolysis calibrated to restore smooth skin and sculpted proportions.'],
+                    'cat-hair': ['FOLLICULAR RESTORATION', 'Hair <span class="scribble">Treatments</span>',
+                        'Autologous plasma growth factors, cellular exosome signaling nanovesicles, and scalp micro-channeling designed to arrest thinning and reignite dormant root anchorage.'],
+                    'cat-anti-ageing': ['BIO-REGENERATION', 'Anti-Ageing <span class="scribble">Treatments</span>',
+                        'Physician-executed volumetric replenishment, biocompatible structural thread vectoring, pure polynucleotide biostimulators, and wrinkle relaxation to honor natural youthful harmony.'],
+                    'cat-wellness': ['CELLULAR LONGEVITY', 'Wellness <span class="scribble">Treatments</span>',
+                        'Physician-formulated intravenous micronutrient elixirs, hyperbaric oxygen chambers, medical ozone therapy, and bio-identical hormone balance to replenish cellular vitality from within.']
+                };
+                var ticking = false;
 
-            function headerH() {
-                var nav = document.getElementById('pill-nav');
-                return nav ? Math.max(0, nav.getBoundingClientRect().bottom) : 80;
-            }
-
-            function update() {
-                ticking = false;
-                var top = headerH();
-                toc.style.setProperty('--bx-toc-top', top + 'px');
-                toc.classList.toggle('is-fixed', holder.getBoundingClientRect().top <= top);
-            }
-
-            function onScroll() {
-                if (!ticking) { ticking = true; requestAnimationFrame(update); }
-            }
-
-            function applyFilter(key, scroll) {
-                tabs.forEach(function (b) {
-                    var on = b.dataset.filter === key;
-                    b.classList.toggle('active', on);
-                    b.setAttribute('aria-pressed', on ? 'true' : 'false');
-                    if (on && b.scrollIntoView) b.scrollIntoView({ block: 'nearest', inline: 'center' });
-                });
-                cols.forEach(function (c) {
-                    c.classList.toggle('is-filtered-out', key !== 'all' && c.dataset.cat !== key);
-                });
-                var h = HEAD[key] || HEAD.all;
-                if (eyebrow) eyebrow.textContent = h[0];
-                if (title) title.innerHTML = h[1];
-                if (desc) desc.textContent = h[2];
-                if (scroll && holder.getBoundingClientRect().top < headerH()) {
-                    // the list is shorter now: come back up to the heading
-                    var sec = document.getElementById('treatments-hub');
-                    var y = window.pageYOffset + sec.getBoundingClientRect().top - headerH();
-                    window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+                function headerH() {
+                    var nav = document.getElementById('pill-nav');
+                    return nav ? Math.max(0, nav.getBoundingClientRect().bottom) : 80;
                 }
+
+                function update() {
+                    ticking = false;
+                    var top = headerH();
+                    toc.style.setProperty('--bx-toc-top', top + 'px');
+                    toc.classList.toggle('is-fixed', holder.getBoundingClientRect().top <= top);
+                }
+
+                function onScroll() {
+                    if (!ticking) { ticking = true; requestAnimationFrame(update); }
+                }
+
+                function applyFilter(key, scroll) {
+                    tabs.forEach(function (b) {
+                        var on = b.dataset.filter === key;
+                        b.classList.toggle('active', on);
+                        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+                        if (on && b.scrollIntoView) b.scrollIntoView({ block: 'nearest', inline: 'center' });
+                    });
+                    cols.forEach(function (c) {
+                        c.classList.toggle('is-filtered-out', key !== 'all' && c.dataset.cat !== key);
+                    });
+                    var h = HEAD[key] || HEAD.all;
+                    if (eyebrow) eyebrow.textContent = h[0];
+                    if (title) title.innerHTML = h[1];
+                    if (desc) desc.textContent = h[2];
+                    if (scroll && holder.getBoundingClientRect().top < headerH()) {
+                        // the list is shorter now: come back up to the heading
+                        var sec = document.getElementById('treatments-hub');
+                        var y = window.pageYOffset + sec.getBoundingClientRect().top - headerH();
+                        window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+                    }
+                    update();
+                }
+
+                tabs.forEach(function (b) {
+                    b.addEventListener('click', function () { applyFilter(b.dataset.filter, true); });
+                });
+
+                // Deep link: treatments.html#cat-hair opens the page already filtered to Hair
+                var hash = (location.hash || '').replace('#', '');
+                if (hash && HEAD[hash]) applyFilter(hash, false);
+
+                window.addEventListener('scroll', onScroll, { passive: true });
+                window.addEventListener('resize', onScroll);
+                window.addEventListener('load', update);
                 update();
-            }
-
-            tabs.forEach(function (b) {
-                b.addEventListener('click', function () { applyFilter(b.dataset.filter, true); });
-            });
-
-            // Deep link: treatments.html#cat-hair opens the page already filtered to Hair
-            var hash = (location.hash || '').replace('#', '');
-            if (hash && HEAD[hash]) applyFilter(hash, false);
-
-            window.addEventListener('scroll', onScroll, { passive: true });
-            window.addEventListener('resize', onScroll);
-            window.addEventListener('load', update);
-            update();
-        })();
+            })();
     </script>
 
     <!-- Floating Bottom Action Bar -->

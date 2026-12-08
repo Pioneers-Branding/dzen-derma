@@ -582,6 +582,29 @@
             white-space: nowrap;
         }
 
+        /* Phones: let a long bucket title wrap instead of pushing the count off-screen */
+        @media (max-width: 767.98px) {
+            .fc-bucket__head {
+                flex-wrap: wrap;
+                gap: 8px 12px;
+            }
+
+            .fc-bucket__title {
+                white-space: normal;
+                font-size: 20px;
+                flex: 1 1 auto;
+                min-width: 0;
+            }
+
+            .fc-bucket__line {
+                display: none;
+            }
+
+            .fc-bucket__count {
+                flex: 0 0 auto;
+            }
+        }
+
         .fc-bucket__desc {
             font-family: 'Inter', system-ui, sans-serif;
             font-size: 14px;
@@ -641,10 +664,6 @@
                     </div>
                     <h2 class="section-title" id="face-concerns-title">Concerns we <span class="scribble">Treat</span>
                     </h2>
-                    <p class="section-desc mx-auto" style="max-width: 760px; color: #5C4A3A;">
-                        Every facial concern we see in clinic, from the eyes and lips to the jawline and neck.
-                        Each is assessed on its own terms before a treatment plan is suggested.
-                    </p>
                 </div>
 
                 <div class="row g-4 fc-grid">
@@ -1044,10 +1063,6 @@
                     </div>
                     <h2 class="section-title" id="face-treatments-title">Treatments by <span
                             class="scribble">Type</span></h2>
-                    <p class="section-desc mx-auto" style="max-width: 760px; color: #5C4A3A;">
-                        Our face treatments grouped by how they work. Most plans combine more than one type, chosen
-                        after a consultation.
-                    </p>
                 </div>
 
                 <div class="fc-bucket" id="type-injectables">
@@ -1056,8 +1071,6 @@
                         <span class="fc-bucket__line" aria-hidden="true"></span>
                         <span class="fc-bucket__count">3 treatments</span>
                     </div>
-                    <p class="fc-bucket__desc">Precisely placed injectable treatments for hydration, contour and
-                        definition.</p>
                     <div class="dz-carousel-track-wrapper">
                         <div class="dz-carousel-track" role="region" aria-label="Injectables face treatments">
                             <article class="dz-treatment-card" id="t-mesotherapy">
@@ -1141,8 +1154,6 @@
                         <span class="fc-bucket__line" aria-hidden="true"></span>
                         <span class="fc-bucket__count">4 treatments</span>
                     </div>
-                    <p class="fc-bucket__desc">Laser, ultrasound and radiofrequency devices that work beneath the
-                        surface.</p>
                     <div class="dz-carousel-track-wrapper">
                         <div class="dz-carousel-track" role="region" aria-label="Energy-Based face treatments">
                             <article class="dz-treatment-card" id="t-lhr-face">
@@ -1250,8 +1261,6 @@
                         <span class="fc-bucket__line" aria-hidden="true"></span>
                         <span class="fc-bucket__count">5 treatments</span>
                     </div>
-                    <p class="fc-bucket__desc">Clinic-grade facials and resurfacing protocols for clarity, texture and
-                        glow.</p>
                     <div class="dz-carousel-track-wrapper">
                         <div class="dz-carousel-track" role="region"
                             aria-label="Facials, Peels & Resurfacing face treatments">

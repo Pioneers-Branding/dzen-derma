@@ -65,8 +65,8 @@
             <ul class="pnav-drawer__list">
                 <li><a href="#" class="pnav-drawer__step" data-step="area" aria-haspopup="true" aria-expanded="false"
                         aria-controls="pnav-panel-area">Explore by Area <span>→</span></a></li>
-                <li><a href="treatments.html">Explore by Treatment <span>→</span></a></li>
-                <li><a href="concerns.html">Explore by Concern <span>→</span></a></li>
+                <li><a href="#">Explore by Treatment <span>→</span></a></li>
+                <li><a href="#">Explore by Concern <span>→</span></a></li>
             </ul>
         </div>
 
@@ -78,10 +78,10 @@
             </button>
             <p class="pnav-drawer__panel-title">Explore by Area</p>
             <ul class="pnav-drawer__list">
-                <li><a href="face.html">Face <span>→</span></a></li>
-                <li><a href="treatments.html#cat-body">Body <span>→</span></a></li>
-                <li><a href="treatments.html#cat-hair">Hair <span>→</span></a></li>
-                <li><a href="treatments.html#cat-anti-ageing">Ageing &amp; Longevity <span>→</span></a></li>
+                <li><a href="#">Face <span>→</span></a></li>
+                <li><a href="#">Body <span>→</span></a></li>
+                <li><a href="#">Hair <span>→</span></a></li>
+                <li><a href="#">Ageing &amp; Longevity <span>→</span></a></li>
             </ul>
         </div>
     </div>

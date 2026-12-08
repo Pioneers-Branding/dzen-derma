@@ -509,6 +509,7 @@
             filter: brightness(0) invert(1);
             transform: rotate(45deg);
         }
+
         /* ═══════ Concern hub: tab pill (home-page .concerns-tabs look) that pins under the
            header once the page scrolls past it ═══════ */
         .bx-toc-holder {
@@ -613,7 +614,7 @@
                     <div class="nemonic-line hf-hero-line"></div>
                 </div>
                 <h1 class="page-title mb-3 hf-hero-title">
-                    Aesthetic <span class="scribble">Concerns</span>
+                    Concerns
                 </h1>
             </div>
 
@@ -635,17 +636,13 @@
             style="padding-top: 35px !important;">
             <div class="container">
                 <div class="section-header text-center mb-3">
-                    <span class="section-subtitle" id="hubEyebrow">CLINICAL DIRECTORY</span>
+
+                    <h2 class="section-title" id="hubTitle">All <span class="scribble">Concerns</span></h2>
                     <div class="nemonic-separator">
                         <div class="nemonic-line"></div>
                         <img src="logo-header.png" alt="nemonic" class="nemonic-icon" />
                         <div class="nemonic-line"></div>
                     </div>
-                    <h2 class="section-title" id="hubTitle">All <span class="scribble">Concerns</span></h2>
-                    <p class="section-desc mx-auto" id="hubDesc" style="max-width: 760px; color: #5C4A3A;">
-                        Every concern we treat across face, body, hair, ageing and wellness, in one place. Choose an
-                        area to narrow the list.
-                    </p>
                 </div>
 
                 <!-- Area tabs (same pill as the home page); pin under the header while scrolling -->
@@ -653,12 +650,18 @@
                     <div class="bx-toc" id="bxToc">
                         <div class="concerns-tabs-wrapper">
                             <div class="concerns-tabs" id="hubTabs" role="tablist" aria-label="Filter concerns by area">
-                                <button type="button" class="concern-tab-btn active" data-filter="all" aria-pressed="true">All</button>
-                                <button type="button" class="concern-tab-btn" data-filter="cat-face" aria-pressed="false">Face</button>
-                                <button type="button" class="concern-tab-btn" data-filter="cat-body" aria-pressed="false">Body</button>
-                                <button type="button" class="concern-tab-btn" data-filter="cat-hair" aria-pressed="false">Hair</button>
-                                <button type="button" class="concern-tab-btn" data-filter="cat-ageing" aria-pressed="false">Ageing</button>
-                                <button type="button" class="concern-tab-btn" data-filter="cat-wellness" aria-pressed="false">Wellness</button>
+                                <button type="button" class="concern-tab-btn active" data-filter="all"
+                                    aria-pressed="true">All</button>
+                                <button type="button" class="concern-tab-btn" data-filter="cat-face"
+                                    aria-pressed="false">Face</button>
+                                <button type="button" class="concern-tab-btn" data-filter="cat-body"
+                                    aria-pressed="false">Body</button>
+                                <button type="button" class="concern-tab-btn" data-filter="cat-hair"
+                                    aria-pressed="false">Hair</button>
+                                <button type="button" class="concern-tab-btn" data-filter="cat-ageing"
+                                    aria-pressed="false">Ageing</button>
+                                <button type="button" class="concern-tab-btn" data-filter="cat-wellness"
+                                    aria-pressed="false">Wellness</button>
                             </div>
                         </div>
                     </div>
@@ -2006,86 +2009,86 @@
     <script src="script.js?v=3.3"></script>
 
     <script>
-        // Concern hub tabs: pin the pill under the header while scrolling; a tab filters
-        // the single grid and retitles the heading. "All" shows every concern, ungrouped.
-        (function () {
-            var holder = document.getElementById('bxTocHolder');
-            var toc = document.getElementById('bxToc');
-            var tabs = Array.prototype.slice.call(document.querySelectorAll('#hubTabs .concern-tab-btn'));
-            var cols = Array.prototype.slice.call(document.querySelectorAll('#hubGrid [data-cat]'));
-            var eyebrow = document.getElementById('hubEyebrow');
-            var title = document.getElementById('hubTitle');
-            var desc = document.getElementById('hubDesc');
-            if (!holder || !toc || !tabs.length) return;
+            // Concern hub tabs: pin the pill under the header while scrolling; a tab filters
+            // the single grid and retitles the heading. "All" shows every concern, ungrouped.
+            (function () {
+                var holder = document.getElementById('bxTocHolder');
+                var toc = document.getElementById('bxToc');
+                var tabs = Array.prototype.slice.call(document.querySelectorAll('#hubTabs .concern-tab-btn'));
+                var cols = Array.prototype.slice.call(document.querySelectorAll('#hubGrid [data-cat]'));
+                var eyebrow = document.getElementById('hubEyebrow');
+                var title = document.getElementById('hubTitle');
+                var desc = document.getElementById('hubDesc');
+                if (!holder || !toc || !tabs.length) return;
 
-            var HEAD = {
-                'all': ['CLINICAL DIRECTORY', 'All <span class="scribble">Concerns</span>',
-                    'Every concern we treat across face, body, hair, ageing and wellness, in one place. Choose an area to narrow the list.'],
-                'cat-face': ['FACE AESTHETICS', 'Face <span class="scribble">Concerns</span>',
-                    'Evidence-led diagnostic analysis and physician protocols formulated for facial contouring, periorbital hollowing, pigmentary disorders, and structural symmetry.'],
-                'cat-body': ['BODY ARCHITECTURE', 'Body <span class="scribble">Concerns</span>',
-                    'Targeted medical dermatology and contouring therapies addressing stretch marks, localized fat, pigmentation and skin texture across the body.'],
-                'cat-hair': ['FOLLICULAR RESTORATION', 'Hair <span class="scribble">Concerns</span>',
-                    'Trichological diagnostics and autologous regenerative bio-therapies engineered to stimulate follicles, density and scalp health.'],
-                'cat-ageing': ['BIO-REGENERATION', 'Ageing <span class="scribble">Concerns</span>',
-                    'Advanced restorative and cellular longevity protocols designed to restore volumetric structure, firmness and skin quality.'],
-                'cat-wellness': ['CELLULAR LONGEVITY', 'Wellness <span class="scribble">Concerns</span>',
-                    'Integrative functional medicine protocols, endocrine balancing, and cellular nutrient therapies for whole-body well-being.']
-            };
-            var ticking = false;
+                var HEAD = {
+                    'all': ['CLINICAL DIRECTORY', 'All <span class="scribble">Concerns</span>',
+                        'Every concern we treat across face, body, hair, ageing and wellness, in one place. Choose an area to narrow the list.'],
+                    'cat-face': ['FACE AESTHETICS', 'Face <span class="scribble">Concerns</span>',
+                        'Evidence-led diagnostic analysis and physician protocols formulated for facial contouring, periorbital hollowing, pigmentary disorders, and structural symmetry.'],
+                    'cat-body': ['BODY ARCHITECTURE', 'Body <span class="scribble">Concerns</span>',
+                        'Targeted medical dermatology and contouring therapies addressing stretch marks, localized fat, pigmentation and skin texture across the body.'],
+                    'cat-hair': ['FOLLICULAR RESTORATION', 'Hair <span class="scribble">Concerns</span>',
+                        'Trichological diagnostics and autologous regenerative bio-therapies engineered to stimulate follicles, density and scalp health.'],
+                    'cat-ageing': ['BIO-REGENERATION', 'Ageing <span class="scribble">Concerns</span>',
+                        'Advanced restorative and cellular longevity protocols designed to restore volumetric structure, firmness and skin quality.'],
+                    'cat-wellness': ['CELLULAR LONGEVITY', 'Wellness <span class="scribble">Concerns</span>',
+                        'Integrative functional medicine protocols, endocrine balancing, and cellular nutrient therapies for whole-body well-being.']
+                };
+                var ticking = false;
 
-            function headerH() {
-                var nav = document.getElementById('pill-nav');
-                return nav ? Math.max(0, nav.getBoundingClientRect().bottom) : 80;
-            }
-
-            function update() {
-                ticking = false;
-                var top = headerH();
-                toc.style.setProperty('--bx-toc-top', top + 'px');
-                toc.classList.toggle('is-fixed', holder.getBoundingClientRect().top <= top);
-            }
-
-            function onScroll() {
-                if (!ticking) { ticking = true; requestAnimationFrame(update); }
-            }
-
-            function applyFilter(key, scroll) {
-                tabs.forEach(function (b) {
-                    var on = b.dataset.filter === key;
-                    b.classList.toggle('active', on);
-                    b.setAttribute('aria-pressed', on ? 'true' : 'false');
-                    if (on && b.scrollIntoView) b.scrollIntoView({ block: 'nearest', inline: 'center' });
-                });
-                cols.forEach(function (c) {
-                    c.classList.toggle('is-filtered-out', key !== 'all' && c.dataset.cat !== key);
-                });
-                var h = HEAD[key] || HEAD.all;
-                if (eyebrow) eyebrow.textContent = h[0];
-                if (title) title.innerHTML = h[1];
-                if (desc) desc.textContent = h[2];
-                if (scroll && holder.getBoundingClientRect().top < headerH()) {
-                    // the list is shorter now: come back up to the heading
-                    var sec = document.getElementById('concerns-hub');
-                    var y = window.pageYOffset + sec.getBoundingClientRect().top - headerH();
-                    window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+                function headerH() {
+                    var nav = document.getElementById('pill-nav');
+                    return nav ? Math.max(0, nav.getBoundingClientRect().bottom) : 80;
                 }
+
+                function update() {
+                    ticking = false;
+                    var top = headerH();
+                    toc.style.setProperty('--bx-toc-top', top + 'px');
+                    toc.classList.toggle('is-fixed', holder.getBoundingClientRect().top <= top);
+                }
+
+                function onScroll() {
+                    if (!ticking) { ticking = true; requestAnimationFrame(update); }
+                }
+
+                function applyFilter(key, scroll) {
+                    tabs.forEach(function (b) {
+                        var on = b.dataset.filter === key;
+                        b.classList.toggle('active', on);
+                        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+                        if (on && b.scrollIntoView) b.scrollIntoView({ block: 'nearest', inline: 'center' });
+                    });
+                    cols.forEach(function (c) {
+                        c.classList.toggle('is-filtered-out', key !== 'all' && c.dataset.cat !== key);
+                    });
+                    var h = HEAD[key] || HEAD.all;
+                    if (eyebrow) eyebrow.textContent = h[0];
+                    if (title) title.innerHTML = h[1];
+                    if (desc) desc.textContent = h[2];
+                    if (scroll && holder.getBoundingClientRect().top < headerH()) {
+                        // the list is shorter now: come back up to the heading
+                        var sec = document.getElementById('concerns-hub');
+                        var y = window.pageYOffset + sec.getBoundingClientRect().top - headerH();
+                        window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+                    }
+                    update();
+                }
+
+                tabs.forEach(function (b) {
+                    b.addEventListener('click', function () { applyFilter(b.dataset.filter, true); });
+                });
+
+                // Deep link: concerns.html#cat-hair opens the page already filtered to Hair
+                var hash = (location.hash || '').replace('#', '');
+                if (hash && HEAD[hash]) applyFilter(hash, false);
+
+                window.addEventListener('scroll', onScroll, { passive: true });
+                window.addEventListener('resize', onScroll);
+                window.addEventListener('load', update);
                 update();
-            }
-
-            tabs.forEach(function (b) {
-                b.addEventListener('click', function () { applyFilter(b.dataset.filter, true); });
-            });
-
-            // Deep link: concerns.html#cat-hair opens the page already filtered to Hair
-            var hash = (location.hash || '').replace('#', '');
-            if (hash && HEAD[hash]) applyFilter(hash, false);
-
-            window.addEventListener('scroll', onScroll, { passive: true });
-            window.addEventListener('resize', onScroll);
-            window.addEventListener('load', update);
-            update();
-        })();
+            })();
     </script>
 
     <!-- Floating Bottom Action Bar -->
