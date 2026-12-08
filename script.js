@@ -152,6 +152,36 @@
             // Hover pause/resume removed along with autoplay — there is nothing to
             // pause, and the mouseleave half would have restarted the interval and
             // brought auto-sliding back the first time the cursor left the hero.
+
+            // ── Touch swipe (mobile): swipe left = next, swipe right = previous.
+            //    Listens on the whole hero so the swipe works over the text, the
+            //    video and the dots. Vertical finger movement is left to the page
+            //    so normal scrolling through the hero is unaffected.
+            const swipeArea = slider.closest('.hero') || slider;
+            let touchStartX = 0, touchStartY = 0, touchActive = false;
+            const SWIPE_MIN = 40;      // px of horizontal travel needed
+
+            swipeArea.addEventListener('touchstart', function (e) {
+                if (e.touches.length !== 1) return;
+                touchActive = true;
+                touchStartX = e.touches[0].clientX;
+                touchStartY = e.touches[0].clientY;
+            }, { passive: true });
+
+            swipeArea.addEventListener('touchend', function (e) {
+                if (!touchActive) return;
+                touchActive = false;
+                const t = e.changedTouches && e.changedTouches[0];
+                if (!t) return;
+                const dx = t.clientX - touchStartX;
+                const dy = t.clientY - touchStartY;
+                // mostly horizontal and far enough
+                if (Math.abs(dx) < SWIPE_MIN || Math.abs(dx) < Math.abs(dy) * 1.2) return;
+                if (dx < 0) nextSlide(); else prevSlide();
+                resetAutoplay();
+            }, { passive: true });
+
+            swipeArea.addEventListener('touchcancel', function () { touchActive = false; }, { passive: true });
         }
     }
 
