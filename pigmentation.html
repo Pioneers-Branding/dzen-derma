@@ -2002,6 +2002,83 @@
 
         :where(.dz-hf-layout) .hf-why-minimal-grid {
             grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        /* ═══════ Why D'Zen pillars: glass box (same look as the related-concern cards),
+           3-line description with a "Read More" text toggle ═══════ */
+        html body.dz-page-pigmentation #why-dzen .hf-why-minimal-item {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(232, 201, 154, 0.35);
+            border-radius: 20px;
+            -webkit-backdrop-filter: blur(14px);
+            backdrop-filter: blur(14px);
+            padding: 26px 22px 24px;
+            align-items: center;
+            transition: background 0.3s ease, border-color 0.3s ease;
+        }
+
+        html body.dz-page-pigmentation #why-dzen .hf-why-minimal-item:hover {
+            background: rgba(255, 255, 255, 0.12);
+            border-color: rgba(232, 201, 154, 0.6);
+        }
+
+        html body.dz-page-pigmentation #why-dzen .hf-why-minimal-desc {
+            display: -webkit-box;
+            -webkit-box-orient: vertical;
+            -webkit-line-clamp: 3;
+            overflow: hidden;
+            margin-bottom: 12px;
+        }
+
+        html body.dz-page-pigmentation #why-dzen .hf-why-minimal-item.is-expanded .hf-why-minimal-desc {
+            display: block;
+            -webkit-line-clamp: unset;
+            overflow: visible;
+        }
+
+        html body.dz-page-pigmentation #why-dzen .hf-why-more {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: auto;
+            padding: 0;
+            background: none;
+            border: 0;
+            font-family: var(--sans, 'Inter', system-ui, sans-serif);
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.02em;
+            color: #FAF9F6 !important;
+            -webkit-text-fill-color: #FAF9F6 !important;
+            cursor: pointer;
+            transition: gap 0.25s ease;
+        }
+
+        html body.dz-page-pigmentation #why-dzen .hf-why-more:hover {
+            gap: 10px;
+        }
+
+        html body.dz-page-pigmentation #why-dzen .hf-why-more:hover span {
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+
+
+        /* Hidden when the text already fits in three lines */
+        html body.dz-page-pigmentation #why-dzen .hf-why-minimal-item.no-overflow .hf-why-more {
+            display: none;
+        }
+
+        @media (max-width: 991.98px) {
+            html body.dz-page-pigmentation #why-dzen .hf-why-minimal-grid {
+                gap: 18px;
+            }
+
+            html body.dz-page-pigmentation #why-dzen .hf-why-minimal-item {
+                padding: 22px 18px 20px;
+            }
         }
     </style>
 
@@ -2760,7 +2837,8 @@
         <!-- ═══════════════════════════════════════════════════════════
              THE D'ZEN APPROACH / WHY D'ZEN
              ═══════════════════════════════════════════════════════════ -->
-        <section class="hf-why-section" id="why-dzen" aria-labelledby="why-title">
+        <section class="hf-why-section" id="why-dzen" aria-labelledby="why-title"
+            style="background: linear-gradient(35deg, #4b2b20 0%, #783b10 100%), url('photos/contour-texture.webp') repeat !important;">
             <div class="container">
                 <div class="text-center max-w-3xl mx-auto mb-4">
                     <span class="hf-eyebrow mb-2">THE D’ZEN APPROACH</span>
@@ -2787,6 +2865,9 @@
                             post-inflammatory marks and hormonal influences. We assess the nature and depth of
                             pigmentation before selecting a personalised approach.
                         </p>
+                        <button type="button" class="hf-why-more" aria-expanded="false">
+                            <span>Read More</span>
+                        </button>
                     </div>
                     <div class="hf-why-minimal-item">
                         <span class="pg-rec__tag mb-2 d-inline-block"
@@ -2800,6 +2881,9 @@
                             targeted aesthetic treatments to support a more holistic approach to pigmentation
                             management.
                         </p>
+                        <button type="button" class="hf-why-more" aria-expanded="false">
+                            <span>Read More</span>
+                        </button>
                     </div>
                     <div class="hf-why-minimal-item">
                         <span class="pg-rec__tag mb-2 d-inline-block"
@@ -2812,10 +2896,13 @@
                             restore a more balanced-looking complexion. We focus on gradual, appropriate correction
                             while respecting your skin's natural tone and sensitivity.
                         </p>
+                        <button type="button" class="hf-why-more" aria-expanded="false">
+                            <span>Read More</span>
+                        </button>
                     </div>
                 </div>
 
-                <div class="text-center mt-3">
+                <div class="text-center mt-4">
                     <p
                         style="font-family: 'Playfair Display', Georgia, serif; font-style: italic; font-size: 1.25rem; color: #DFC09C; max-width: 650px; margin: 0 auto; line-height: 1.6;">
                         &ldquo;The goal isn't lighter skin. It's healthier-looking skin with a more even, balanced
@@ -4117,6 +4204,33 @@
             } else {
                 initAll();
             }
+        })();
+    </script>
+    <script>
+        // Why D'Zen pillars: description is clamped to three lines; "Read More" expands it
+        // (and reads "Read Less" when open). The button hides when the text already fits.
+        (function () {
+            var items = document.querySelectorAll('#why-dzen .hf-why-minimal-item');
+            function measure() {
+                items.forEach(function (item) {
+                    if (item.classList.contains('is-expanded')) return;
+                    var d = item.querySelector('.hf-why-minimal-desc');
+                    if (!d) return;
+                    item.classList.toggle('no-overflow', d.scrollHeight <= d.clientHeight + 1);
+                });
+            }
+            items.forEach(function (item) {
+                var b = item.querySelector('.hf-why-more');
+                if (!b) return;
+                b.addEventListener('click', function () {
+                    var open = item.classList.toggle('is-expanded');
+                    b.setAttribute('aria-expanded', open ? 'true' : 'false');
+                    b.querySelector('span').textContent = open ? 'Read Less' : 'Read More';
+                });
+            });
+            measure();
+            window.addEventListener('load', measure);
+            window.addEventListener('resize', measure);
         })();
     </script>
 </body>

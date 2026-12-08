@@ -358,10 +358,29 @@
                      muted + playsinline are both required or mobile Safari and Chrome
                      refuse to autoplay; the poster shows until the first frame paints. -->
                 <div class="hero-bg hero-bg--fixed">
-                    <video autoplay muted loop playsinline preload="auto" poster="photos/hero-poster.webp">
-                        <source src="photos/hero-new-video.mp4" type="video/mp4" media="(max-width: 767px)">
-                        <source src="photos/hero-new-video.mp4" type="video/mp4">
+                    <!-- Phones get hero-new-video.mp4; tablets, laptops and desktops get hero-video-720.mp4.
+                         The <source media> attributes do the switch in Safari/Firefox; the inline script
+                         below sets the src explicitly so Chrome picks the same file. -->
+                    <video id="heroBgVideo" autoplay muted loop playsinline preload="auto"
+                        poster="photos/hero-poster.webp" data-src-mobile="photos/hero-new-video.mp4"
+                        data-src-desktop="photos/hero-video-720.mp4">
+                        <source src="photos/hero-new-video.mp4" type="video/mp4" media="(max-width: 767.98px)">
+                        <source src="photos/hero-video-720.mp4" type="video/mp4">
                     </video>
+                    <script>
+                        (function () {
+                            var v = document.getElementById('heroBgVideo');
+                            if (!v) return;
+                            var mobile = window.matchMedia('(max-width: 767.98px)').matches;
+                            var src = mobile ? v.getAttribute('data-src-mobile') : v.getAttribute('data-src-desktop');
+                            if (src) {
+                                v.src = src;
+                                v.load();
+                                var p = v.play();
+                                if (p && p.catch) p.catch(function () { });
+                            }
+                        })();
+                    </script>
                 </div>
                 <div class="hero-overlay"></div>
 
