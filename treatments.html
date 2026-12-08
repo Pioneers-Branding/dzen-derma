@@ -37,7 +37,7 @@
 
     <!-- Base styles and variable sheets -->
     <link rel="stylesheet" href="main.css" />
-    <link rel="stylesheet" href="styles.css?v=11.8" />
+    <link rel="stylesheet" href="styles.css?v=11.9" />
 
     <!-- Tailwind CSS (without preflight resets) -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js"></script>
@@ -435,6 +435,96 @@
                 padding: 14px 16px 16px;
             }
         }
+
+        html body :is(#treatments, .dz-treatments-page .dz-treatment-section) .dz-treatment-card .dz-card-footer {
+            padding-top: 1px !important;
+        }
+
+        /* ── Arch cards (same design as the "Understanding the Treatments" slider on the
+           concern pages; the arch itself comes from styles.css). Extras from that page:
+           3-line description, 14px text, "Book Now" + "Read More" side by side, and
+           Read More / a click on the "..." text unfolds the full description. ── */
+        html body .dz-treatments-page .dz-treatment-section .dz-card-text {
+            font-size: 14px !important;
+            line-height: 1.5;
+        }
+
+        /* Same as the concern pages: cards stretch to equal height, title at the top,
+           buttons on one line at the bottom (styles.css handles it) */
+        .dz-treatments-page .dz-treatment-section .dz-carousel-track {
+            align-items: stretch !important;
+        }
+
+        .dz-treatments-page .dz-treatment-card.is-clamped .dz-card-text,
+        .dz-treatments-page .dz-treatment-card.is-expanded .dz-card-text {
+            cursor: pointer;
+        }
+
+        /* !important: the shared arch rule in styles.css carries #treatments specificity */
+        .dz-treatments-page .dz-treatment-card.is-expanded .dz-card-text {
+            display: block !important;
+            -webkit-line-clamp: unset !important;
+            line-clamp: unset !important;
+            overflow: visible !important;
+        }
+
+        /* Hide the Read More pill when the text already fits */
+        .dz-treatments-page .dz-treatment-card:not(.is-clamped):not(.is-expanded) .dz-card-more-btn {
+            display: none;
+        }
+
+        .dz-treatments-page .dz-treatment-card .dz-card-footer {
+            gap: 8px;
+        }
+
+        .dz-treatments-page .dz-treatment-card .dz-card-book-btn,
+        .dz-treatments-page .dz-treatment-card .dz-card-more-btn {
+            flex: 1 1 0;
+            min-width: 0;
+            width: auto;
+            height: 40px;
+            box-sizing: border-box;
+            padding: 0 10px;
+            gap: 8px;
+            font-size: 13px;
+            line-height: 1;
+            white-space: nowrap;
+        }
+
+        /* Read More: outline pill with a brown nemonic */
+        .dz-treatments-page .dz-card-more-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 999px;
+            background: transparent;
+            border: 1px solid rgba(139, 69, 19, 0.45);
+            color: #8B4513 !important;
+            font-family: 'Inter', system-ui, sans-serif;
+            font-weight: 500;
+            letter-spacing: 0.05em;
+            cursor: pointer;
+            text-decoration: none !important;
+            transition: background-color .25s ease, color .25s ease, border-color .25s ease;
+        }
+
+        .dz-treatments-page .dz-card-more-btn .btn-icon {
+            width: 12px;
+            height: 12px;
+            object-fit: contain;
+            transition: transform .35s ease, filter .25s ease;
+        }
+
+        .dz-treatments-page .dz-card-more-btn:hover {
+            background: #8B4513;
+            border-color: #8B4513;
+            color: #FAF9F6 !important;
+        }
+
+        .dz-treatments-page .dz-card-more-btn:hover .btn-icon {
+            filter: brightness(0) invert(1);
+            transform: rotate(45deg);
+        }
     </style>
 </head>
 
@@ -512,17 +602,16 @@
                                         impurities while saturating dermal layers with potent antioxidants, peptides,
                                         and hyaluronic acid.
                                     </p>
-                                    <div class="dz-card-explore-wrap">
-                                        <a href="#" class="dz-card-link">
-                                            <span>Explore Treatment →</span>
-                                        </a>
-                                    </div>
                                 </div>
                                 <div class="dz-card-footer">
-                                    <a href="#" class="dz-card-book-btn">
-                                        <span>Book Consultation</span>
+                                    <a href="contact" class="dz-card-book-btn">
+                                        <span>Book Now</span>
                                         <img src="nemonic1.png" class="btn-icon" alt="" />
                                     </a>
+                                    <button type="button" class="dz-card-more-btn" aria-expanded="false">
+                                        <span>Read More</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </button>
                                 </div>
                             </div>
                         </article>
@@ -541,17 +630,16 @@
                                         bio-serums deep into hypoxic dermal tissue, instantly plumping dehydrated cells
                                         with luminous clarity.
                                     </p>
-                                    <div class="dz-card-explore-wrap">
-                                        <a href="#" class="dz-card-link">
-                                            <span>Explore Treatment →</span>
-                                        </a>
-                                    </div>
                                 </div>
                                 <div class="dz-card-footer">
-                                    <a href="#" class="dz-card-book-btn">
-                                        <span>Book Consultation</span>
+                                    <a href="contact" class="dz-card-book-btn">
+                                        <span>Book Now</span>
                                         <img src="nemonic1.png" class="btn-icon" alt="" />
                                     </a>
+                                    <button type="button" class="dz-card-more-btn" aria-expanded="false">
+                                        <span>Read More</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </button>
                                 </div>
                             </div>
                         </article>
@@ -570,17 +658,16 @@
                                         persistent melanin clusters, regulate active acne flare-ups, and accelerate
                                         cellular turnover.
                                     </p>
-                                    <div class="dz-card-explore-wrap">
-                                        <a href="#" class="dz-card-link">
-                                            <span>Explore Treatment →</span>
-                                        </a>
-                                    </div>
                                 </div>
                                 <div class="dz-card-footer">
-                                    <a href="#" class="dz-card-book-btn">
-                                        <span>Book Consultation</span>
+                                    <a href="contact" class="dz-card-book-btn">
+                                        <span>Book Now</span>
                                         <img src="nemonic1.png" class="btn-icon" alt="" />
                                     </a>
+                                    <button type="button" class="dz-card-more-btn" aria-expanded="false">
+                                        <span>Read More</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </button>
                                 </div>
                             </div>
                         </article>
@@ -599,17 +686,16 @@
                                         across upper lip, chin, sideburns, and jawline with integrated sub-zero skin
                                         contact cooling.
                                     </p>
-                                    <div class="dz-card-explore-wrap">
-                                        <a href="#" class="dz-card-link">
-                                            <span>Explore Treatment →</span>
-                                        </a>
-                                    </div>
                                 </div>
                                 <div class="dz-card-footer">
-                                    <a href="#" class="dz-card-book-btn">
-                                        <span>Book Consultation</span>
+                                    <a href="contact" class="dz-card-book-btn">
+                                        <span>Book Now</span>
                                         <img src="nemonic1.png" class="btn-icon" alt="" />
                                     </a>
+                                    <button type="button" class="dz-card-more-btn" aria-expanded="false">
+                                        <span>Read More</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </button>
                                 </div>
                             </div>
                         </article>
@@ -628,17 +714,16 @@
                                         minerals, and amino acids straight into the active mesoderm to reverse dullness
                                         and loss of elasticity.
                                     </p>
-                                    <div class="dz-card-explore-wrap">
-                                        <a href="#" class="dz-card-link">
-                                            <span>Explore Treatment →</span>
-                                        </a>
-                                    </div>
                                 </div>
                                 <div class="dz-card-footer">
-                                    <a href="#" class="dz-card-book-btn">
-                                        <span>Book Consultation</span>
+                                    <a href="contact" class="dz-card-book-btn">
+                                        <span>Book Now</span>
                                         <img src="nemonic1.png" class="btn-icon" alt="" />
                                     </a>
+                                    <button type="button" class="dz-card-more-btn" aria-expanded="false">
+                                        <span>Read More</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </button>
                                 </div>
                             </div>
                         </article>
@@ -657,17 +742,16 @@
                                         remodeling, visibly tightening pores, smoothing atrophic scars, and rebuilding
                                         epidermal resilience.
                                     </p>
-                                    <div class="dz-card-explore-wrap">
-                                        <a href="#" class="dz-card-link">
-                                            <span>Explore Treatment →</span>
-                                        </a>
-                                    </div>
                                 </div>
                                 <div class="dz-card-footer">
-                                    <a href="#" class="dz-card-book-btn">
-                                        <span>Book Consultation</span>
+                                    <a href="contact" class="dz-card-book-btn">
+                                        <span>Book Now</span>
                                         <img src="nemonic1.png" class="btn-icon" alt="" />
                                     </a>
+                                    <button type="button" class="dz-card-more-btn" aria-expanded="false">
+                                        <span>Read More</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </button>
                                 </div>
                             </div>
                         </article>
@@ -686,17 +770,16 @@
                                         and peach fuzz (vellus hair), allowing skincare formulations to penetrate 60%
                                         deeper.
                                     </p>
-                                    <div class="dz-card-explore-wrap">
-                                        <a href="#" class="dz-card-link">
-                                            <span>Explore Treatment →</span>
-                                        </a>
-                                    </div>
                                 </div>
                                 <div class="dz-card-footer">
-                                    <a href="#" class="dz-card-book-btn">
-                                        <span>Book Consultation</span>
+                                    <a href="contact" class="dz-card-book-btn">
+                                        <span>Book Now</span>
                                         <img src="nemonic1.png" class="btn-icon" alt="" />
                                     </a>
+                                    <button type="button" class="dz-card-more-btn" aria-expanded="false">
+                                        <span>Read More</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </button>
                                 </div>
                             </div>
                         </article>
@@ -715,17 +798,16 @@
                                         localized submental adipocytes and lower cheek buccal fullness, sharply
                                         sculpting mandibular lines.
                                     </p>
-                                    <div class="dz-card-explore-wrap">
-                                        <a href="#" class="dz-card-link">
-                                            <span>Explore Treatment →</span>
-                                        </a>
-                                    </div>
                                 </div>
                                 <div class="dz-card-footer">
-                                    <a href="#" class="dz-card-book-btn">
-                                        <span>Book Consultation</span>
+                                    <a href="contact" class="dz-card-book-btn">
+                                        <span>Book Now</span>
                                         <img src="nemonic1.png" class="btn-icon" alt="" />
                                     </a>
+                                    <button type="button" class="dz-card-more-btn" aria-expanded="false">
+                                        <span>Read More</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </button>
                                 </div>
                             </div>
                         </article>
@@ -744,17 +826,16 @@
                                         into the deep SMAS layer (the surgical facelift plane) to stimulate profound
                                         tissue retraction.
                                     </p>
-                                    <div class="dz-card-explore-wrap">
-                                        <a href="#" class="dz-card-link">
-                                            <span>Explore Treatment →</span>
-                                        </a>
-                                    </div>
                                 </div>
                                 <div class="dz-card-footer">
-                                    <a href="#" class="dz-card-book-btn">
-                                        <span>Book Consultation</span>
+                                    <a href="contact" class="dz-card-book-btn">
+                                        <span>Book Now</span>
                                         <img src="nemonic1.png" class="btn-icon" alt="" />
                                     </a>
+                                    <button type="button" class="dz-card-more-btn" aria-expanded="false">
+                                        <span>Read More</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </button>
                                 </div>
                             </div>
                         </article>
@@ -773,17 +854,16 @@
                                         dermic matrices, shrinking pores and smoothing deep acne scars with minimal
                                         surface downtime.
                                     </p>
-                                    <div class="dz-card-explore-wrap">
-                                        <a href="#" class="dz-card-link">
-                                            <span>Explore Treatment →</span>
-                                        </a>
-                                    </div>
                                 </div>
                                 <div class="dz-card-footer">
-                                    <a href="#" class="dz-card-book-btn">
-                                        <span>Book Consultation</span>
+                                    <a href="contact" class="dz-card-book-btn">
+                                        <span>Book Now</span>
                                         <img src="nemonic1.png" class="btn-icon" alt="" />
                                     </a>
+                                    <button type="button" class="dz-card-more-btn" aria-expanded="false">
+                                        <span>Read More</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </button>
                                 </div>
                             </div>
                         </article>
@@ -802,17 +882,16 @@
                                         sharpen the mandibular border, eliminate pre-jowl indentations, and elongate
                                         neck symmetry.
                                     </p>
-                                    <div class="dz-card-explore-wrap">
-                                        <a href="#" class="dz-card-link">
-                                            <span>Explore Treatment →</span>
-                                        </a>
-                                    </div>
                                 </div>
                                 <div class="dz-card-footer">
-                                    <a href="#" class="dz-card-book-btn">
-                                        <span>Book Consultation</span>
+                                    <a href="contact" class="dz-card-book-btn">
+                                        <span>Book Now</span>
                                         <img src="nemonic1.png" class="btn-icon" alt="" />
                                     </a>
+                                    <button type="button" class="dz-card-more-btn" aria-expanded="false">
+                                        <span>Read More</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </button>
                                 </div>
                             </div>
                         </article>
@@ -831,17 +910,16 @@
                                         contraction, and bio-stimulatory collagen meshwork to elevate descended cheeks
                                         and jowls.
                                     </p>
-                                    <div class="dz-card-explore-wrap">
-                                        <a href="#" class="dz-card-link">
-                                            <span>Explore Treatment →</span>
-                                        </a>
-                                    </div>
                                 </div>
                                 <div class="dz-card-footer">
-                                    <a href="#" class="dz-card-book-btn">
-                                        <span>Book Consultation</span>
+                                    <a href="contact" class="dz-card-book-btn">
+                                        <span>Book Now</span>
                                         <img src="nemonic1.png" class="btn-icon" alt="" />
                                     </a>
+                                    <button type="button" class="dz-card-more-btn" aria-expanded="false">
+                                        <span>Read More</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </button>
                                 </div>
                             </div>
                         </article>
@@ -890,17 +968,16 @@
                                         thermal injury zones to erase deep surgical scars, stretch marks, and
                                         photodamaged crepiness.
                                     </p>
-                                    <div class="dz-card-explore-wrap">
-                                        <a href="#" class="dz-card-link">
-                                            <span>Explore Treatment →</span>
-                                        </a>
-                                    </div>
                                 </div>
                                 <div class="dz-card-footer">
-                                    <a href="#" class="dz-card-book-btn">
-                                        <span>Book Consultation</span>
+                                    <a href="contact" class="dz-card-book-btn">
+                                        <span>Book Now</span>
                                         <img src="nemonic1.png" class="btn-icon" alt="" />
                                     </a>
+                                    <button type="button" class="dz-card-more-btn" aria-expanded="false">
+                                        <span>Read More</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </button>
                                 </div>
                             </div>
                         </article>
@@ -918,17 +995,16 @@
                                         Clinical-strength peeling agents formulated for thicker trunk skin, effectively
                                         clearing back and chest acne breakouts, keratosis pilaris, and uneven body tone.
                                     </p>
-                                    <div class="dz-card-explore-wrap">
-                                        <a href="#" class="dz-card-link">
-                                            <span>Explore Treatment →</span>
-                                        </a>
-                                    </div>
                                 </div>
                                 <div class="dz-card-footer">
-                                    <a href="#" class="dz-card-book-btn">
-                                        <span>Book Consultation</span>
+                                    <a href="contact" class="dz-card-book-btn">
+                                        <span>Book Now</span>
                                         <img src="nemonic1.png" class="btn-icon" alt="" />
                                     </a>
+                                    <button type="button" class="dz-card-more-btn" aria-expanded="false">
+                                        <span>Read More</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </button>
                                 </div>
                             </div>
                         </article>
@@ -946,17 +1022,16 @@
                                         Breakthrough microwave thermal energy that permanently eradicates underarm sweat
                                         and odor glands in as few as 1–2 visits, providing lifelong clinical dryness.
                                     </p>
-                                    <div class="dz-card-explore-wrap">
-                                        <a href="#" class="dz-card-link">
-                                            <span>Explore Treatment →</span>
-                                        </a>
-                                    </div>
                                 </div>
                                 <div class="dz-card-footer">
-                                    <a href="#" class="dz-card-book-btn">
-                                        <span>Book Consultation</span>
+                                    <a href="contact" class="dz-card-book-btn">
+                                        <span>Book Now</span>
                                         <img src="nemonic1.png" class="btn-icon" alt="" />
                                     </a>
+                                    <button type="button" class="dz-card-more-btn" aria-expanded="false">
+                                        <span>Read More</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </button>
                                 </div>
                             </div>
                         </article>
@@ -975,17 +1050,16 @@
                                         chest, back, and bikini zones, combining rapid pulse delivery with contact
                                         chilled crystal comfort.
                                     </p>
-                                    <div class="dz-card-explore-wrap">
-                                        <a href="#" class="dz-card-link">
-                                            <span>Explore Treatment →</span>
-                                        </a>
-                                    </div>
                                 </div>
                                 <div class="dz-card-footer">
-                                    <a href="#" class="dz-card-book-btn">
-                                        <span>Book Consultation</span>
+                                    <a href="contact" class="dz-card-book-btn">
+                                        <span>Book Now</span>
                                         <img src="nemonic1.png" class="btn-icon" alt="" />
                                     </a>
+                                    <button type="button" class="dz-card-more-btn" aria-expanded="false">
+                                        <span>Read More</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </button>
                                 </div>
                             </div>
                         </article>
@@ -1003,17 +1077,16 @@
                                         Multi-polar radiofrequency thermal currents combined with vacuum mobilization to
                                         firm loose skin around delicate neck rings, décolletage, and gluteal contours.
                                     </p>
-                                    <div class="dz-card-explore-wrap">
-                                        <a href="#" class="dz-card-link">
-                                            <span>Explore Treatment →</span>
-                                        </a>
-                                    </div>
                                 </div>
                                 <div class="dz-card-footer">
-                                    <a href="#" class="dz-card-book-btn">
-                                        <span>Book Consultation</span>
+                                    <a href="contact" class="dz-card-book-btn">
+                                        <span>Book Now</span>
                                         <img src="nemonic1.png" class="btn-icon" alt="" />
                                     </a>
+                                    <button type="button" class="dz-card-more-btn" aria-expanded="false">
+                                        <span>Read More</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </button>
                                 </div>
                             </div>
                         </article>
@@ -1032,17 +1105,16 @@
                                         adipose clusters across abdominal rolls, stubborn bra-line bulges, and upper
                                         arms.
                                     </p>
-                                    <div class="dz-card-explore-wrap">
-                                        <a href="#" class="dz-card-link">
-                                            <span>Explore Treatment →</span>
-                                        </a>
-                                    </div>
                                 </div>
                                 <div class="dz-card-footer">
-                                    <a href="#" class="dz-card-book-btn">
-                                        <span>Book Consultation</span>
+                                    <a href="contact" class="dz-card-book-btn">
+                                        <span>Book Now</span>
                                         <img src="nemonic1.png" class="btn-icon" alt="" />
                                     </a>
+                                    <button type="button" class="dz-card-more-btn" aria-expanded="false">
+                                        <span>Read More</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </button>
                                 </div>
                             </div>
                         </article>
@@ -1061,17 +1133,16 @@
                                         neurotransmitters triggering eccrine sweat glands, eliminating underarm sweating
                                         for up to 9–12 months.
                                     </p>
-                                    <div class="dz-card-explore-wrap">
-                                        <a href="#" class="dz-card-link">
-                                            <span>Explore Treatment →</span>
-                                        </a>
-                                    </div>
                                 </div>
                                 <div class="dz-card-footer">
-                                    <a href="#" class="dz-card-book-btn">
-                                        <span>Book Consultation</span>
+                                    <a href="contact" class="dz-card-book-btn">
+                                        <span>Book Now</span>
                                         <img src="nemonic1.png" class="btn-icon" alt="" />
                                     </a>
+                                    <button type="button" class="dz-card-more-btn" aria-expanded="false">
+                                        <span>Read More</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </button>
                                 </div>
                             </div>
                         </article>
@@ -1090,17 +1161,16 @@
                                         pigment particles into microscopic dust without scarring or burning surrounding
                                         healthy dermis.
                                     </p>
-                                    <div class="dz-card-explore-wrap">
-                                        <a href="#" class="dz-card-link">
-                                            <span>Explore Treatment →</span>
-                                        </a>
-                                    </div>
                                 </div>
                                 <div class="dz-card-footer">
-                                    <a href="#" class="dz-card-book-btn">
-                                        <span>Book Consultation</span>
+                                    <a href="contact" class="dz-card-book-btn">
+                                        <span>Book Now</span>
                                         <img src="nemonic1.png" class="btn-icon" alt="" />
                                     </a>
+                                    <button type="button" class="dz-card-more-btn" aria-expanded="false">
+                                        <span>Read More</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </button>
                                 </div>
                             </div>
                         </article>
@@ -1119,17 +1189,16 @@
                                         thermal-kill fungal pathogens and spores in the subungual nail bed without
                                         harmful oral medications.
                                     </p>
-                                    <div class="dz-card-explore-wrap">
-                                        <a href="#" class="dz-card-link">
-                                            <span>Explore Treatment →</span>
-                                        </a>
-                                    </div>
                                 </div>
                                 <div class="dz-card-footer">
-                                    <a href="#" class="dz-card-book-btn">
-                                        <span>Book Consultation</span>
+                                    <a href="contact" class="dz-card-book-btn">
+                                        <span>Book Now</span>
                                         <img src="nemonic1.png" class="btn-icon" alt="" />
                                     </a>
+                                    <button type="button" class="dz-card-more-btn" aria-expanded="false">
+                                        <span>Read More</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </button>
                                 </div>
                             </div>
                         </article>
@@ -1183,17 +1252,16 @@
                                         Premium cross-linked hyaluronic gels placed into deep anatomical compartments to
                                         replenish lost cheek fat, smooth tear troughs, and rehydrate soft lip fullness.
                                     </p>
-                                    <div class="dz-card-explore-wrap">
-                                        <a href="#" class="dz-card-link">
-                                            <span>Explore Treatment →</span>
-                                        </a>
-                                    </div>
                                 </div>
                                 <div class="dz-card-footer">
-                                    <a href="#" class="dz-card-book-btn">
-                                        <span>Book Consultation</span>
+                                    <a href="contact" class="dz-card-book-btn">
+                                        <span>Book Now</span>
                                         <img src="nemonic1.png" class="btn-icon" alt="" />
                                     </a>
+                                    <button type="button" class="dz-card-more-btn" aria-expanded="false">
+                                        <span>Read More</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </button>
                                 </div>
                             </div>
                         </article>
@@ -1212,17 +1280,16 @@
                                         contraction across forehead furrows, frown lines, and crow's feet while
                                         preserving natural expression.
                                     </p>
-                                    <div class="dz-card-explore-wrap">
-                                        <a href="#" class="dz-card-link">
-                                            <span>Explore Treatment →</span>
-                                        </a>
-                                    </div>
                                 </div>
                                 <div class="dz-card-footer">
-                                    <a href="#" class="dz-card-book-btn">
-                                        <span>Book Consultation</span>
+                                    <a href="contact" class="dz-card-book-btn">
+                                        <span>Book Now</span>
                                         <img src="nemonic1.png" class="btn-icon" alt="" />
                                     </a>
+                                    <button type="button" class="dz-card-more-btn" aria-expanded="false">
+                                        <span>Read More</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </button>
                                 </div>
                             </div>
                         </article>
@@ -1241,17 +1308,16 @@
                                         physically elevate ptotic midface and jawline tissue while instigating ongoing
                                         collagen scaffolding.
                                     </p>
-                                    <div class="dz-card-explore-wrap">
-                                        <a href="#" class="dz-card-link">
-                                            <span>Explore Treatment →</span>
-                                        </a>
-                                    </div>
                                 </div>
                                 <div class="dz-card-footer">
-                                    <a href="#" class="dz-card-book-btn">
-                                        <span>Book Consultation</span>
+                                    <a href="contact" class="dz-card-book-btn">
+                                        <span>Book Now</span>
                                         <img src="nemonic1.png" class="btn-icon" alt="" />
                                     </a>
+                                    <button type="button" class="dz-card-more-btn" aria-expanded="false">
+                                        <span>Read More</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </button>
                                 </div>
                             </div>
                         </article>
@@ -1270,17 +1336,16 @@
                                         polynucleotides injected across bio-aesthetic points to rebuild extracellular
                                         matrix and erase tissue laxity.
                                     </p>
-                                    <div class="dz-card-explore-wrap">
-                                        <a href="#" class="dz-card-link">
-                                            <span>Explore Treatment →</span>
-                                        </a>
-                                    </div>
                                 </div>
                                 <div class="dz-card-footer">
-                                    <a href="#" class="dz-card-book-btn">
-                                        <span>Book Consultation</span>
+                                    <a href="contact" class="dz-card-book-btn">
+                                        <span>Book Now</span>
                                         <img src="nemonic1.png" class="btn-icon" alt="" />
                                     </a>
+                                    <button type="button" class="dz-card-more-btn" aria-expanded="false">
+                                        <span>Read More</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </button>
                                 </div>
                             </div>
                         </article>
@@ -1299,17 +1364,16 @@
                                         volumization to camouflage skeletal veins and tendons with fractional toning
                                         lasers for solar lentigines.
                                     </p>
-                                    <div class="dz-card-explore-wrap">
-                                        <a href="#" class="dz-card-link">
-                                            <span>Explore Treatment →</span>
-                                        </a>
-                                    </div>
                                 </div>
                                 <div class="dz-card-footer">
-                                    <a href="#" class="dz-card-book-btn">
-                                        <span>Book Consultation</span>
+                                    <a href="contact" class="dz-card-book-btn">
+                                        <span>Book Now</span>
                                         <img src="nemonic1.png" class="btn-icon" alt="" />
                                     </a>
+                                    <button type="button" class="dz-card-more-btn" aria-expanded="false">
+                                        <span>Read More</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </button>
                                 </div>
                             </div>
                         </article>
@@ -1358,17 +1422,16 @@
                                         platelets, purified to deliver PDGF and VEGF directly into miniaturized hair
                                         bulbs to halt shedding.
                                     </p>
-                                    <div class="dz-card-explore-wrap">
-                                        <a href="#" class="dz-card-link">
-                                            <span>Explore Treatment →</span>
-                                        </a>
-                                    </div>
                                 </div>
                                 <div class="dz-card-footer">
-                                    <a href="#" class="dz-card-book-btn">
-                                        <span>Book Consultation</span>
+                                    <a href="contact" class="dz-card-book-btn">
+                                        <span>Book Now</span>
                                         <img src="nemonic1.png" class="btn-icon" alt="" />
                                     </a>
+                                    <button type="button" class="dz-card-more-btn" aria-expanded="false">
+                                        <span>Read More</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </button>
                                 </div>
                             </div>
                         </article>
@@ -1387,17 +1450,16 @@
                                         proteins, mRNA, and cytokines that reprogram senescent dermal papilla cells to
                                         reactivate anagen growth.
                                     </p>
-                                    <div class="dz-card-explore-wrap">
-                                        <a href="#" class="dz-card-link">
-                                            <span>Explore Treatment →</span>
-                                        </a>
-                                    </div>
                                 </div>
                                 <div class="dz-card-footer">
-                                    <a href="#" class="dz-card-book-btn">
-                                        <span>Book Consultation</span>
+                                    <a href="contact" class="dz-card-book-btn">
+                                        <span>Book Now</span>
                                         <img src="nemonic1.png" class="btn-icon" alt="" />
                                     </a>
+                                    <button type="button" class="dz-card-more-btn" aria-expanded="false">
+                                        <span>Read More</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </button>
                                 </div>
                             </div>
                         </article>
@@ -1416,17 +1478,16 @@
                                         cocktails to stimulate microvascular angiogenesis and maximize follicle
                                         absorption.
                                     </p>
-                                    <div class="dz-card-explore-wrap">
-                                        <a href="#" class="dz-card-link">
-                                            <span>Explore Treatment →</span>
-                                        </a>
-                                    </div>
                                 </div>
                                 <div class="dz-card-footer">
-                                    <a href="#" class="dz-card-book-btn">
-                                        <span>Book Consultation</span>
+                                    <a href="contact" class="dz-card-book-btn">
+                                        <span>Book Now</span>
                                         <img src="nemonic1.png" class="btn-icon" alt="" />
                                     </a>
+                                    <button type="button" class="dz-card-more-btn" aria-expanded="false">
+                                        <span>Read More</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </button>
                                 </div>
                             </div>
                         </article>
@@ -1481,17 +1542,16 @@
                                         formulated to lift mental fatigue, enhance synaptic focus, and restore cellular
                                         ATP energy.
                                     </p>
-                                    <div class="dz-card-explore-wrap">
-                                        <a href="#" class="dz-card-link">
-                                            <span>Explore Treatment →</span>
-                                        </a>
-                                    </div>
                                 </div>
                                 <div class="dz-card-footer">
-                                    <a href="#" class="dz-card-book-btn">
-                                        <span>Book Consultation</span>
+                                    <a href="contact" class="dz-card-book-btn">
+                                        <span>Book Now</span>
                                         <img src="nemonic1.png" class="btn-icon" alt="" />
                                     </a>
+                                    <button type="button" class="dz-card-more-btn" aria-expanded="false">
+                                        <span>Read More</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </button>
                                 </div>
                             </div>
                         </article>
@@ -1510,17 +1570,16 @@
                                         scavenge free radicals, accelerate hepatic toxin clearance, and reveal systemic
                                         radiance.
                                     </p>
-                                    <div class="dz-card-explore-wrap">
-                                        <a href="#" class="dz-card-link">
-                                            <span>Explore Treatment →</span>
-                                        </a>
-                                    </div>
                                 </div>
                                 <div class="dz-card-footer">
-                                    <a href="#" class="dz-card-book-btn">
-                                        <span>Book Consultation</span>
+                                    <a href="contact" class="dz-card-book-btn">
+                                        <span>Book Now</span>
                                         <img src="nemonic1.png" class="btn-icon" alt="" />
                                     </a>
+                                    <button type="button" class="dz-card-more-btn" aria-expanded="false">
+                                        <span>Read More</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </button>
                                 </div>
                             </div>
                         </article>
@@ -1539,17 +1598,16 @@
                                         pro-collagen amino acids that fortifies skin turgor, strengthens nails, and
                                         boosts moisture retention.
                                     </p>
-                                    <div class="dz-card-explore-wrap">
-                                        <a href="#" class="dz-card-link">
-                                            <span>Explore Treatment →</span>
-                                        </a>
-                                    </div>
                                 </div>
                                 <div class="dz-card-footer">
-                                    <a href="#" class="dz-card-book-btn">
-                                        <span>Book Consultation</span>
+                                    <a href="contact" class="dz-card-book-btn">
+                                        <span>Book Now</span>
                                         <img src="nemonic1.png" class="btn-icon" alt="" />
                                     </a>
+                                    <button type="button" class="dz-card-more-btn" aria-expanded="false">
+                                        <span>Read More</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </button>
                                 </div>
                             </div>
                         </article>
@@ -1568,17 +1626,16 @@
                                         L-carnitine engineered for rapid muscular glycogen repletion and lactic acid
                                         flushing.
                                     </p>
-                                    <div class="dz-card-explore-wrap">
-                                        <a href="#" class="dz-card-link">
-                                            <span>Explore Treatment →</span>
-                                        </a>
-                                    </div>
                                 </div>
                                 <div class="dz-card-footer">
-                                    <a href="#" class="dz-card-book-btn">
-                                        <span>Book Consultation</span>
+                                    <a href="contact" class="dz-card-book-btn">
+                                        <span>Book Now</span>
                                         <img src="nemonic1.png" class="btn-icon" alt="" />
                                     </a>
+                                    <button type="button" class="dz-card-more-btn" aria-expanded="false">
+                                        <span>Read More</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </button>
                                 </div>
                             </div>
                         </article>
@@ -1597,17 +1654,16 @@
                                         pressure, super-saturating plasma to accelerate tissue healing and stem cell
                                         mobilization.
                                     </p>
-                                    <div class="dz-card-explore-wrap">
-                                        <a href="#" class="dz-card-link">
-                                            <span>Explore Treatment →</span>
-                                        </a>
-                                    </div>
                                 </div>
                                 <div class="dz-card-footer">
-                                    <a href="#" class="dz-card-book-btn">
-                                        <span>Book Consultation</span>
+                                    <a href="contact" class="dz-card-book-btn">
+                                        <span>Book Now</span>
                                         <img src="nemonic1.png" class="btn-icon" alt="" />
                                     </a>
+                                    <button type="button" class="dz-card-more-btn" aria-expanded="false">
+                                        <span>Read More</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </button>
                                 </div>
                             </div>
                         </article>
@@ -1625,17 +1681,16 @@
                                         Precise medical-grade ozone (MAHT) activating internal antioxidant defense
                                         enzymes, enhancing erythrocyte oxygen release and modulating immune homeostasis.
                                     </p>
-                                    <div class="dz-card-explore-wrap">
-                                        <a href="#" class="dz-card-link">
-                                            <span>Explore Treatment →</span>
-                                        </a>
-                                    </div>
                                 </div>
                                 <div class="dz-card-footer">
-                                    <a href="#" class="dz-card-book-btn">
-                                        <span>Book Consultation</span>
+                                    <a href="contact" class="dz-card-book-btn">
+                                        <span>Book Now</span>
                                         <img src="nemonic1.png" class="btn-icon" alt="" />
                                     </a>
+                                    <button type="button" class="dz-card-more-btn" aria-expanded="false">
+                                        <span>Read More</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </button>
                                 </div>
                             </div>
                         </article>
@@ -1654,17 +1709,16 @@
                                         re-establishing optimal estrogen, progesterone, and testosterone balance for
                                         sustained vitality.
                                     </p>
-                                    <div class="dz-card-explore-wrap">
-                                        <a href="#" class="dz-card-link">
-                                            <span>Explore Treatment →</span>
-                                        </a>
-                                    </div>
                                 </div>
                                 <div class="dz-card-footer">
-                                    <a href="#" class="dz-card-book-btn">
-                                        <span>Book Consultation</span>
+                                    <a href="contact" class="dz-card-book-btn">
+                                        <span>Book Now</span>
                                         <img src="nemonic1.png" class="btn-icon" alt="" />
                                     </a>
+                                    <button type="button" class="dz-card-more-btn" aria-expanded="false">
+                                        <span>Read More</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </button>
                                 </div>
                             </div>
                         </article>
@@ -1818,6 +1872,45 @@
         </a>
     </div>
 
+
+    <script>
+        // Treatment cards: "Read More" (or a click on the clamped "..." text) unfolds the
+        // full description; click again to fold it back.
+        (function () {
+            var cards = document.querySelectorAll('.dz-treatments-page .dz-treatment-card');
+            function measure() {
+                cards.forEach(function (card) {
+                    if (card.classList.contains('is-expanded')) return;
+                    var txt = card.querySelector('.dz-card-text');
+                    card.classList.toggle('is-clamped', !!txt && txt.scrollHeight > txt.clientHeight + 1);
+                });
+            }
+            function toggle(card) {
+                var btn = card.querySelector('.dz-card-more-btn');
+                var label = btn && btn.querySelector('span');
+                if (card.classList.contains('is-expanded')) {
+                    card.classList.remove('is-expanded');
+                    if (label) label.textContent = 'Read More';
+                    if (btn) btn.setAttribute('aria-expanded', 'false');
+                    measure();
+                } else if (card.classList.contains('is-clamped')) {
+                    card.classList.add('is-expanded');
+                    card.classList.remove('is-clamped');
+                    if (label) label.textContent = 'Read Less';
+                    if (btn) btn.setAttribute('aria-expanded', 'true');
+                }
+            }
+            cards.forEach(function (card) {
+                var txt = card.querySelector('.dz-card-text');
+                var btn = card.querySelector('.dz-card-more-btn');
+                if (txt) txt.addEventListener('click', function () { toggle(card); });
+                if (btn) btn.addEventListener('click', function (e) { e.preventDefault(); toggle(card); });
+            });
+            measure();
+            window.addEventListener('load', measure);
+            window.addEventListener('resize', measure);
+        })();
+    </script>
 </body>
 
 </html>

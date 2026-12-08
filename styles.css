@@ -537,6 +537,7 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
+
     .pnav-drawer__panel--root,
     .pnav-drawer__panel--sub {
         transition: none !important;
@@ -16351,18 +16352,20 @@ html body section#treatments {
     box-shadow: none !important;
 }
 
-html body #treatments .dz-carousel-track-wrapper,
-html body #treatments .dz-carousel-track {
+/* The same arch cards are used by every category slider on treatments.html
+   (body.dz-treatments-page), hence the :is() selector below. */
+html body :is(#treatments, .dz-treatments-page .dz-treatment-section) .dz-carousel-track-wrapper,
+html body :is(#treatments, .dz-treatments-page .dz-treatment-section) .dz-carousel-track {
     background: none !important;
     box-shadow: none !important;
 }
 
-html body #treatments .dz-carousel-track {
+html body :is(#treatments, .dz-treatments-page .dz-treatment-section) .dz-carousel-track {
     align-items: stretch;
     gap: 24px;
 }
 
-html body #treatments .dz-treatment-card {
+html body :is(#treatments, .dz-treatments-page .dz-treatment-section) .dz-treatment-card {
     flex: 0 0 300px;
     width: 300px;
     min-width: 0;
@@ -16381,7 +16384,7 @@ html body #treatments .dz-treatment-card {
 }
 
 /* thin gold outline that fades out towards the bottom */
-html body #treatments .dz-treatment-card::before {
+html body :is(#treatments, .dz-treatments-page .dz-treatment-section) .dz-treatment-card::before {
     content: "";
     position: absolute;
     inset: 0;
@@ -16393,23 +16396,23 @@ html body #treatments .dz-treatment-card::before {
     z-index: 3;
 }
 
-html body #treatments .dz-treatment-card:hover {
+html body :is(#treatments, .dz-treatments-page .dz-treatment-section) .dz-treatment-card:hover {
     transform: translateY(-6px);
     box-shadow: none !important;
 }
 
-html body #treatments .dz-treatment-card:target::before {
+html body :is(#treatments, .dz-treatments-page .dz-treatment-section) .dz-treatment-card:target::before {
     border-color: #8B4513;
 }
 
-html body #treatments .dz-treatment-card .dz-card-media {
+html body :is(#treatments, .dz-treatments-page .dz-treatment-section) .dz-treatment-card .dz-card-media {
     flex: 0 0 240px;
     width: 100%;
     height: 240px;
     background: transparent;
 }
 
-html body #treatments .dz-treatment-card .dz-card-body {
+html body :is(#treatments, .dz-treatments-page .dz-treatment-section) .dz-treatment-card .dz-card-body {
     flex: 1 1 auto;
     padding: 22px 22px 24px;
     background: transparent;
@@ -16417,7 +16420,7 @@ html body #treatments .dz-treatment-card .dz-card-body {
     justify-content: flex-start;
 }
 
-html body #treatments .dz-treatment-card .dz-card-title {
+html body :is(#treatments, .dz-treatments-page .dz-treatment-section) .dz-treatment-card .dz-card-title {
     font-family: 'Playfair Display', Georgia, serif;
     font-size: 21px;
     font-weight: 400 !important;
@@ -16427,7 +16430,7 @@ html body #treatments .dz-treatment-card .dz-card-title {
     margin: 0 0 10px;
 }
 
-html body #treatments .dz-treatment-card .dz-card-text {
+html body :is(#treatments, .dz-treatments-page .dz-treatment-section) .dz-treatment-card .dz-card-text {
     font-size: 13.5px !important;
     line-height: 1.6;
     color: #5C4A3A !important;
@@ -16436,12 +16439,12 @@ html body #treatments .dz-treatment-card .dz-card-text {
     line-clamp: 3;
 }
 
-html body #treatments .dz-treatment-card .dz-card-explore-wrap {
+html body :is(#treatments, .dz-treatments-page .dz-treatment-section) .dz-treatment-card .dz-card-explore-wrap {
     display: flex;
     justify-content: center;
 }
 
-html body #treatments .dz-treatment-card .dz-card-link {
+html body :is(#treatments, .dz-treatments-page .dz-treatment-section) .dz-treatment-card .dz-card-link {
     color: #8B4513 !important;
     font-size: 10.5px !important;
     letter-spacing: 0.08em !important;
@@ -16449,11 +16452,11 @@ html body #treatments .dz-treatment-card .dz-card-link {
     padding-bottom: 0;
 }
 
-html body #treatments .dz-treatment-card .dz-card-link::after {
+html body :is(#treatments, .dz-treatments-page .dz-treatment-section) .dz-treatment-card .dz-card-link::after {
     display: none;
 }
 
-html body #treatments .dz-treatment-card .dz-card-footer {
+html body :is(#treatments, .dz-treatments-page .dz-treatment-section) .dz-treatment-card .dz-card-footer {
     justify-content: center;
     gap: 10px;
     margin-top: auto;
@@ -16462,14 +16465,14 @@ html body #treatments .dz-treatment-card .dz-card-footer {
 }
 
 @media (max-width: 767.98px) {
-    html body #treatments .dz-treatment-card {
+    html body :is(#treatments, .dz-treatments-page .dz-treatment-section) .dz-treatment-card {
         flex: 0 0 78vw;
         width: 78vw;
         max-width: 300px;
         border-radius: 150px 150px 16px 16px;
     }
 
-    html body #treatments .dz-treatment-card .dz-card-media {
+    html body :is(#treatments, .dz-treatments-page .dz-treatment-section) .dz-treatment-card .dz-card-media {
         flex-basis: 220px;
         height: 220px;
     }

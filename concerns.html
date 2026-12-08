@@ -37,7 +37,7 @@
 
     <!-- Base variable sheet, shared styles -->
     <link rel="stylesheet" href="main.css" />
-    <link rel="stylesheet" href="styles.css?v=11.8" />
+    <link rel="stylesheet" href="styles.css?v=11.9" />
 
     <!-- Tailwind CSS (without preflight resets) -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -87,7 +87,7 @@
 
         #cat-ageing,
         #cat-wellness {
-            background: #FDF8F3;
+            background: linear-gradient(to top, #F4EFE8, #FDF8F3);
             padding-top: 110px;
         }
 
@@ -423,6 +423,96 @@
                 padding: 14px 16px 16px;
             }
         }
+
+        html body :is(#treatments, .dz-treatments-page .dz-treatment-section) .dz-treatment-card .dz-card-footer {
+            padding-top: 1px !important;
+        }
+
+        /* ── Arch cards (same design as the "Understanding the Treatments" slider on the
+           concern pages; the arch itself comes from styles.css). Extras from that page:
+           3-line description, 14px text, "Book Now" + "Read More" side by side, and
+           Read More / a click on the "..." text unfolds the full description. ── */
+        html body .dz-treatments-page .dz-treatment-section .dz-card-text {
+            font-size: 14px !important;
+            line-height: 1.5;
+        }
+
+        /* Same as the concern pages: cards stretch to equal height, title at the top,
+           buttons on one line at the bottom (styles.css handles it) */
+        .dz-treatments-page .dz-treatment-section .dz-carousel-track {
+            align-items: stretch !important;
+        }
+
+        .dz-treatments-page .dz-treatment-card.is-clamped .dz-card-text,
+        .dz-treatments-page .dz-treatment-card.is-expanded .dz-card-text {
+            cursor: pointer;
+        }
+
+        /* !important: the shared arch rule in styles.css carries #treatments specificity */
+        .dz-treatments-page .dz-treatment-card.is-expanded .dz-card-text {
+            display: block !important;
+            -webkit-line-clamp: unset !important;
+            line-clamp: unset !important;
+            overflow: visible !important;
+        }
+
+        /* Hide the Read More pill when the text already fits */
+        .dz-treatments-page .dz-treatment-card:not(.is-clamped):not(.is-expanded) button.dz-card-more-btn {
+            display: none;
+        }
+
+        .dz-treatments-page .dz-treatment-card .dz-card-footer {
+            gap: 8px;
+        }
+
+        .dz-treatments-page .dz-treatment-card .dz-card-book-btn,
+        .dz-treatments-page .dz-treatment-card .dz-card-more-btn {
+            flex: 1 1 0;
+            min-width: 0;
+            width: auto;
+            height: 40px;
+            box-sizing: border-box;
+            padding: 0 10px;
+            gap: 8px;
+            font-size: 13px;
+            line-height: 1;
+            white-space: nowrap;
+        }
+
+        /* Read More: outline pill with a brown nemonic */
+        .dz-treatments-page .dz-card-more-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 999px;
+            background: transparent;
+            border: 1px solid rgba(139, 69, 19, 0.45);
+            color: #8B4513 !important;
+            font-family: 'Inter', system-ui, sans-serif;
+            font-weight: 500;
+            letter-spacing: 0.05em;
+            cursor: pointer;
+            text-decoration: none !important;
+            transition: background-color .25s ease, color .25s ease, border-color .25s ease;
+        }
+
+        .dz-treatments-page .dz-card-more-btn .btn-icon {
+            width: 12px;
+            height: 12px;
+            object-fit: contain;
+            transition: transform .35s ease, filter .25s ease;
+        }
+
+        .dz-treatments-page .dz-card-more-btn:hover {
+            background: #8B4513;
+            border-color: #8B4513;
+            color: #FAF9F6 !important;
+        }
+
+        .dz-treatments-page .dz-card-more-btn:hover .btn-icon {
+            filter: brightness(0) invert(1);
+            transform: rotate(45deg);
+        }
     </style>
 </head>
 
@@ -464,7 +554,8 @@
         <!-- ═══════════════════════════════════════════════════════════
              SECTION: FACE AESTHETICS (15 Concerns)
              ═══════════════════════════════════════════════════════════ -->
-        <section class="dz-treatment-section" id="cat-face" aria-labelledby="cat-face-title">
+        <section class="dz-treatment-section" id="cat-face" aria-labelledby="cat-face-title"
+            style="padding-top: 35px !important;">
             <div class="container">
                 <div class="section-header text-center mb-3">
                     <span class="section-subtitle">FACE AESTHETICS</span>
@@ -494,15 +585,14 @@
                                         Micro-vascular pooling and periorbital fat pad attenuation restored via targeted
                                         polynucleotides, tear trough micro-fillers, and collagen bio-stimulators.
                                     </p>
-                                    <div class="dz-card-explore-wrap">
-                                        <a href="under-eye-darkness.html" class="dz-card-link">
-                                            <span>Explore Treatments →</span>
-                                        </a>
-                                    </div>
                                 </div>
                                 <div class="dz-card-footer">
-                                    <a href="#" class="dz-card-book-btn">
-                                        <span>Book Consultation</span>
+                                    <a href="contact" class="dz-card-book-btn">
+                                        <span>Book Now</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </a>
+                                    <a href="under-eye-darkness.html" class="dz-card-more-btn">
+                                        <span>Read More</span>
                                         <img src="nemonic1.png" class="btn-icon" alt="" />
                                     </a>
                                 </div>
@@ -520,17 +610,16 @@
                                         Midface structural descent softening with structural hyaluronic acid vectoring
                                         and deep cheek apex volumetric restoration.
                                     </p>
-                                    <div class="dz-card-explore-wrap">
-                                        <a href="#" class="dz-card-link">
-                                            <span>Explore Treatments →</span>
-                                        </a>
-                                    </div>
                                 </div>
                                 <div class="dz-card-footer">
-                                    <a href="#" class="dz-card-book-btn">
-                                        <span>Book Consultation</span>
+                                    <a href="contact" class="dz-card-book-btn">
+                                        <span>Book Now</span>
                                         <img src="nemonic1.png" class="btn-icon" alt="" />
                                     </a>
+                                    <button type="button" class="dz-card-more-btn" aria-expanded="false">
+                                        <span>Read More</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </button>
                                 </div>
                             </div>
                         </article>
@@ -546,15 +635,14 @@
                                         Precision vermilion border definition and mucosal hydration using micro-droplet
                                         viscoelastic hyaluronic acid for natural volume.
                                     </p>
-                                    <div class="dz-card-explore-wrap">
-                                        <a href="#" class="dz-card-link">
-                                            <span>Explore Treatments →</span>
-                                        </a>
-                                    </div>
                                 </div>
                                 <div class="dz-card-footer">
-                                    <a href="#" class="dz-card-book-btn">
-                                        <span>Book Consultation</span>
+                                    <a href="contact" class="dz-card-book-btn">
+                                        <span>Book Now</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </a>
+                                    <a href="thin-lip-augmentation.html" class="dz-card-more-btn">
+                                        <span>Read More</span>
                                         <img src="nemonic1.png" class="btn-icon" alt="" />
                                     </a>
                                 </div>
@@ -572,17 +660,16 @@
                                         Horizontal cervical band smoothing and skin tightening combining micro-botox,
                                         superficial polynucleotide boosters, and skin redensification.
                                     </p>
-                                    <div class="dz-card-explore-wrap">
-                                        <a href="#" class="dz-card-link">
-                                            <span>Explore Treatments →</span>
-                                        </a>
-                                    </div>
                                 </div>
                                 <div class="dz-card-footer">
-                                    <a href="#" class="dz-card-book-btn">
-                                        <span>Book Consultation</span>
+                                    <a href="contact" class="dz-card-book-btn">
+                                        <span>Book Now</span>
                                         <img src="nemonic1.png" class="btn-icon" alt="" />
                                     </a>
+                                    <button type="button" class="dz-card-more-btn" aria-expanded="false">
+                                        <span>Read More</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </button>
                                 </div>
                             </div>
                         </article>
@@ -598,15 +685,14 @@
                                         Cellular turnover enhancement and photic dullness renewal through medical
                                         vortex-fusion, hyperbaric oxygen, and gentle chemical resurfacing.
                                     </p>
-                                    <div class="dz-card-explore-wrap">
-                                        <a href="#" class="dz-card-link">
-                                            <span>Explore Treatments →</span>
-                                        </a>
-                                    </div>
                                 </div>
                                 <div class="dz-card-footer">
-                                    <a href="#" class="dz-card-book-btn">
-                                        <span>Book Consultation</span>
+                                    <a href="contact" class="dz-card-book-btn">
+                                        <span>Book Now</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </a>
+                                    <a href="uneven-skin-texture.html" class="dz-card-more-btn">
+                                        <span>Read More</span>
                                         <img src="nemonic1.png" class="btn-icon" alt="" />
                                     </a>
                                 </div>
@@ -624,15 +710,14 @@
                                         Subcision of fibrotic tethering and collagen remodeling via fractional
                                         radiofrequency microneedling and non-ablative laser toning.
                                     </p>
-                                    <div class="dz-card-explore-wrap">
-                                        <a href="#" class="dz-card-link">
-                                            <span>Explore Treatments →</span>
-                                        </a>
-                                    </div>
                                 </div>
                                 <div class="dz-card-footer">
-                                    <a href="#" class="dz-card-book-btn">
-                                        <span>Book Consultation</span>
+                                    <a href="contact" class="dz-card-book-btn">
+                                        <span>Book Now</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </a>
+                                    <a href="acne-scars.html" class="dz-card-more-btn">
+                                        <span>Read More</span>
                                         <img src="nemonic1.png" class="btn-icon" alt="" />
                                     </a>
                                 </div>
@@ -650,17 +735,16 @@
                                         Anatomical balance refinement through ultrasound-guided volumetric
                                         micro-contouring and neuromuscular modulation.
                                     </p>
-                                    <div class="dz-card-explore-wrap">
-                                        <a href="#" class="dz-card-link">
-                                            <span>Explore Treatments →</span>
-                                        </a>
-                                    </div>
                                 </div>
                                 <div class="dz-card-footer">
-                                    <a href="#" class="dz-card-book-btn">
-                                        <span>Book Consultation</span>
+                                    <a href="contact" class="dz-card-book-btn">
+                                        <span>Book Now</span>
                                         <img src="nemonic1.png" class="btn-icon" alt="" />
                                     </a>
+                                    <button type="button" class="dz-card-more-btn" aria-expanded="false">
+                                        <span>Read More</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </button>
                                 </div>
                             </div>
                         </article>
@@ -676,15 +760,14 @@
                                         Targeted submental adipocyte cytolysis and tissue retraction utilizing
                                         deoxycholic micro-infusions combined with focal ultrasound.
                                     </p>
-                                    <div class="dz-card-explore-wrap">
-                                        <a href="#" class="dz-card-link">
-                                            <span>Explore Treatments →</span>
-                                        </a>
-                                    </div>
                                 </div>
                                 <div class="dz-card-footer">
-                                    <a href="#" class="dz-card-book-btn">
-                                        <span>Book Consultation</span>
+                                    <a href="contact" class="dz-card-book-btn">
+                                        <span>Book Now</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </a>
+                                    <a href="double-chin.html" class="dz-card-more-btn">
+                                        <span>Read More</span>
                                         <img src="nemonic1.png" class="btn-icon" alt="" />
                                     </a>
                                 </div>
@@ -702,17 +785,16 @@
                                         Medical diode laser photothermolysis destroying targeted follicular papillae for
                                         permanently smooth, hair-free facial skin.
                                     </p>
-                                    <div class="dz-card-explore-wrap">
-                                        <a href="#" class="dz-card-link">
-                                            <span>Explore Treatments →</span>
-                                        </a>
-                                    </div>
                                 </div>
                                 <div class="dz-card-footer">
-                                    <a href="#" class="dz-card-book-btn">
-                                        <span>Book Consultation</span>
+                                    <a href="contact" class="dz-card-book-btn">
+                                        <span>Book Now</span>
                                         <img src="nemonic1.png" class="btn-icon" alt="" />
                                     </a>
+                                    <button type="button" class="dz-card-more-btn" aria-expanded="false">
+                                        <span>Read More</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </button>
                                 </div>
                             </div>
                         </article>
@@ -728,17 +810,16 @@
                                         Selective melanin fragmentation through targeted Q-switched picosecond lasers
                                         and medically prescribed pigment inhibitors.
                                     </p>
-                                    <div class="dz-card-explore-wrap">
-                                        <a href="#" class="dz-card-link">
-                                            <span>Explore Treatments →</span>
-                                        </a>
-                                    </div>
                                 </div>
                                 <div class="dz-card-footer">
-                                    <a href="#" class="dz-card-book-btn">
-                                        <span>Book Consultation</span>
+                                    <a href="contact" class="dz-card-book-btn">
+                                        <span>Book Now</span>
                                         <img src="nemonic1.png" class="btn-icon" alt="" />
                                     </a>
+                                    <button type="button" class="dz-card-more-btn" aria-expanded="false">
+                                        <span>Read More</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </button>
                                 </div>
                             </div>
                         </article>
@@ -754,17 +835,16 @@
                                         Lip redensification and gentle pigment clearance via fractional gentle laser
                                         toning and glutathione antioxidant mesotherapy.
                                     </p>
-                                    <div class="dz-card-explore-wrap">
-                                        <a href="#" class="dz-card-link">
-                                            <span>Explore Treatments →</span>
-                                        </a>
-                                    </div>
                                 </div>
                                 <div class="dz-card-footer">
-                                    <a href="#" class="dz-card-book-btn">
-                                        <span>Book Consultation</span>
+                                    <a href="contact" class="dz-card-book-btn">
+                                        <span>Book Now</span>
                                         <img src="nemonic1.png" class="btn-icon" alt="" />
                                     </a>
+                                    <button type="button" class="dz-card-more-btn" aria-expanded="false">
+                                        <span>Read More</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </button>
                                 </div>
                             </div>
                         </article>
@@ -780,17 +860,16 @@
                                         Hyperkinetic orbicularis oculi relaxation with micro-dosed botulinum
                                         neuromodulators to soften lateral periorbital creasing.
                                     </p>
-                                    <div class="dz-card-explore-wrap">
-                                        <a href="#" class="dz-card-link">
-                                            <span>Explore Treatments →</span>
-                                        </a>
-                                    </div>
                                 </div>
                                 <div class="dz-card-footer">
-                                    <a href="#" class="dz-card-book-btn">
-                                        <span>Book Consultation</span>
+                                    <a href="contact" class="dz-card-book-btn">
+                                        <span>Book Now</span>
                                         <img src="nemonic1.png" class="btn-icon" alt="" />
                                     </a>
+                                    <button type="button" class="dz-card-more-btn" aria-expanded="false">
+                                        <span>Read More</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </button>
                                 </div>
                             </div>
                         </article>
@@ -806,17 +885,16 @@
                                         Non-surgical periorbital lifting combining high-intensity focused ultrasound and
                                         micro-vector thread lifting along the temporal crest.
                                     </p>
-                                    <div class="dz-card-explore-wrap">
-                                        <a href="#" class="dz-card-link">
-                                            <span>Explore Treatments →</span>
-                                        </a>
-                                    </div>
                                 </div>
                                 <div class="dz-card-footer">
-                                    <a href="#" class="dz-card-book-btn">
-                                        <span>Book Consultation</span>
+                                    <a href="contact" class="dz-card-book-btn">
+                                        <span>Book Now</span>
                                         <img src="nemonic1.png" class="btn-icon" alt="" />
                                     </a>
+                                    <button type="button" class="dz-card-more-btn" aria-expanded="false">
+                                        <span>Read More</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </button>
                                 </div>
                             </div>
                         </article>
@@ -832,15 +910,14 @@
                                         Lower facial slimming via targeted masseter motor endplate modulation to contour
                                         the angular jawline and relieve bruxism.
                                     </p>
-                                    <div class="dz-card-explore-wrap">
-                                        <a href="#" class="dz-card-link">
-                                            <span>Explore Treatments →</span>
-                                        </a>
-                                    </div>
                                 </div>
                                 <div class="dz-card-footer">
-                                    <a href="#" class="dz-card-book-btn">
-                                        <span>Book Consultation</span>
+                                    <a href="contact" class="dz-card-book-btn">
+                                        <span>Book Now</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </a>
+                                    <a href="bulky-face.html" class="dz-card-more-btn">
+                                        <span>Read More</span>
                                         <img src="nemonic1.png" class="btn-icon" alt="" />
                                     </a>
                                 </div>
@@ -858,17 +935,16 @@
                                         Precision smoothing of dynamic glabella frown creases and horizontal frontal
                                         rhytids while preserving natural facial expressions.
                                     </p>
-                                    <div class="dz-card-explore-wrap">
-                                        <a href="#" class="dz-card-link">
-                                            <span>Explore Treatments →</span>
-                                        </a>
-                                    </div>
                                 </div>
                                 <div class="dz-card-footer">
-                                    <a href="#" class="dz-card-book-btn">
-                                        <span>Book Consultation</span>
+                                    <a href="contact" class="dz-card-book-btn">
+                                        <span>Book Now</span>
                                         <img src="nemonic1.png" class="btn-icon" alt="" />
                                     </a>
+                                    <button type="button" class="dz-card-more-btn" aria-expanded="false">
+                                        <span>Read More</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </button>
                                 </div>
                             </div>
                         </article>
@@ -880,7 +956,8 @@
         <!-- ═══════════════════════════════════════════════════════════
              SECTION: BODY ARCHITECTURE (17 Concerns)
              ═══════════════════════════════════════════════════════════ -->
-        <section class="dz-treatment-section" id="cat-body" aria-labelledby="cat-body-title">
+        <section class="dz-treatment-section" id="cat-body" aria-labelledby="cat-body-title"
+            style="padding-bottom: 20px !important;">
             <div class="container">
                 <div class="section-header text-center mb-3">
                     <span class="section-subtitle">BODY ARCHITECTURE</span>
@@ -910,17 +987,16 @@
                                         Vascular reactivity calming and epidermal keratin cyst extraction using medical
                                         electrocautery and gentle restorative therapies.
                                     </p>
-                                    <div class="dz-card-explore-wrap">
-                                        <a href="#" class="dz-card-link">
-                                            <span>Explore Treatments →</span>
-                                        </a>
-                                    </div>
                                 </div>
                                 <div class="dz-card-footer">
-                                    <a href="#" class="dz-card-book-btn">
-                                        <span>Book Consultation</span>
+                                    <a href="contact" class="dz-card-book-btn">
+                                        <span>Book Now</span>
                                         <img src="nemonic1.png" class="btn-icon" alt="" />
                                     </a>
+                                    <button type="button" class="dz-card-more-btn" aria-expanded="false">
+                                        <span>Read More</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </button>
                                 </div>
                             </div>
                         </article>
@@ -936,17 +1012,16 @@
                                         Dermal elastin restoration and striae remodeling utilizing fractional CO2
                                         resurfacing and collagen-inducing micro-boosters.
                                     </p>
-                                    <div class="dz-card-explore-wrap">
-                                        <a href="#" class="dz-card-link">
-                                            <span>Explore Treatments →</span>
-                                        </a>
-                                    </div>
                                 </div>
                                 <div class="dz-card-footer">
-                                    <a href="#" class="dz-card-book-btn">
-                                        <span>Book Consultation</span>
+                                    <a href="contact" class="dz-card-book-btn">
+                                        <span>Book Now</span>
                                         <img src="nemonic1.png" class="btn-icon" alt="" />
                                     </a>
+                                    <button type="button" class="dz-card-more-btn" aria-expanded="false">
+                                        <span>Read More</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </button>
                                 </div>
                             </div>
                         </article>
@@ -962,17 +1037,16 @@
                                         Advanced dermatoscopic lesion evaluation followed by radiofrequency
                                         micro-ablation with minimal scarring.
                                     </p>
-                                    <div class="dz-card-explore-wrap">
-                                        <a href="#" class="dz-card-link">
-                                            <span>Explore Treatments →</span>
-                                        </a>
-                                    </div>
                                 </div>
                                 <div class="dz-card-footer">
-                                    <a href="#" class="dz-card-book-btn">
-                                        <span>Book Consultation</span>
+                                    <a href="contact" class="dz-card-book-btn">
+                                        <span>Book Now</span>
                                         <img src="nemonic1.png" class="btn-icon" alt="" />
                                     </a>
+                                    <button type="button" class="dz-card-more-btn" aria-expanded="false">
+                                        <span>Read More</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </button>
                                 </div>
                             </div>
                         </article>
@@ -988,17 +1062,16 @@
                                         Hypertrophic tissue softening and functional pliability restoration via steroid
                                         micro-dosing and fractional laser remodeling.
                                     </p>
-                                    <div class="dz-card-explore-wrap">
-                                        <a href="#" class="dz-card-link">
-                                            <span>Explore Treatments →</span>
-                                        </a>
-                                    </div>
                                 </div>
                                 <div class="dz-card-footer">
-                                    <a href="#" class="dz-card-book-btn">
-                                        <span>Book Consultation</span>
+                                    <a href="contact" class="dz-card-book-btn">
+                                        <span>Book Now</span>
                                         <img src="nemonic1.png" class="btn-icon" alt="" />
                                     </a>
+                                    <button type="button" class="dz-card-more-btn" aria-expanded="false">
+                                        <span>Read More</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </button>
                                 </div>
                             </div>
                         </article>
@@ -1014,17 +1087,16 @@
                                         Multi-wavelength ultra-short picosecond photomechanical ink fragmentation for
                                         clean, scar-free dermal tattoo clearance.
                                     </p>
-                                    <div class="dz-card-explore-wrap">
-                                        <a href="#" class="dz-card-link">
-                                            <span>Explore Treatments →</span>
-                                        </a>
-                                    </div>
                                 </div>
                                 <div class="dz-card-footer">
-                                    <a href="#" class="dz-card-book-btn">
-                                        <span>Book Consultation</span>
+                                    <a href="contact" class="dz-card-book-btn">
+                                        <span>Book Now</span>
                                         <img src="nemonic1.png" class="btn-icon" alt="" />
                                     </a>
+                                    <button type="button" class="dz-card-more-btn" aria-expanded="false">
+                                        <span>Read More</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </button>
                                 </div>
                             </div>
                         </article>
@@ -1040,17 +1112,16 @@
                                         Pinpoint precision radiocautery vaporization eliminating benign viral warts and
                                         seborrheic keratoses cleanly in a single visit.
                                     </p>
-                                    <div class="dz-card-explore-wrap">
-                                        <a href="#" class="dz-card-link">
-                                            <span>Explore Treatments →</span>
-                                        </a>
-                                    </div>
                                 </div>
                                 <div class="dz-card-footer">
-                                    <a href="#" class="dz-card-book-btn">
-                                        <span>Book Consultation</span>
+                                    <a href="contact" class="dz-card-book-btn">
+                                        <span>Book Now</span>
                                         <img src="nemonic1.png" class="btn-icon" alt="" />
                                     </a>
+                                    <button type="button" class="dz-card-more-btn" aria-expanded="false">
+                                        <span>Read More</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </button>
                                 </div>
                             </div>
                         </article>
@@ -1066,17 +1137,16 @@
                                         Plaque inflammation suppression and epidermal turnover stabilization through
                                         targeted biologics and restorative barrier therapy.
                                     </p>
-                                    <div class="dz-card-explore-wrap">
-                                        <a href="#" class="dz-card-link">
-                                            <span>Explore Treatments →</span>
-                                        </a>
-                                    </div>
                                 </div>
                                 <div class="dz-card-footer">
-                                    <a href="#" class="dz-card-book-btn">
-                                        <span>Book Consultation</span>
+                                    <a href="contact" class="dz-card-book-btn">
+                                        <span>Book Now</span>
                                         <img src="nemonic1.png" class="btn-icon" alt="" />
                                     </a>
+                                    <button type="button" class="dz-card-more-btn" aria-expanded="false">
+                                        <span>Read More</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </button>
                                 </div>
                             </div>
                         </article>
@@ -1092,17 +1162,16 @@
                                         Melanin-rich superficial epidermal peeling combined with laser
                                         photo-rejuvenation to reverse stubborn UV hyperpigmentation.
                                     </p>
-                                    <div class="dz-card-explore-wrap">
-                                        <a href="#" class="dz-card-link">
-                                            <span>Explore Treatments →</span>
-                                        </a>
-                                    </div>
                                 </div>
                                 <div class="dz-card-footer">
-                                    <a href="#" class="dz-card-book-btn">
-                                        <span>Book Consultation</span>
+                                    <a href="contact" class="dz-card-book-btn">
+                                        <span>Book Now</span>
                                         <img src="nemonic1.png" class="btn-icon" alt="" />
                                     </a>
+                                    <button type="button" class="dz-card-more-btn" aria-expanded="false">
+                                        <span>Read More</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </button>
                                 </div>
                             </div>
                         </article>
@@ -1118,17 +1187,16 @@
                                         Follicular wall contraction and epidermal resurfacing through glycolic-salicylic
                                         medipeels and micro-needling stimulation.
                                     </p>
-                                    <div class="dz-card-explore-wrap">
-                                        <a href="#" class="dz-card-link">
-                                            <span>Explore Treatments →</span>
-                                        </a>
-                                    </div>
                                 </div>
                                 <div class="dz-card-footer">
-                                    <a href="#" class="dz-card-book-btn">
-                                        <span>Book Consultation</span>
+                                    <a href="contact" class="dz-card-book-btn">
+                                        <span>Book Now</span>
                                         <img src="nemonic1.png" class="btn-icon" alt="" />
                                     </a>
+                                    <button type="button" class="dz-card-more-btn" aria-expanded="false">
+                                        <span>Read More</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </button>
                                 </div>
                             </div>
                         </article>
@@ -1144,17 +1212,16 @@
                                         Triple-wavelength chilled laser epilation safely targeting deep follicular
                                         melanin across legs, arms, chest, and back.
                                     </p>
-                                    <div class="dz-card-explore-wrap">
-                                        <a href="#" class="dz-card-link">
-                                            <span>Explore Treatments →</span>
-                                        </a>
-                                    </div>
                                 </div>
                                 <div class="dz-card-footer">
-                                    <a href="#" class="dz-card-book-btn">
-                                        <span>Book Consultation</span>
+                                    <a href="contact" class="dz-card-book-btn">
+                                        <span>Book Now</span>
                                         <img src="nemonic1.png" class="btn-icon" alt="" />
                                     </a>
+                                    <button type="button" class="dz-card-more-btn" aria-expanded="false">
+                                        <span>Read More</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </button>
                                 </div>
                             </div>
                         </article>
@@ -1171,17 +1238,16 @@
                                         Hyperhidrosis resolution through neuro-glandular signaling blockade and
                                         non-invasive microwave sweat gland thermolysis.
                                     </p>
-                                    <div class="dz-card-explore-wrap">
-                                        <a href="#" class="dz-card-link">
-                                            <span>Explore Treatments →</span>
-                                        </a>
-                                    </div>
                                 </div>
                                 <div class="dz-card-footer">
-                                    <a href="#" class="dz-card-book-btn">
-                                        <span>Book Consultation</span>
+                                    <a href="contact" class="dz-card-book-btn">
+                                        <span>Book Now</span>
                                         <img src="nemonic1.png" class="btn-icon" alt="" />
                                     </a>
+                                    <button type="button" class="dz-card-more-btn" aria-expanded="false">
+                                        <span>Read More</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </button>
                                 </div>
                             </div>
                         </article>
@@ -1197,17 +1263,16 @@
                                         Keratolytic medical peeling, pigment-specific laser toning, and insulin
                                         sensitivity counseling to reverse velvety hyperpigmentation.
                                     </p>
-                                    <div class="dz-card-explore-wrap">
-                                        <a href="#" class="dz-card-link">
-                                            <span>Explore Treatments →</span>
-                                        </a>
-                                    </div>
                                 </div>
                                 <div class="dz-card-footer">
-                                    <a href="#" class="dz-card-book-btn">
-                                        <span>Book Consultation</span>
+                                    <a href="contact" class="dz-card-book-btn">
+                                        <span>Book Now</span>
                                         <img src="nemonic1.png" class="btn-icon" alt="" />
                                     </a>
+                                    <button type="button" class="dz-card-more-btn" aria-expanded="false">
+                                        <span>Read More</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </button>
                                 </div>
                             </div>
                         </article>
@@ -1223,17 +1288,16 @@
                                         Medical hyperkeratosis podiatric debridement and urea-infused lipid barrier
                                         restoration for pain-free, smooth feet.
                                     </p>
-                                    <div class="dz-card-explore-wrap">
-                                        <a href="#" class="dz-card-link">
-                                            <span>Explore Treatments →</span>
-                                        </a>
-                                    </div>
                                 </div>
                                 <div class="dz-card-footer">
-                                    <a href="#" class="dz-card-book-btn">
-                                        <span>Book Consultation</span>
+                                    <a href="contact" class="dz-card-book-btn">
+                                        <span>Book Now</span>
                                         <img src="nemonic1.png" class="btn-icon" alt="" />
                                     </a>
+                                    <button type="button" class="dz-card-more-btn" aria-expanded="false">
+                                        <span>Read More</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </button>
                                 </div>
                             </div>
                         </article>
@@ -1249,17 +1313,16 @@
                                         Atopic dermatitis barrier repair therapy, non-steroidal immunomodulation, and
                                         systemic gut-skin axis stabilization.
                                     </p>
-                                    <div class="dz-card-explore-wrap">
-                                        <a href="#" class="dz-card-link">
-                                            <span>Explore Treatments →</span>
-                                        </a>
-                                    </div>
                                 </div>
                                 <div class="dz-card-footer">
-                                    <a href="#" class="dz-card-book-btn">
-                                        <span>Book Consultation</span>
+                                    <a href="contact" class="dz-card-book-btn">
+                                        <span>Book Now</span>
                                         <img src="nemonic1.png" class="btn-icon" alt="" />
                                     </a>
+                                    <button type="button" class="dz-card-more-btn" aria-expanded="false">
+                                        <span>Read More</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </button>
                                 </div>
                             </div>
                         </article>
@@ -1275,17 +1338,16 @@
                                         Deep nail-plate thermal laser penetration destroying stubborn dermatophyte
                                         colonies without systemic hepatic burden.
                                     </p>
-                                    <div class="dz-card-explore-wrap">
-                                        <a href="#" class="dz-card-link">
-                                            <span>Explore Treatments →</span>
-                                        </a>
-                                    </div>
                                 </div>
                                 <div class="dz-card-footer">
-                                    <a href="#" class="dz-card-book-btn">
-                                        <span>Book Consultation</span>
+                                    <a href="contact" class="dz-card-book-btn">
+                                        <span>Book Now</span>
                                         <img src="nemonic1.png" class="btn-icon" alt="" />
                                     </a>
+                                    <button type="button" class="dz-card-more-btn" aria-expanded="false">
+                                        <span>Read More</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </button>
                                 </div>
                             </div>
                         </article>
@@ -1301,17 +1363,16 @@
                                         In-office cosmetic lobuloplasty and radiofrequency margin deepithelialization
                                         reconstructing torn piercing channels seamlessly.
                                     </p>
-                                    <div class="dz-card-explore-wrap">
-                                        <a href="#" class="dz-card-link">
-                                            <span>Explore Treatments →</span>
-                                        </a>
-                                    </div>
                                 </div>
                                 <div class="dz-card-footer">
-                                    <a href="#" class="dz-card-book-btn">
-                                        <span>Book Consultation</span>
+                                    <a href="contact" class="dz-card-book-btn">
+                                        <span>Book Now</span>
                                         <img src="nemonic1.png" class="btn-icon" alt="" />
                                     </a>
+                                    <button type="button" class="dz-card-more-btn" aria-expanded="false">
+                                        <span>Read More</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </button>
                                 </div>
                             </div>
                         </article>
@@ -1327,17 +1388,16 @@
                                         Injection adipolysis targeting resistant lipid deposits along love handles, bra
                                         bulges, and lower abdominal rolls.
                                     </p>
-                                    <div class="dz-card-explore-wrap">
-                                        <a href="#" class="dz-card-link">
-                                            <span>Explore Treatments →</span>
-                                        </a>
-                                    </div>
                                 </div>
                                 <div class="dz-card-footer">
-                                    <a href="#" class="dz-card-book-btn">
-                                        <span>Book Consultation</span>
+                                    <a href="contact" class="dz-card-book-btn">
+                                        <span>Book Now</span>
                                         <img src="nemonic1.png" class="btn-icon" alt="" />
                                     </a>
+                                    <button type="button" class="dz-card-more-btn" aria-expanded="false">
+                                        <span>Read More</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </button>
                                 </div>
                             </div>
                         </article>
@@ -1385,15 +1445,14 @@
                                         Deep SMAS fascial layer contraction and neo-collagenesis using focused
                                         ultrasound and biocompatible structural vectors.
                                     </p>
-                                    <div class="dz-card-explore-wrap">
-                                        <a href="#" class="dz-card-link">
-                                            <span>Explore Treatments →</span>
-                                        </a>
-                                    </div>
                                 </div>
                                 <div class="dz-card-footer">
-                                    <a href="#" class="dz-card-book-btn">
-                                        <span>Book Consultation</span>
+                                    <a href="contact" class="dz-card-book-btn">
+                                        <span>Book Now</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </a>
+                                    <a href="sagging-skin.html" class="dz-card-more-btn">
+                                        <span>Read More</span>
                                         <img src="nemonic1.png" class="btn-icon" alt="" />
                                     </a>
                                 </div>
@@ -1411,17 +1470,16 @@
                                         Mandibular angle augmentation and pre-jowl sulcus contouring with
                                         high-elasticity structural dermal fillers.
                                     </p>
-                                    <div class="dz-card-explore-wrap">
-                                        <a href="#" class="dz-card-link">
-                                            <span>Explore Treatments →</span>
-                                        </a>
-                                    </div>
                                 </div>
                                 <div class="dz-card-footer">
-                                    <a href="#" class="dz-card-book-btn">
-                                        <span>Book Consultation</span>
+                                    <a href="contact" class="dz-card-book-btn">
+                                        <span>Book Now</span>
                                         <img src="nemonic1.png" class="btn-icon" alt="" />
                                     </a>
+                                    <button type="button" class="dz-card-more-btn" aria-expanded="false">
+                                        <span>Read More</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </button>
                                 </div>
                             </div>
                         </article>
@@ -1437,15 +1495,14 @@
                                         Multi-plane skin redensification through micro-botulinum smoothing and
                                         non-crosslinked hyaluronic acid boosters.
                                     </p>
-                                    <div class="dz-card-explore-wrap">
-                                        <a href="#" class="dz-card-link">
-                                            <span>Explore Treatments →</span>
-                                        </a>
-                                    </div>
                                 </div>
                                 <div class="dz-card-footer">
-                                    <a href="#" class="dz-card-book-btn">
-                                        <span>Book Consultation</span>
+                                    <a href="contact" class="dz-card-book-btn">
+                                        <span>Book Now</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </a>
+                                    <a href="fine-lines-and-wrinkles.html" class="dz-card-more-btn">
+                                        <span>Read More</span>
                                         <img src="nemonic1.png" class="btn-icon" alt="" />
                                     </a>
                                 </div>
@@ -1463,17 +1520,16 @@
                                         Dorsal hand volume restoration and photo-aged solar lentigines clearance using
                                         calcium hydroxylapatite and laser toning.
                                     </p>
-                                    <div class="dz-card-explore-wrap">
-                                        <a href="#" class="dz-card-link">
-                                            <span>Explore Treatments →</span>
-                                        </a>
-                                    </div>
                                 </div>
                                 <div class="dz-card-footer">
-                                    <a href="#" class="dz-card-book-btn">
-                                        <span>Book Consultation</span>
+                                    <a href="contact" class="dz-card-book-btn">
+                                        <span>Book Now</span>
                                         <img src="nemonic1.png" class="btn-icon" alt="" />
                                     </a>
+                                    <button type="button" class="dz-card-more-btn" aria-expanded="false">
+                                        <span>Read More</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </button>
                                 </div>
                             </div>
                         </article>
@@ -1489,17 +1545,16 @@
                                         Deep medial and lateral fat compartment replenishment restoring youthful
                                         mid-face projection and natural structural curvature.
                                     </p>
-                                    <div class="dz-card-explore-wrap">
-                                        <a href="#" class="dz-card-link">
-                                            <span>Explore Treatments →</span>
-                                        </a>
-                                    </div>
                                 </div>
                                 <div class="dz-card-footer">
-                                    <a href="#" class="dz-card-book-btn">
-                                        <span>Book Consultation</span>
+                                    <a href="contact" class="dz-card-book-btn">
+                                        <span>Book Now</span>
                                         <img src="nemonic1.png" class="btn-icon" alt="" />
                                     </a>
+                                    <button type="button" class="dz-card-more-btn" aria-expanded="false">
+                                        <span>Read More</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </button>
                                 </div>
                             </div>
                         </article>
@@ -1515,17 +1570,16 @@
                                         Bipolar radiofrequency and focused ultrasound protocols tightening collagen
                                         fibers in the upper arms and décolletage.
                                     </p>
-                                    <div class="dz-card-explore-wrap">
-                                        <a href="#" class="dz-card-link">
-                                            <span>Explore Treatments →</span>
-                                        </a>
-                                    </div>
                                 </div>
                                 <div class="dz-card-footer">
-                                    <a href="#" class="dz-card-book-btn">
-                                        <span>Book Consultation</span>
+                                    <a href="contact" class="dz-card-book-btn">
+                                        <span>Book Now</span>
                                         <img src="nemonic1.png" class="btn-icon" alt="" />
                                     </a>
+                                    <button type="button" class="dz-card-more-btn" aria-expanded="false">
+                                        <span>Read More</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </button>
                                 </div>
                             </div>
                         </article>
@@ -1537,7 +1591,8 @@
         <!-- ═══════════════════════════════════════════════════════════
              SECTION: FOLLICULAR RESTORATION (5 Concerns)
              ═══════════════════════════════════════════════════════════ -->
-        <section class="dz-treatment-section" id="cat-hair" aria-labelledby="cat-hair-title">
+        <section class="dz-treatment-section" id="cat-hair" aria-labelledby="cat-hair-title"
+            style="padding-bottom: 20px !important;">
             <div class="container">
                 <div class="section-header text-center mb-3">
                     <span class="section-subtitle">FOLLICULAR RESTORATION</span>
@@ -1567,17 +1622,16 @@
                                         Frontal hairline follicle awakening through concentrated growth factor
                                         concentrates (GFC) and micro-needling stimulation.
                                     </p>
-                                    <div class="dz-card-explore-wrap">
-                                        <a href="#" class="dz-card-link">
-                                            <span>Explore Treatments →</span>
-                                        </a>
-                                    </div>
                                 </div>
                                 <div class="dz-card-footer">
-                                    <a href="#" class="dz-card-book-btn">
-                                        <span>Book Consultation</span>
+                                    <a href="contact" class="dz-card-book-btn">
+                                        <span>Book Now</span>
                                         <img src="nemonic1.png" class="btn-icon" alt="" />
                                     </a>
+                                    <button type="button" class="dz-card-more-btn" aria-expanded="false">
+                                        <span>Read More</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </button>
                                 </div>
                             </div>
                         </article>
@@ -1593,17 +1647,16 @@
                                         Dual-action autologous platelet plasma and exosome signaling to reverse
                                         miniaturization and fortify follicle shaft caliber.
                                     </p>
-                                    <div class="dz-card-explore-wrap">
-                                        <a href="#" class="dz-card-link">
-                                            <span>Explore Treatments →</span>
-                                        </a>
-                                    </div>
                                 </div>
                                 <div class="dz-card-footer">
-                                    <a href="#" class="dz-card-book-btn">
-                                        <span>Book Consultation</span>
+                                    <a href="contact" class="dz-card-book-btn">
+                                        <span>Book Now</span>
                                         <img src="nemonic1.png" class="btn-icon" alt="" />
                                     </a>
+                                    <button type="button" class="dz-card-more-btn" aria-expanded="false">
+                                        <span>Read More</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </button>
                                 </div>
                             </div>
                         </article>
@@ -1619,17 +1672,16 @@
                                         Medical trichological scalp detox dissolving stubborn seborrheic scaling,
                                         eradicating malassezia, and balancing scalp microbiome.
                                     </p>
-                                    <div class="dz-card-explore-wrap">
-                                        <a href="#" class="dz-card-link">
-                                            <span>Explore Treatments →</span>
-                                        </a>
-                                    </div>
                                 </div>
                                 <div class="dz-card-footer">
-                                    <a href="#" class="dz-card-book-btn">
-                                        <span>Book Consultation</span>
+                                    <a href="contact" class="dz-card-book-btn">
+                                        <span>Book Now</span>
                                         <img src="nemonic1.png" class="btn-icon" alt="" />
                                     </a>
+                                    <button type="button" class="dz-card-more-btn" aria-expanded="false">
+                                        <span>Read More</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </button>
                                 </div>
                             </div>
                         </article>
@@ -1645,17 +1697,16 @@
                                         Targeted intralesional immunomodulatory therapy halting autoimmune follicle
                                         attack and triggering rapid patchy regrowth.
                                     </p>
-                                    <div class="dz-card-explore-wrap">
-                                        <a href="#" class="dz-card-link">
-                                            <span>Explore Treatments →</span>
-                                        </a>
-                                    </div>
                                 </div>
                                 <div class="dz-card-footer">
-                                    <a href="#" class="dz-card-book-btn">
-                                        <span>Book Consultation</span>
+                                    <a href="contact" class="dz-card-book-btn">
+                                        <span>Book Now</span>
                                         <img src="nemonic1.png" class="btn-icon" alt="" />
                                     </a>
+                                    <button type="button" class="dz-card-more-btn" aria-expanded="false">
+                                        <span>Read More</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </button>
                                 </div>
                             </div>
                         </article>
@@ -1671,17 +1722,16 @@
                                         Permanent precision beard border contouring eliminating neck razor bumps,
                                         folliculitis, and defining sharp cheek lines.
                                     </p>
-                                    <div class="dz-card-explore-wrap">
-                                        <a href="#" class="dz-card-link">
-                                            <span>Explore Treatments →</span>
-                                        </a>
-                                    </div>
                                 </div>
                                 <div class="dz-card-footer">
-                                    <a href="#" class="dz-card-book-btn">
-                                        <span>Book Consultation</span>
+                                    <a href="contact" class="dz-card-book-btn">
+                                        <span>Book Now</span>
                                         <img src="nemonic1.png" class="btn-icon" alt="" />
                                     </a>
+                                    <button type="button" class="dz-card-more-btn" aria-expanded="false">
+                                        <span>Read More</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </button>
                                 </div>
                             </div>
                         </article>
@@ -1730,17 +1780,16 @@
                                         Integrative endocrinological protocols managing androgen excess, metabolic
                                         dysregulation, adult hormonal acne, and hirsutism.
                                     </p>
-                                    <div class="dz-card-explore-wrap">
-                                        <a href="#" class="dz-card-link">
-                                            <span>Explore Treatments →</span>
-                                        </a>
-                                    </div>
                                 </div>
                                 <div class="dz-card-footer">
-                                    <a href="#" class="dz-card-book-btn">
-                                        <span>Book Consultation</span>
+                                    <a href="contact" class="dz-card-book-btn">
+                                        <span>Book Now</span>
                                         <img src="nemonic1.png" class="btn-icon" alt="" />
                                     </a>
+                                    <button type="button" class="dz-card-more-btn" aria-expanded="false">
+                                        <span>Read More</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </button>
                                 </div>
                             </div>
                         </article>
@@ -1756,17 +1805,16 @@
                                         Functional thyroid optimization addressing dry skin, metabolic sluggishness, and
                                         diffuse telogen effluvium hair shedding.
                                     </p>
-                                    <div class="dz-card-explore-wrap">
-                                        <a href="#" class="dz-card-link">
-                                            <span>Explore Treatments →</span>
-                                        </a>
-                                    </div>
                                 </div>
                                 <div class="dz-card-footer">
-                                    <a href="#" class="dz-card-book-btn">
-                                        <span>Book Consultation</span>
+                                    <a href="contact" class="dz-card-book-btn">
+                                        <span>Book Now</span>
                                         <img src="nemonic1.png" class="btn-icon" alt="" />
                                     </a>
+                                    <button type="button" class="dz-card-more-btn" aria-expanded="false">
+                                        <span>Read More</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </button>
                                 </div>
                             </div>
                         </article>
@@ -1782,17 +1830,16 @@
                                         Bio-identical hormone modulation and dermal collagen preservation countering
                                         estrogen-deficiency skin thinning and dryness.
                                     </p>
-                                    <div class="dz-card-explore-wrap">
-                                        <a href="#" class="dz-card-link">
-                                            <span>Explore Treatments →</span>
-                                        </a>
-                                    </div>
                                 </div>
                                 <div class="dz-card-footer">
-                                    <a href="#" class="dz-card-book-btn">
-                                        <span>Book Consultation</span>
+                                    <a href="contact" class="dz-card-book-btn">
+                                        <span>Book Now</span>
                                         <img src="nemonic1.png" class="btn-icon" alt="" />
                                     </a>
+                                    <button type="button" class="dz-card-more-btn" aria-expanded="false">
+                                        <span>Read More</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </button>
                                 </div>
                             </div>
                         </article>
@@ -1808,17 +1855,16 @@
                                         Intravenous neurotransmitter co-factors and cellular magnesium infusions
                                         restoring deep delta-wave sleep and nighttime cellular repair.
                                     </p>
-                                    <div class="dz-card-explore-wrap">
-                                        <a href="#" class="dz-card-link">
-                                            <span>Explore Treatments →</span>
-                                        </a>
-                                    </div>
                                 </div>
                                 <div class="dz-card-footer">
-                                    <a href="#" class="dz-card-book-btn">
-                                        <span>Book Consultation</span>
+                                    <a href="contact" class="dz-card-book-btn">
+                                        <span>Book Now</span>
                                         <img src="nemonic1.png" class="btn-icon" alt="" />
                                     </a>
+                                    <button type="button" class="dz-card-more-btn" aria-expanded="false">
+                                        <span>Read More</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </button>
                                 </div>
                             </div>
                         </article>
@@ -1834,17 +1880,16 @@
                                         Physician-supervised bio-identical testosterone therapy restoring lean muscle
                                         mass, cognitive drive, and male metabolic energy.
                                     </p>
-                                    <div class="dz-card-explore-wrap">
-                                        <a href="#" class="dz-card-link">
-                                            <span>Explore Treatments →</span>
-                                        </a>
-                                    </div>
                                 </div>
                                 <div class="dz-card-footer">
-                                    <a href="#" class="dz-card-book-btn">
-                                        <span>Book Consultation</span>
+                                    <a href="contact" class="dz-card-book-btn">
+                                        <span>Book Now</span>
                                         <img src="nemonic1.png" class="btn-icon" alt="" />
                                     </a>
+                                    <button type="button" class="dz-card-more-btn" aria-expanded="false">
+                                        <span>Read More</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </button>
                                 </div>
                             </div>
                         </article>
@@ -1860,17 +1905,16 @@
                                         Systemic cortisol balancing, vagal nerve support, and intravenous nutrient
                                         therapy mitigating stress-induced inflammatory flare-ups.
                                     </p>
-                                    <div class="dz-card-explore-wrap">
-                                        <a href="#" class="dz-card-link">
-                                            <span>Explore Treatments →</span>
-                                        </a>
-                                    </div>
                                 </div>
                                 <div class="dz-card-footer">
-                                    <a href="#" class="dz-card-book-btn">
-                                        <span>Book Consultation</span>
+                                    <a href="contact" class="dz-card-book-btn">
+                                        <span>Book Now</span>
                                         <img src="nemonic1.png" class="btn-icon" alt="" />
                                     </a>
+                                    <button type="button" class="dz-card-more-btn" aria-expanded="false">
+                                        <span>Read More</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </button>
                                 </div>
                             </div>
                         </article>
@@ -1991,6 +2035,44 @@
         </a>
     </div>
 
+    <script>
+        // Treatment cards: "Read More" (or a click on the clamped "..." text) unfolds the
+        // full description; click again to fold it back.
+        (function () {
+            var cards = document.querySelectorAll('.dz-treatments-page .dz-treatment-card');
+            function measure() {
+                cards.forEach(function (card) {
+                    if (card.classList.contains('is-expanded')) return;
+                    var txt = card.querySelector('.dz-card-text');
+                    card.classList.toggle('is-clamped', !!txt && txt.scrollHeight > txt.clientHeight + 1);
+                });
+            }
+            function toggle(card) {
+                var btn = card.querySelector('.dz-card-more-btn');
+                var label = btn && btn.querySelector('span');
+                if (card.classList.contains('is-expanded')) {
+                    card.classList.remove('is-expanded');
+                    if (label) label.textContent = 'Read More';
+                    if (btn) btn.setAttribute('aria-expanded', 'false');
+                    measure();
+                } else if (card.classList.contains('is-clamped')) {
+                    card.classList.add('is-expanded');
+                    card.classList.remove('is-clamped');
+                    if (label) label.textContent = 'Read Less';
+                    if (btn) btn.setAttribute('aria-expanded', 'true');
+                }
+            }
+            cards.forEach(function (card) {
+                var txt = card.querySelector('.dz-card-text');
+                var btn = card.querySelector('button.dz-card-more-btn');
+                if (txt) txt.addEventListener('click', function () { toggle(card); });
+                if (btn) btn.addEventListener('click', function (e) { e.preventDefault(); toggle(card); });
+            });
+            measure();
+            window.addEventListener('load', measure);
+            window.addEventListener('resize', measure);
+        })();
+    </script>
 </body>
 
 </html>
