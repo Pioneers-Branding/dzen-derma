@@ -50,17 +50,18 @@
     <div class="pnav-drawer__panels">
         <!-- Level 1 -->
         <ul class="pnav-drawer__list pnav-drawer__panel pnav-drawer__panel--root" data-panel="root">
-            <li><a href="our-philosophy.html">Who we are <span>→</span></a></li>
+            <li><a href="about-dzen.html">D'Zen Story <span>→</span></a></li>
             <li><a href="#" class="pnav-drawer__step" data-step="aesthetics" aria-haspopup="true"
                     aria-expanded="false" aria-controls="pnav-panel-aesthetics">Aesthetics <span>→</span></a></li>
-            <li><a href="treatments.html">Treatments <span>→</span></a></li>
-            <li><a href="concerns.html">Concerns <span>→</span></a></li>
-            <li><a href="treatments.html#cat-wellness">Medicine &amp; Wellness Programmes <span>→</span></a></li>
+            <li><a href="#">Functional Medicine <span>→</span></a></li>
+            <li><a href="#">Integrative wellness &amp; Longevity <span>→</span></a></li>
+            <li><a href="#">Regenerative Aesthetics <span>→</span></a></li>
+            <li><a href="#">Men's Aesthetics <span>→</span></a></li>
             <li><a href="dzen-signatures.html">Signature Treatments <span>→</span></a></li>
-            <li><a href="pre-bridal.html">Bridal Programs <span>→</span></a></li>
-            <li><a href="men.html">Men's Aesthetics <span>→</span></a></li>
-            <li><a href="workshops-training.html">Workshops &amp; Training <span>→</span></a></li>
-            <li><a href="media.html">Press &amp; Media <span>→</span></a></li>
+            <li><a href="results.html">Results Gallery <span>→</span></a></li>
+            <li><a href="blog.html">Journal <span>→</span></a></li>
+            <li><a href="index.html#testimonials">Testimonials <span>→</span></a></li>
+            <li><a href="contact.html">Contact us <span>→</span></a></li>
         </ul>
 
         <!-- Level 2: Aesthetics (step menu) -->
@@ -73,8 +74,8 @@
             <ul class="pnav-drawer__list">
                 <li><a href="#" class="pnav-drawer__step" data-step="area" aria-haspopup="true" aria-expanded="false"
                         aria-controls="pnav-panel-area">Explore by Area <span>→</span></a></li>
-                <li><a href="#">Explore by Treatment <span>→</span></a></li>
-                <li><a href="#">Explore by Concern <span>→</span></a></li>
+                <li><a href="treatments.html">Explore by Treatment <span>→</span></a></li>
+                <li><a href="concerns.html">Explore by Concern <span>→</span></a></li>
             </ul>
         </div>
 
@@ -86,7 +87,7 @@
             </button>
             <p class="pnav-drawer__panel-title">Explore by Area</p>
             <ul class="pnav-drawer__list">
-                <li><a href="#">Face <span>→</span></a></li>
+                <li><a href="face.html">Face <span>→</span></a></li>
                 <li><a href="#">Body <span>→</span></a></li>
                 <li><a href="#">Hair <span>→</span></a></li>
                 <li><a href="#">Ageing &amp; Longevity <span>→</span></a></li>

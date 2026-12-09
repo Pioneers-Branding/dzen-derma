@@ -567,28 +567,301 @@
             margin: 0;
         }
 
-        /* Phones: one card per row, filling the column width, with a taller photo so the
-           arch does not look cramped (the shared rule caps it at 300px / 220px tall) */
+        /* Phones: one card per row, filling the column width, with a compact image height
+           to keep vertical scroll comfortable */
         @media (max-width: 767.98px) {
             html body.dz-treatments-page .dz-treatment-section .cn-grid .dz-treatment-card {
                 max-width: none !important;
                 margin: 0;
-                border-radius: 190px 190px 18px 18px;
+                border-radius: 170px 170px 18px 18px;
             }
 
             html body.dz-treatments-page .dz-treatment-section .cn-grid .dz-treatment-card .dz-card-media {
-                flex-basis: 300px !important;
-                height: 300px !important;
+                flex-basis: 190px !important;
+                height: 190px !important;
+            }
+
+            html body.dz-treatments-page .dz-treatment-section .cn-grid .dz-treatment-card .dz-card-img {
+                object-position: center 22%;
             }
 
             html body.dz-treatments-page .dz-treatment-section .cn-grid .dz-treatment-card .dz-card-body {
-                padding: 24px 22px 26px !important;
+                padding: 18px 18px 20px !important;
             }
         }
 
         /* Cards hidden by the filter */
         .cn-grid .is-filtered-out {
             display: none !important;
+        }
+
+        /* ═══════ Clinical Results: Before & After Horizontal Scroller + Treatment Badge ═══════ */
+        #before-after {
+            background: linear-gradient(to top, #F4EFE8, #FDF8F3);
+            padding: 50px 0;
+            position: relative;
+        }
+
+        #before-after .rg-scroller {
+            position: relative;
+            width: 100%;
+            overflow: visible !important;
+        }
+
+        #before-after .rg-gallery-grid {
+            display: flex !important;
+            flex-direction: row !important;
+            flex-wrap: nowrap !important;
+            align-items: center !important;
+            justify-content: flex-start !important;
+            gap: 20px !important;
+            overflow-x: auto !important;
+            overflow-y: visible !important;
+            scroll-snap-type: x mandatory !important;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+            padding: 16px 12px 24px !important;
+            margin: 0 !important;
+            -webkit-user-select: none;
+            user-select: none;
+        }
+
+        #before-after .rg-gallery-grid::-webkit-scrollbar {
+            display: none !important;
+        }
+
+        #before-after .rg-gallery-grid img {
+            -webkit-user-drag: none;
+        }
+
+        #before-after .rg-item {
+            flex: 0 0 auto !important;
+            height: clamp(270px, 24vw, 340px) !important;
+            width: auto !important;
+            max-width: none !important;
+            padding: 0 !important;
+            margin: 0 !important;
+            scroll-snap-align: start !important;
+            display: flex !important;
+            box-sizing: border-box !important;
+        }
+
+        #before-after .rg-ba {
+            position: relative !important;
+            height: 100% !important;
+            width: auto !important;
+            max-width: none !important;
+            aspect-ratio: auto !important;
+            background: transparent !important;
+            border: none !important;
+            box-shadow: none !important;
+            overflow: visible !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            display: flex !important;
+            align-items: center !important;
+            cursor: inherit !important;
+            box-sizing: border-box !important;
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1) !important;
+        }
+
+        #before-after .rg-item:hover .rg-ba {
+            transform: translateY(-5px) !important;
+        }
+
+        #before-after .rg-ba img {
+            height: 100% !important;
+            width: auto !important;
+            max-width: none !important;
+            object-fit: contain !important;
+            display: block !important;
+            border-radius: 20px !important;
+            border: 1.5px solid rgba(196, 146, 74, 0.32) !important;
+            box-shadow: 0 8px 24px -6px rgba(0, 0, 0, 0.22) !important;
+            box-sizing: border-box !important;
+            pointer-events: none;
+            transition: border-color 0.4s ease, box-shadow 0.4s ease !important;
+        }
+
+        #before-after .rg-item:hover .rg-ba img {
+            border-color: #C4924A !important;
+            box-shadow: 0 14px 32px -8px rgba(0, 0, 0, 0.32) !important;
+        }
+
+        #before-after .rg-ba__badge {
+            position: absolute;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 3;
+            padding: 4px 12px;
+            border-radius: 999px;
+            background: linear-gradient(35deg, #4b2b20 0%, #8b4513 100%);
+            border: 1px solid rgba(232, 201, 154, 0.55);
+            box-shadow: 0 4px 12px rgba(43, 26, 18, 0.2);
+            font-family: 'Inter', system-ui, sans-serif;
+            font-size: 9.5px;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            line-height: 1.25;
+            color: #FAF9F6;
+            white-space: nowrap;
+            pointer-events: none;
+        }
+
+        .hf-results-cta-center {
+            margin: 0 auto;
+            display: inline-flex;
+        }
+
+        @media (max-width: 991.98px) {
+            #before-after .rg-gallery-grid {
+                gap: 16px !important;
+                padding: 16px 20px 24px !important;
+                margin-left: -16px !important;
+                margin-right: -16px !important;
+                width: calc(100% + 32px) !important;
+                scroll-padding-left: 20px !important;
+                scroll-padding-right: 20px !important;
+                margin-bottom: 14px !important;
+            }
+
+            #before-after .rg-item {
+                height: clamp(260px, 66vw, 320px) !important;
+                width: auto !important;
+                max-width: none !important;
+            }
+
+            #before-after .rg-ba__badge {
+                bottom: 8px;
+                padding: 4px 10px;
+                font-size: 9px;
+            }
+        }
+
+        /* ═══════ Clinical Videos: Framed YouTube Shorts Slider + Lightbox ═══════ */
+        section#video-showcase {
+            background: linear-gradient(to top, #F4EFE8, #FDF8F3) !important;
+            padding: 50px 0 !important;
+            position: relative;
+            overflow: hidden;
+        }
+
+        #video-showcase .hf-video-grid {
+            margin-bottom: 0 !important;
+            padding-bottom: 0 !important;
+            -webkit-user-select: none;
+            user-select: none;
+        }
+
+        #video-showcase .hf-video-grid img {
+            -webkit-user-drag: none;
+        }
+
+        @media (min-width: 992px) {
+            #video-showcase .hf-video-grid {
+                --dz-vgap: 24px;
+                display: flex !important;
+                flex-direction: row !important;
+                flex-wrap: nowrap !important;
+                justify-content: flex-start !important;
+                align-items: stretch !important;
+                gap: var(--dz-vgap) !important;
+                overflow-x: auto !important;
+                overflow-y: hidden !important;
+                scroll-snap-type: x mandatory !important;
+                scroll-behavior: smooth;
+                -webkit-overflow-scrolling: touch;
+                scrollbar-width: none;
+                padding: 0 0 10px !important;
+            }
+
+            #video-showcase .hf-video-grid::-webkit-scrollbar {
+                display: none !important;
+            }
+
+            #video-showcase .hf-vcard.hf-vcard--short {
+                flex: 0 0 calc((100% - var(--dz-vgap) * 3) / 3.2) !important;
+                max-width: none !important;
+                scroll-snap-align: start !important;
+            }
+
+            #before-after .rg-gallery-grid.ba-can-drag,
+            #video-showcase .hf-video-grid.ba-can-drag {
+                cursor: grab;
+            }
+        }
+
+        #before-after .rg-gallery-grid.is-dragging,
+        #before-after .rg-gallery-grid.is-gliding,
+        #video-showcase .hf-video-grid.is-dragging,
+        #video-showcase .hf-video-grid.is-gliding {
+            scroll-snap-type: none !important;
+            scroll-behavior: auto !important;
+        }
+
+        #before-after .rg-gallery-grid.is-dragging,
+        #video-showcase .hf-video-grid.is-dragging {
+            cursor: grabbing !important;
+        }
+
+        #before-after .rg-gallery-grid.is-dragging .rg-item,
+        #before-after .rg-gallery-grid.is-dragging .rg-ba,
+        #video-showcase .hf-video-grid.is-dragging .hf-vcard {
+            pointer-events: none;
+        }
+
+        @media (max-width: 991.98px) {
+            #video-showcase .hf-vcard.hf-vcard--short {
+                flex: 0 0 clamp(210px, 62vw, 260px) !important;
+            }
+        }
+
+        #video-showcase .hf-vcard.hf-vcard--short {
+            aspect-ratio: 9 / 16 !important;
+            min-height: 0 !important;
+            --dz-frame: 12px;
+            padding: var(--dz-frame) !important;
+            background: #F7F2EB !important;
+            border: 1px solid rgba(43, 26, 18, 0.10) !important;
+            border-radius: 28px !important;
+            box-shadow: none !important;
+            -webkit-mask-image: none !important;
+        }
+
+        #video-showcase .hf-vcard.hf-vcard--short:hover {
+            transform: none;
+            box-shadow: none !important;
+        }
+
+        #video-showcase .hf-vcard.hf-vcard--short .hf-vcard__poster {
+            inset: var(--dz-frame) !important;
+            width: calc(100% - var(--dz-frame) * 2) !important;
+            height: calc(100% - var(--dz-frame) * 2) !important;
+            border-radius: 18px !important;
+        }
+
+        #video-showcase .hf-vcard.hf-vcard--short:hover .hf-vcard__poster {
+            transform: none;
+        }
+
+        #video-showcase .hf-vcard--short .hf-vcard__play {
+            width: 68px !important;
+            height: 68px !important;
+            background: rgba(250, 249, 246, .92) !important;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, .35) !important;
+        }
+
+        #video-showcase .hf-vcard--short .hf-vcard__play svg {
+            width: 26px !important;
+            height: 26px !important;
+            margin-left: 4px !important;
+            fill: #8B4513 !important;
+        }
+
+        #video-showcase .hf-vcard--short:hover .hf-vcard__play {
+            transform: scale(1.08) !important;
         }
     </style>
 </head>
@@ -659,9 +932,7 @@
                                 <button type="button" class="concern-tab-btn" data-filter="cat-hair"
                                     aria-pressed="false">Hair</button>
                                 <button type="button" class="concern-tab-btn" data-filter="cat-ageing"
-                                    aria-pressed="false">Ageing</button>
-                                <button type="button" class="concern-tab-btn" data-filter="cat-wellness"
-                                    aria-pressed="false">Wellness</button>
+                                    aria-pressed="false">Aging</button>
                             </div>
                         </div>
                     </div>
@@ -1830,168 +2101,278 @@
                             </div>
                         </article>
                     </div>
-                    <div class="col-12 col-md-4 col-xl-3 d-flex" data-cat="cat-wellness">
-                        <article class="dz-treatment-card">
-                            <div class="dz-card-media">
-                                <img src="https://images.unsplash.com/photo-1584515979956-d9f6e5d09982?w=800&q=80"
-                                    alt="PCOS" class="dz-card-img" loading="lazy" />
-                            </div>
-                            <div class="dz-card-body">
-                                <div class="dz-card-main">
-                                    <h3 class="dz-card-title">PCOS</h3>
-                                    <p class="dz-card-text">
-                                        Integrative endocrinological protocols managing androgen excess, metabolic
-                                        dysregulation, adult hormonal acne, and hirsutism.
-                                    </p>
-                                </div>
-                                <div class="dz-card-footer">
-                                    <a href="contact" class="dz-card-book-btn">
-                                        <span>Book Now</span>
-                                        <img src="nemonic1.png" class="btn-icon" alt="" />
-                                    </a>
-                                    <a href="#" class="dz-card-more-btn">
-                                        <span>Read More</span>
-                                        <img src="nemonic1.png" class="btn-icon" alt="" />
-                                    </a>
-                                </div>
-                            </div>
-                        </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══════════════════════════════════════════════════════════
+             2. CLINICAL RESULTS — BEFORE & AFTER GALLERY WITH TREATMENT BADGES
+             ═══════════════════════════════════════════════════════════ -->
+        <section class="rg-gallery" id="before-after" aria-labelledby="concerns-results-title">
+            <div class="container">
+                <div class="section-header text-center mb-4">
+                    <span class="section-subtitle">CLINICAL RESULTS</span>
+                    <div class="nemonic-separator">
+                        <div class="nemonic-line"></div>
+                        <img src="logo-header.png" alt="nemonic" class="nemonic-icon" />
+                        <div class="nemonic-line"></div>
                     </div>
-                    <div class="col-12 col-md-4 col-xl-3 d-flex" data-cat="cat-wellness">
-                        <article class="dz-treatment-card">
-                            <div class="dz-card-media">
-                                <img src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=800&q=80"
-                                    alt="Thyroid Disorders" class="dz-card-img" loading="lazy" />
+                    <h2 class="section-title" id="concerns-results-title">Real Results, <span
+                            class="scribble">Unretouched</span></h2>
+                    <p class="section-desc mx-auto" style="max-width: 60ch;">Same lighting, same angle, authentic
+                        clinical transformations across our key protocols.</p>
+                </div>
+
+                <!-- Before / After Results — horizontal scroller -->
+                <div class="rg-scroller">
+                    <div class="rg-gallery-grid" data-grid tabindex="0" aria-label="Before and after clinical results">
+                        <div class="rg-item">
+                            <div class="rg-ba">
+                                <span class="rg-ba__badge">Botox</span>
+                                <img src="images/before-after/botox/botox-1.webp"
+                                    alt="Botox treatment before and after clinical result" loading="lazy" />
                             </div>
-                            <div class="dz-card-body">
-                                <div class="dz-card-main">
-                                    <h3 class="dz-card-title">Thyroid Disorders</h3>
-                                    <p class="dz-card-text">
-                                        Functional thyroid optimization addressing dry skin, metabolic sluggishness, and
-                                        diffuse telogen effluvium hair shedding.
-                                    </p>
-                                </div>
-                                <div class="dz-card-footer">
-                                    <a href="contact" class="dz-card-book-btn">
-                                        <span>Book Now</span>
-                                        <img src="nemonic1.png" class="btn-icon" alt="" />
-                                    </a>
-                                    <a href="#" class="dz-card-more-btn">
-                                        <span>Read More</span>
-                                        <img src="nemonic1.png" class="btn-icon" alt="" />
-                                    </a>
-                                </div>
+                        </div>
+                        <div class="rg-item">
+                            <div class="rg-ba">
+                                <span class="rg-ba__badge">Laser Hair Reduction</span>
+                                <img src="images/before-after/lhr/lhr-1.webp"
+                                    alt="Laser Hair Reduction before and after clinical result" loading="lazy" />
                             </div>
-                        </article>
+                        </div>
+                        <div class="rg-item">
+                            <div class="rg-ba">
+                                <span class="rg-ba__badge">Pigmentation</span>
+                                <img src="images/before-after/pigmentation/pigmentation-4.webp"
+                                    alt="Pigmentation treatment before and after clinical result" loading="lazy" />
+                            </div>
+                        </div>
+                        <div class="rg-item">
+                            <div class="rg-ba">
+                                <span class="rg-ba__badge">Sagging Skin</span>
+                                <img src="images/before-after/sagging-skin/sagging-skin-1.webp"
+                                    alt="Sagging Skin tightening before and after clinical result" loading="lazy" />
+                            </div>
+                        </div>
+                        <div class="rg-item">
+                            <div class="rg-ba">
+                                <span class="rg-ba__badge">Acne Scars</span>
+                                <img src="images/before-after/acne-scars/acne-scars-1.webp"
+                                    alt="Acne Scars treatment before and after clinical result" loading="lazy" />
+                            </div>
+                        </div>
+                        <div class="rg-item">
+                            <div class="rg-ba">
+                                <span class="rg-ba__badge">Under-Eye Care</span>
+                                <img src="images/before-after/under-eye-darkness/under-eyes-1.webp"
+                                    alt="Under-Eye Darkness before and after clinical result" loading="lazy" />
+                            </div>
+                        </div>
+                        <div class="rg-item">
+                            <div class="rg-ba">
+                                <span class="rg-ba__badge">Botox</span>
+                                <img src="images/before-after/botox/botox-2.webp"
+                                    alt="Botox forehead and frown lines before and after clinical result" loading="lazy" />
+                            </div>
+                        </div>
+                        <div class="rg-item">
+                            <div class="rg-ba">
+                                <span class="rg-ba__badge">Laser Hair Reduction</span>
+                                <img src="images/before-after/lhr/lhr-2.webp"
+                                    alt="Laser Hair Reduction underarm before and after clinical result" loading="lazy" />
+                            </div>
+                        </div>
+                        <div class="rg-item">
+                            <div class="rg-ba">
+                                <span class="rg-ba__badge">Pigmentation</span>
+                                <img src="images/before-after/pigmentation/pigmentation-1.webp"
+                                    alt="Pigmentation and uneven tone before and after clinical result" loading="lazy" />
+                            </div>
+                        </div>
+                        <div class="rg-item">
+                            <div class="rg-ba">
+                                <span class="rg-ba__badge">Sagging Skin</span>
+                                <img src="images/before-after/sagging-skin/sagging-skin-2.webp"
+                                    alt="Sagging Skin jawline contour before and after clinical result" loading="lazy" />
+                            </div>
+                        </div>
+                        <div class="rg-item">
+                            <div class="rg-ba">
+                                <span class="rg-ba__badge">Acne Scars</span>
+                                <img src="images/before-after/acne-scars/acne-scars-2.webp"
+                                    alt="Acne Scars texture refinement before and after clinical result" loading="lazy" />
+                            </div>
+                        </div>
+                        <div class="rg-item">
+                            <div class="rg-ba">
+                                <span class="rg-ba__badge">Under-Eye Care</span>
+                                <img src="images/before-after/under-eye-darkness/under-eyes-2.webp"
+                                    alt="Under-Eye Care hollowness restoration before and after clinical result"
+                                    loading="lazy" />
+                            </div>
+                        </div>
                     </div>
-                    <div class="col-12 col-md-4 col-xl-3 d-flex" data-cat="cat-wellness">
-                        <article class="dz-treatment-card">
-                            <div class="dz-card-media">
-                                <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=800&q=80"
-                                    alt="Menopause" class="dz-card-img" loading="lazy" />
-                            </div>
-                            <div class="dz-card-body">
-                                <div class="dz-card-main">
-                                    <h3 class="dz-card-title">Menopause</h3>
-                                    <p class="dz-card-text">
-                                        Bio-identical hormone modulation and dermal collagen preservation countering
-                                        estrogen-deficiency skin thinning and dryness.
-                                    </p>
-                                </div>
-                                <div class="dz-card-footer">
-                                    <a href="contact" class="dz-card-book-btn">
-                                        <span>Book Now</span>
-                                        <img src="nemonic1.png" class="btn-icon" alt="" />
-                                    </a>
-                                    <a href="#" class="dz-card-more-btn">
-                                        <span>Read More</span>
-                                        <img src="nemonic1.png" class="btn-icon" alt="" />
-                                    </a>
-                                </div>
-                            </div>
-                        </article>
+                </div>
+
+                <div class="text-center mt-2 mt-lg-4">
+                    <a href="results" class="dz-cta hf-results-cta-center">
+                        <span>View More Results</span>
+                        <img src="nemonic1.png" class="btn-icon" alt="icon" />
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══════════════════════════════════════════════════════════
+             3. CLINICAL VIDEOS — YOUTUBE SHORTS SLIDER
+             ═══════════════════════════════════════════════════════════ -->
+        <section class="hf-video-section" id="video-showcase" aria-labelledby="concerns-videos-title">
+            <div class="container">
+                <div class="section-header text-center mb-4">
+                    <span class="section-subtitle">CLINICAL VIDEOS</span>
+                    <div class="nemonic-separator">
+                        <div class="nemonic-line"></div>
+                        <img src="logo-header.png" alt="nemonic" class="nemonic-icon" />
+                        <div class="nemonic-line"></div>
                     </div>
-                    <div class="col-12 col-md-4 col-xl-3 d-flex" data-cat="cat-wellness">
-                        <article class="dz-treatment-card">
-                            <div class="dz-card-media">
-                                <img src="https://images.unsplash.com/photo-1517838277536-f5f99be501cd?w=800&q=80"
-                                    alt="Insomnia" class="dz-card-img" loading="lazy" />
-                            </div>
-                            <div class="dz-card-body">
-                                <div class="dz-card-main">
-                                    <h3 class="dz-card-title">Insomnia</h3>
-                                    <p class="dz-card-text">
-                                        Intravenous neurotransmitter co-factors and cellular magnesium infusions
-                                        restoring deep delta-wave sleep and nighttime cellular repair.
-                                    </p>
-                                </div>
-                                <div class="dz-card-footer">
-                                    <a href="contact" class="dz-card-book-btn">
-                                        <span>Book Now</span>
-                                        <img src="nemonic1.png" class="btn-icon" alt="" />
-                                    </a>
-                                    <a href="#" class="dz-card-more-btn">
-                                        <span>Read More</span>
-                                        <img src="nemonic1.png" class="btn-icon" alt="" />
-                                    </a>
-                                </div>
-                            </div>
-                        </article>
-                    </div>
-                    <div class="col-12 col-md-4 col-xl-3 d-flex" data-cat="cat-wellness">
-                        <article class="dz-treatment-card">
-                            <div class="dz-card-media">
-                                <img src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?w=800&q=80"
-                                    alt="Testosterone Replacement" class="dz-card-img" loading="lazy" />
-                            </div>
-                            <div class="dz-card-body">
-                                <div class="dz-card-main">
-                                    <h3 class="dz-card-title">Testosterone Replacement</h3>
-                                    <p class="dz-card-text">
-                                        Physician-supervised bio-identical testosterone therapy restoring lean muscle
-                                        mass, cognitive drive, and male metabolic energy.
-                                    </p>
-                                </div>
-                                <div class="dz-card-footer">
-                                    <a href="contact" class="dz-card-book-btn">
-                                        <span>Book Now</span>
-                                        <img src="nemonic1.png" class="btn-icon" alt="" />
-                                    </a>
-                                    <a href="#" class="dz-card-more-btn">
-                                        <span>Read More</span>
-                                        <img src="nemonic1.png" class="btn-icon" alt="" />
-                                    </a>
-                                </div>
-                            </div>
-                        </article>
-                    </div>
-                    <div class="col-12 col-md-4 col-xl-3 d-flex" data-cat="cat-wellness">
-                        <article class="dz-treatment-card">
-                            <div class="dz-card-media">
-                                <img src="https://images.unsplash.com/photo-1584515933487-779824d29309?w=800&q=80"
-                                    alt="Anxiety & Depression" class="dz-card-img" loading="lazy" />
-                            </div>
-                            <div class="dz-card-body">
-                                <div class="dz-card-main">
-                                    <h3 class="dz-card-title">Anxiety & Depression</h3>
-                                    <p class="dz-card-text">
-                                        Systemic cortisol balancing, vagal nerve support, and intravenous nutrient
-                                        therapy mitigating stress-induced inflammatory flare-ups.
-                                    </p>
-                                </div>
-                                <div class="dz-card-footer">
-                                    <a href="contact" class="dz-card-book-btn">
-                                        <span>Book Now</span>
-                                        <img src="nemonic1.png" class="btn-icon" alt="" />
-                                    </a>
-                                    <a href="#" class="dz-card-more-btn">
-                                        <span>Read More</span>
-                                        <img src="nemonic1.png" class="btn-icon" alt="" />
-                                    </a>
-                                </div>
-                            </div>
-                        </article>
-                    </div>
+                    <h2 class="section-title" id="concerns-videos-title">Watch Care in <span
+                            class="scribble">Action</span></h2>
+                    <p class="section-desc mx-auto" style="max-width: 62ch;">Explore clinical treatment highlights and
+                        expert insights from D’Zen Derma on YouTube.</p>
+                </div>
+
+                <div class="hf-video-grid">
+                    <article class="hf-vcard hf-vcard--short" data-type="youtube" data-format="short"
+                        data-title="Beauty in Balance at D&rsquo;Zen Derma"
+                        data-video="https://www.youtube-nocookie.com/embed/csiSDgdZ9iM"
+                        data-external="https://www.youtube.com/shorts/csiSDgdZ9iM">
+                        <img src="https://i.ytimg.com/vi/csiSDgdZ9iM/oar2.jpg"
+                            alt="Beauty in Balance at D&rsquo;Zen Derma" class="hf-vcard__poster" loading="lazy" />
+                        <div class="hf-vcard__play-wrap">
+                            <span class="hf-vcard__play" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="currentColor">
+                                    <path
+                                        d="M8 5.14v13.72a1 1 0 0 0 1.5.86l11-6.86a1 1 0 0 0 0-1.72l-11-6.86A1 1 0 0 0 8 5.14z" />
+                                </svg>
+                            </span>
+                        </div>
+                    </article>
+
+                    <article class="hf-vcard hf-vcard--short" data-type="youtube" data-format="short"
+                        data-title="Botox at D&rsquo;Zen Derma"
+                        data-video="https://www.youtube-nocookie.com/embed/mla_frNGxhc"
+                        data-external="https://www.youtube.com/shorts/mla_frNGxhc">
+                        <img src="images/botox/botox-video-1.webp" alt="Botox at D&rsquo;Zen Derma"
+                            class="hf-vcard__poster" loading="lazy" />
+                        <div class="hf-vcard__play-wrap">
+                            <span class="hf-vcard__play" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="currentColor">
+                                    <path
+                                        d="M8 5.14v13.72a1 1 0 0 0 1.5.86l11-6.86a1 1 0 0 0 0-1.72l-11-6.86A1 1 0 0 0 8 5.14z" />
+                                </svg>
+                            </span>
+                        </div>
+                    </article>
+
+                    <article class="hf-vcard hf-vcard--short" data-type="youtube" data-format="short"
+                        data-title="Discover Laser Hair Reduction at D&rsquo;Zen Derma"
+                        data-video="https://www.youtube-nocookie.com/embed/F_a74sBHgt4"
+                        data-external="https://www.youtube.com/shorts/F_a74sBHgt4">
+                        <img src="https://i.ytimg.com/vi/F_a74sBHgt4/oar2.jpg"
+                            alt="Discover Laser Hair Reduction at D&rsquo;Zen Derma" class="hf-vcard__poster"
+                            loading="lazy" />
+                        <div class="hf-vcard__play-wrap">
+                            <span class="hf-vcard__play" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="currentColor">
+                                    <path
+                                        d="M8 5.14v13.72a1 1 0 0 0 1.5.86l11-6.86a1 1 0 0 0 0-1.72l-11-6.86A1 1 0 0 0 8 5.14z" />
+                                </svg>
+                            </span>
+                        </div>
+                    </article>
+
+                    <article class="hf-vcard hf-vcard--short" data-type="youtube" data-format="short"
+                        data-title="LumiEyes Under-Eye Care at D&rsquo;Zen Derma"
+                        data-video="https://www.youtube-nocookie.com/embed/OEtxp92ZwYE"
+                        data-external="https://www.youtube.com/shorts/OEtxp92ZwYE">
+                        <img src="images/under-eye-darkness/under-eye-darkness-video-1.webp"
+                            alt="LumiEyes Under-Eye Care at D&rsquo;Zen Derma" class="hf-vcard__poster"
+                            loading="lazy" />
+                        <div class="hf-vcard__play-wrap">
+                            <span class="hf-vcard__play" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="currentColor">
+                                    <path
+                                        d="M8 5.14v13.72a1 1 0 0 0 1.5.86l11-6.86a1 1 0 0 0 0-1.72l-11-6.86A1 1 0 0 0 8 5.14z" />
+                                </svg>
+                            </span>
+                        </div>
+                    </article>
+
+                    <article class="hf-vcard hf-vcard--short" data-type="youtube" data-format="short"
+                        data-title="Pigmentation at D&rsquo;Zen Derma"
+                        data-video="https://www.youtube-nocookie.com/embed/2vbew720tLo"
+                        data-external="https://www.youtube.com/shorts/2vbew720tLo">
+                        <img src="images/pigmentation/pigmentation-video-1.webp"
+                            alt="Pigmentation at D&rsquo;Zen Derma" class="hf-vcard__poster" loading="lazy" />
+                        <div class="hf-vcard__play-wrap">
+                            <span class="hf-vcard__play" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="currentColor">
+                                    <path
+                                        d="M8 5.14v13.72a1 1 0 0 0 1.5.86l11-6.86a1 1 0 0 0 0-1.72l-11-6.86A1 1 0 0 0 8 5.14z" />
+                                </svg>
+                            </span>
+                        </div>
+                    </article>
+
+                    <article class="hf-vcard hf-vcard--short" data-type="youtube" data-format="short"
+                        data-title="HIFU and RF Skin Tightening at D&rsquo;Zen Derma"
+                        data-video="https://www.youtube-nocookie.com/embed/0JC0FkA5mqE"
+                        data-external="https://www.youtube.com/shorts/0JC0FkA5mqE">
+                        <img src="https://i.ytimg.com/vi/0JC0FkA5mqE/oar2.jpg"
+                            alt="HIFU and RF Skin Tightening at D&rsquo;Zen Derma" class="hf-vcard__poster"
+                            loading="lazy" />
+                        <div class="hf-vcard__play-wrap">
+                            <span class="hf-vcard__play" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="currentColor">
+                                    <path
+                                        d="M8 5.14v13.72a1 1 0 0 0 1.5.86l11-6.86a1 1 0 0 0 0-1.72l-11-6.86A1 1 0 0 0 8 5.14z" />
+                                </svg>
+                            </span>
+                        </div>
+                    </article>
+
+                    <article class="hf-vcard hf-vcard--short" data-type="youtube" data-format="short"
+                        data-title="Acne and Gut Health at D&rsquo;Zen Derma"
+                        data-video="https://www.youtube-nocookie.com/embed/AbTHJfniXDI"
+                        data-external="https://www.youtube.com/shorts/AbTHJfniXDI">
+                        <img src="https://i.ytimg.com/vi/AbTHJfniXDI/oar2.jpg"
+                            alt="Acne and Gut Health at D&rsquo;Zen Derma" class="hf-vcard__poster" loading="lazy" />
+                        <div class="hf-vcard__play-wrap">
+                            <span class="hf-vcard__play" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="currentColor">
+                                    <path
+                                        d="M8 5.14v13.72a1 1 0 0 0 1.5.86l11-6.86a1 1 0 0 0 0-1.72l-11-6.86A1 1 0 0 0 8 5.14z" />
+                                </svg>
+                            </span>
+                        </div>
+                    </article>
+
+                    <article class="hf-vcard hf-vcard--short" data-type="youtube" data-format="short"
+                        data-title="True Hair Reduction Starts with Hormonal Balance"
+                        data-video="https://www.youtube-nocookie.com/embed/j2d7SS22diE"
+                        data-external="https://www.youtube.com/shorts/j2d7SS22diE">
+                        <img src="https://i.ytimg.com/vi/j2d7SS22diE/oar2.jpg"
+                            alt="True Hair Reduction Starts with Hormonal Balance" class="hf-vcard__poster"
+                            loading="lazy" />
+                        <div class="hf-vcard__play-wrap">
+                            <span class="hf-vcard__play" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="currentColor">
+                                    <path
+                                        d="M8 5.14v13.72a1 1 0 0 0 1.5.86l11-6.86a1 1 0 0 0 0-1.72l-11-6.86A1 1 0 0 0 8 5.14z" />
+                                </svg>
+                            </span>
+                        </div>
+                    </article>
                 </div>
             </div>
         </section>
@@ -2001,6 +2382,36 @@
 
     <!-- ═══════ Site Footer ═══════ -->
     <div id="site-footer"></div>
+
+    <!-- ═══════════════════════════════════════════════════════════
+         VIDEO PLAYER LIGHTBOX MODAL
+         ═══════════════════════════════════════════════════════════ -->
+    <div id="hfVideoModal" class="hf-vmodal" aria-hidden="true" role="dialog" aria-modal="true"
+        aria-label="Video player">
+        <div class="hf-vmodal__dialog" id="hfModalDialog">
+            <div class="hf-vmodal__header">
+                <h3 class="hf-vmodal__header-title" id="hfModalTitle"></h3>
+                <button type="button" class="hf-vmodal__close ms-auto" id="hfModalClose" aria-label="Close video">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            <div class="hf-vmodal__player hf-vmodal__player--16-9" id="hfModalPlayerWrap">
+                <iframe id="hfModalIframe" src="" title="Video Player"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    allowfullscreen></iframe>
+            </div>
+            <div class="hf-vmodal__footer">
+                <a href="contact" class="dz-cta hf-vmodal__cta">
+                    <span>Book Consultation</span>
+                    <img src="nemonic1.png" class="btn-icon" alt="icon" />
+                </a>
+            </div>
+        </div>
+    </div>
 
 
     <!-- Scripts -->
@@ -2023,17 +2434,15 @@
 
                 var HEAD = {
                     'all': ['CLINICAL DIRECTORY', 'All <span class="scribble">Concerns</span>',
-                        'Every concern we treat across face, body, hair, ageing and wellness, in one place. Choose an area to narrow the list.'],
+                        'Every concern we treat across face, body, hair and aging, in one place. Choose an area to narrow the list.'],
                     'cat-face': ['FACE AESTHETICS', 'Face <span class="scribble">Concerns</span>',
                         'Evidence-led diagnostic analysis and physician protocols formulated for facial contouring, periorbital hollowing, pigmentary disorders, and structural symmetry.'],
                     'cat-body': ['BODY ARCHITECTURE', 'Body <span class="scribble">Concerns</span>',
                         'Targeted medical dermatology and contouring therapies addressing stretch marks, localized fat, pigmentation and skin texture across the body.'],
                     'cat-hair': ['FOLLICULAR RESTORATION', 'Hair <span class="scribble">Concerns</span>',
                         'Trichological diagnostics and autologous regenerative bio-therapies engineered to stimulate follicles, density and scalp health.'],
-                    'cat-ageing': ['BIO-REGENERATION', 'Ageing <span class="scribble">Concerns</span>',
-                        'Advanced restorative and cellular longevity protocols designed to restore volumetric structure, firmness and skin quality.'],
-                    'cat-wellness': ['CELLULAR LONGEVITY', 'Wellness <span class="scribble">Concerns</span>',
-                        'Integrative functional medicine protocols, endocrine balancing, and cellular nutrient therapies for whole-body well-being.']
+                    'cat-ageing': ['BIO-REGENERATION', 'Aging <span class="scribble">Concerns</span>',
+                        'Advanced restorative and cellular longevity protocols designed to restore volumetric structure, firmness and skin quality.']
                 };
                 var ticking = false;
 
@@ -2152,6 +2561,176 @@
             measure();
             window.addEventListener('load', measure);
             window.addEventListener('resize', measure);
+        })();
+    </script>
+    <script>
+        // Video Lightbox Modal Handlers
+        window.openVideoModal = function (card) {
+            try {
+                var vmodal = document.getElementById('hfVideoModal');
+                var vdialog = document.getElementById('hfModalDialog');
+                var vtitle = document.getElementById('hfModalTitle');
+                var vplayerWrap = document.getElementById('hfModalPlayerWrap');
+                var viframe = document.getElementById('hfModalIframe');
+                if (!vmodal || !viframe) return;
+
+                var videoSrc = card.getAttribute('data-video') || '';
+                var title = card.getAttribute('data-title') || "D'Zen Derma Video";
+                var type = card.getAttribute('data-type') || 'youtube';
+                var isShort = card.getAttribute('data-format') === 'short' || type === 'insta';
+
+                if (vtitle) vtitle.textContent = title;
+                if (vdialog) vdialog.classList.toggle('hf-vmodal__dialog--reel', isShort);
+                if (vplayerWrap) {
+                    vplayerWrap.className = 'hf-vmodal__player ' + (isShort ? 'hf-vmodal__player--9-16' : 'hf-vmodal__player--16-9');
+                }
+
+                var sep = videoSrc.indexOf('?') === -1 ? '?' : '&';
+                viframe.src = videoSrc + sep + 'autoplay=1&rel=0&playsinline=1';
+
+                vmodal.classList.add('is-open');
+                vmodal.setAttribute('aria-hidden', 'false');
+                document.body.style.overflow = 'hidden';
+            } catch (err) {
+                console.error('Open video modal error:', err);
+            }
+        };
+
+        window.closeVideoModal = function () {
+            try {
+                var vmodal = document.getElementById('hfVideoModal');
+                var viframe = document.getElementById('hfModalIframe');
+                if (!vmodal || !viframe) return;
+                vmodal.classList.remove('is-open');
+                vmodal.setAttribute('aria-hidden', 'true');
+                viframe.src = '';
+                document.body.style.overflow = '';
+            } catch (err) {
+                console.error('Close video modal error:', err);
+            }
+        };
+
+        (function () {
+            document.querySelectorAll('#video-showcase .hf-vcard').forEach(function (card) {
+                card.addEventListener('click', function () {
+                    window.openVideoModal(card);
+                });
+            });
+
+            var vclose = document.getElementById('hfModalClose');
+            if (vclose) vclose.addEventListener('click', window.closeVideoModal);
+
+            var vmodal = document.getElementById('hfVideoModal');
+            if (vmodal) {
+                vmodal.addEventListener('click', function (e) {
+                    if (e.target === vmodal) window.closeVideoModal();
+                });
+            }
+
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape' && vmodal && vmodal.classList.contains('is-open')) {
+                    window.closeVideoModal();
+                }
+            });
+
+            // Before/After & Video Showcases: smooth drag + momentum glide + mouse-wheel scroll
+            function initHorizontalDrag(track) {
+                if (!track || track.dataset.baDrag) return;
+                track.dataset.baDrag = '1';
+
+                var isDown = false, hasDragged = false;
+                var startX = 0, scrollStart = 0;
+                var lastX = 0, lastTime = 0, velocity = 0;
+                var glideId = null;
+
+                function canScroll() { return track.scrollWidth - track.clientWidth > 2; }
+                function updateCursor() { track.classList.toggle('ba-can-drag', canScroll()); }
+                updateCursor();
+                window.addEventListener('resize', updateCursor);
+                window.addEventListener('load', updateCursor);
+
+                function stopGlide() {
+                    if (glideId) cancelAnimationFrame(glideId);
+                    glideId = null;
+                    track.classList.remove('is-gliding');
+                }
+
+                track.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+                track.addEventListener('mousedown', function (e) {
+                    if (e.button !== 0 || !canScroll()) return;
+                    stopGlide();
+                    isDown = true;
+                    hasDragged = false;
+                    startX = lastX = e.pageX;
+                    scrollStart = track.scrollLeft;
+                    lastTime = performance.now();
+                    velocity = 0;
+                    e.preventDefault();
+                });
+
+                window.addEventListener('mousemove', function (e) {
+                    if (!isDown) return;
+                    var walk = e.pageX - startX;
+                    if (Math.abs(walk) > 5 && !hasDragged) {
+                        hasDragged = true;
+                        track.classList.add('is-dragging');
+                    }
+                    track.scrollLeft = scrollStart - walk;
+
+                    var now = performance.now();
+                    var dt = now - lastTime;
+                    if (dt > 0) {
+                        velocity = 0.8 * ((e.pageX - lastX) / dt) + 0.2 * velocity;
+                        lastX = e.pageX;
+                        lastTime = now;
+                    }
+                });
+
+                window.addEventListener('mouseup', function () {
+                    if (!isDown) return;
+                    isDown = false;
+                    track.classList.remove('is-dragging');
+
+                    if (performance.now() - lastTime > 80) velocity = 0;
+
+                    if (Math.abs(velocity) > 0.15) {
+                        var speed = velocity * 16;
+                        track.classList.add('is-gliding');
+                        var glide = function () {
+                            var before = track.scrollLeft;
+                            track.scrollLeft -= speed;
+                            speed *= 0.93;
+                            if (Math.abs(speed) < 0.5 || track.scrollLeft === before) {
+                                stopGlide();
+                                return;
+                            }
+                            glideId = requestAnimationFrame(glide);
+                        };
+                        glideId = requestAnimationFrame(glide);
+                    }
+                });
+
+                track.addEventListener('click', function (e) {
+                    if (hasDragged) {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        hasDragged = false;
+                    }
+                }, true);
+
+                track.addEventListener('wheel', function (e) {
+                    if (Math.abs(e.deltaY) <= Math.abs(e.deltaX) || !canScroll()) return;
+                    var max = track.scrollWidth - track.clientWidth;
+                    if ((e.deltaY < 0 && track.scrollLeft > 0) || (e.deltaY > 0 && track.scrollLeft < max)) {
+                        e.preventDefault();
+                        stopGlide();
+                        track.scrollLeft += e.deltaY * 1.1;
+                    }
+                }, { passive: false });
+            }
+
+            document.querySelectorAll('#before-after .rg-gallery-grid, #video-showcase .hf-video-grid').forEach(initHorizontalDrag);
         })();
     </script>
 </body>
