@@ -41,27 +41,37 @@
 <!-- Mobile drawer -->
 <div class="pnav-overlay" id="pnav-overlay"></div>
 <aside class="pnav-drawer" id="pnav-drawer" aria-label="Menu">
-    <button class="pnav-drawer__close" id="pnav-close" aria-label="Close menu">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-            stroke-linecap="round">
-            <path d="M18 6L6 18M6 6l12 12" />
-        </svg>
-    </button>
+    <div class="pnav-drawer__header">
+        <a href="contact.html" class="pnav-drawer__cta">
+            Book
+            <img src="nemonic1.png" class="btn-icon" alt="icon" />
+        </a>
+        <a href="index.html" class="pnav-drawer__logo" aria-label="Home">
+            <img src="photos/logo1.png" alt="D'Zen Derma" />
+        </a>
+        <button class="pnav-drawer__close" id="pnav-close" aria-label="Close menu">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round">
+                <path d="M18 6L6 18M6 6l12 12" />
+            </svg>
+        </button>
+    </div>
+    <div class="pnav-drawer__body">
     <div class="pnav-drawer__panels">
         <!-- Level 1 -->
         <ul class="pnav-drawer__list pnav-drawer__panel pnav-drawer__panel--root" data-panel="root">
-            <li><a href="about-dzen.html">D'Zen Story <span>→</span></a></li>
+            <li><a href="#">D'Zen Story <span>→</span></a></li>
             <li><a href="#" class="pnav-drawer__step" data-step="aesthetics" aria-haspopup="true"
                     aria-expanded="false" aria-controls="pnav-panel-aesthetics">Aesthetics <span>→</span></a></li>
             <li><a href="#">Functional Medicine <span>→</span></a></li>
             <li><a href="#">Integrative wellness &amp; Longevity <span>→</span></a></li>
             <li><a href="#">Regenerative Aesthetics <span>→</span></a></li>
             <li><a href="#">Men's Aesthetics <span>→</span></a></li>
-            <li><a href="dzen-signatures.html">Signature Treatments <span>→</span></a></li>
-            <li><a href="results.html">Results Gallery <span>→</span></a></li>
-            <li><a href="blog.html">Journal <span>→</span></a></li>
-            <li><a href="index.html#testimonials">Testimonials <span>→</span></a></li>
-            <li><a href="contact.html">Contact us <span>→</span></a></li>
+            <li><a href="#">Signature Treatments <span>→</span></a></li>
+            <li><a href="#">Results Gallery <span>→</span></a></li>
+            <li><a href="#">Journal <span>→</span></a></li>
+            <li><a href="#">Testimonials <span>→</span></a></li>
+            <li><a href="#">Contact us <span>→</span></a></li>
         </ul>
 
         <!-- Level 2: Aesthetics (step menu) -->
@@ -74,8 +84,8 @@
             <ul class="pnav-drawer__list">
                 <li><a href="#" class="pnav-drawer__step" data-step="area" aria-haspopup="true" aria-expanded="false"
                         aria-controls="pnav-panel-area">Explore by Area <span>→</span></a></li>
-                <li><a href="treatments.html">Explore by Treatment <span>→</span></a></li>
-                <li><a href="concerns.html">Explore by Concern <span>→</span></a></li>
+                <li><a href="#">Explore by Treatment <span>→</span></a></li>
+                <li><a href="#">Explore by Concern <span>→</span></a></li>
             </ul>
         </div>
 
@@ -87,12 +97,13 @@
             </button>
             <p class="pnav-drawer__panel-title">Explore by Area</p>
             <ul class="pnav-drawer__list">
-                <li><a href="face.html">Face <span>→</span></a></li>
+                <li><a href="#">Face <span>→</span></a></li>
                 <li><a href="#">Body <span>→</span></a></li>
                 <li><a href="#">Hair <span>→</span></a></li>
                 <li><a href="#">Ageing &amp; Longevity <span>→</span></a></li>
             </ul>
         </div>
+    </div>
     </div>
 </aside>`;
 
@@ -469,6 +480,8 @@
                 t.setAttribute('aria-expanded', open ? 'true' : 'false');
             });
             drawer.scrollTop = 0;
+            const drawerBody = drawer.querySelector('.pnav-drawer__body');
+            if (drawerBody) drawerBody.scrollTop = 0;
             if (focusBack !== false) {
                 const first = panel.querySelector('.pnav-drawer__back');
                 if (first) first.focus({ preventScroll: true });
