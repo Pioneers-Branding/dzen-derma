@@ -309,6 +309,50 @@
             margin-top: clamp(20px, 2.5vw, 25px);
         }
 
+        /* Types cards: description clamped to three lines with a "Read More" text toggle
+           (same behaviour as the Why D'Zen pillars) */
+        html body.dz-page-pigmentation #causes .service-arch-card p {
+            display: -webkit-box;
+            -webkit-box-orient: vertical;
+            -webkit-line-clamp: 3;
+            overflow: hidden;
+            margin-bottom: 10px !important;
+        }
+
+        html body.dz-page-pigmentation #causes .service-arch-card.is-expanded p {
+            display: block;
+            -webkit-line-clamp: unset;
+            overflow: visible;
+        }
+
+        html body.dz-page-pigmentation #causes .hf-why-more {
+            display: inline-flex;
+            align-items: center;
+            padding: 0;
+            background: none;
+            border: 0;
+            font-family: var(--sans, 'Inter', system-ui, sans-serif);
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.02em;
+            color: #8B4513;
+            cursor: pointer;
+        }
+
+        html body.dz-page-pigmentation #causes .hf-why-more:hover span {
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        html body.dz-page-pigmentation #causes .service-arch-card.no-overflow .hf-why-more {
+            display: none;
+        }
+
+        /* Clinical Overview row spans the full container, same width as the Types track below */
+        html body.dz-page-pigmentation #overview .hf-understanding-row {
+            max-width: none;
+        }
+
         /* ── Recommended treatments: 4 Clinical Buckets (Editorial, No Boxes, No Numbers, Compact) ── */
         #recommended {
             padding: 50px 0 0;
@@ -2228,6 +2272,7 @@
                             <p>Melasma appears as brown or grey-brown patches, commonly on the cheeks, forehead, nose,
                                 and upper lip. It is often associated with hormonal changes, sun exposure and thyroid
                                 disorders.</p>
+                            <button type="button" class="hf-why-more" aria-expanded="false"><span>Read More</span></button>
                         </div>
                     </article>
                     <article class="service-arch-card">
@@ -2240,6 +2285,7 @@
                             <p>Patches lighter or darker than the surrounding skin rather than distinct spots, making
                                 the overall complexion look uneven. This may be linked to sun exposure, acne marks,
                                 pollution or hormonal changes.</p>
+                            <button type="button" class="hf-why-more" aria-expanded="false"><span>Read More</span></button>
                         </div>
                     </article>
                     <article class="service-arch-card">
@@ -2252,6 +2298,7 @@
                             <p>Age spots and freckles are small, flat dark areas on the skin. They vary in size and
                                 usually appear on areas exposed to the sun, such as the face, hands, shoulders, and
                                 arms.</p>
+                            <button type="button" class="hf-why-more" aria-expanded="false"><span>Read More</span></button>
                         </div>
                     </article>
                     <article class="service-arch-card">
@@ -2264,6 +2311,7 @@
                             <p>Small brown or reddish-brown spots that commonly appear on sun-exposed areas such as the
                                 cheeks, nose, and forehead. They are influenced by genetics and UV exposure and may
                                 become more noticeable over time.</p>
+                            <button type="button" class="hf-why-more" aria-expanded="false"><span>Read More</span></button>
                         </div>
                     </article>
                     <article class="service-arch-card">
@@ -2275,6 +2323,7 @@
                             <h3>Post-Acne Pigmentation</h3>
                             <p>Acne can leave dark or brown marks even after breakouts have healed. These marks develop
                                 due to skin inflammation and may take time to fade.</p>
+                            <button type="button" class="hf-why-more" aria-expanded="false"><span>Read More</span></button>
                         </div>
                     </article>
                     <article class="service-arch-card">
@@ -2287,6 +2336,7 @@
                             <p>Tanning can put off your entire facial regime, especially when you want to attend a big
                                 event and look your best. Knowing this, we&rsquo;re always very prepared to treat
                                 tanning, especially in a tropical country like ours.</p>
+                            <button type="button" class="hf-why-more" aria-expanded="false"><span>Read More</span></button>
                         </div>
                     </article>
                     <article class="service-arch-card">
@@ -2299,6 +2349,7 @@
                             <p>Skin loses natural luminosity with accumulated sun damage, pollution exposure,
                                 dehydration, and a slowing renewal cycle, resulting in a lacklustre, tired appearance.
                                 Not pigmentation in the true sense, but treated with treatment stacking.</p>
+                            <button type="button" class="hf-why-more" aria-expanded="false"><span>Read More</span></button>
                         </div>
                     </article>
                     <article class="service-arch-card">
@@ -2312,6 +2363,7 @@
                             <p>Extremely common in Indian skin, PIH occurs as a result of inflammation or injury to the
                                 skin, such as acne, burns, cuts, or insect bites. It leads to the darkening of the
                                 affected area after the initial inflammation has healed.</p>
+                            <button type="button" class="hf-why-more" aria-expanded="false"><span>Read More</span></button>
                         </div>
                     </article>
                 </div>
@@ -4209,23 +4261,32 @@
     <script>
         // Why D'Zen pillars: description is clamped to three lines; "Read More" expands it
         // (and reads "Read Less" when open). The button hides when the text already fits.
+        // Also used by the "Types of Pigmentation" cards.
         (function () {
-            var items = document.querySelectorAll('#why-dzen .hf-why-minimal-item');
+            var groups = [
+                { item: '#why-dzen .hf-why-minimal-item', desc: '.hf-why-minimal-desc' },
+                { item: '#causes .service-arch-card', desc: '.service-arch-card__body p' }
+            ];
+            var entries = [];
+            groups.forEach(function (g) {
+                document.querySelectorAll(g.item).forEach(function (item) {
+                    var d = item.querySelector(g.desc);
+                    var b = item.querySelector('.hf-why-more');
+                    if (d && b) entries.push({ item: item, desc: d, btn: b });
+                });
+            });
             function measure() {
-                items.forEach(function (item) {
-                    if (item.classList.contains('is-expanded')) return;
-                    var d = item.querySelector('.hf-why-minimal-desc');
-                    if (!d) return;
-                    item.classList.toggle('no-overflow', d.scrollHeight <= d.clientHeight + 1);
+                entries.forEach(function (e) {
+                    if (e.item.classList.contains('is-expanded')) return;
+                    e.item.classList.toggle('no-overflow', e.desc.scrollHeight <= e.desc.clientHeight + 1);
                 });
             }
-            items.forEach(function (item) {
-                var b = item.querySelector('.hf-why-more');
-                if (!b) return;
-                b.addEventListener('click', function () {
-                    var open = item.classList.toggle('is-expanded');
-                    b.setAttribute('aria-expanded', open ? 'true' : 'false');
-                    b.querySelector('span').textContent = open ? 'Read Less' : 'Read More';
+            entries.forEach(function (e) {
+                e.btn.addEventListener('click', function (ev) {
+                    ev.stopPropagation();
+                    var open = e.item.classList.toggle('is-expanded');
+                    e.btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+                    e.btn.querySelector('span').textContent = open ? 'Read Less' : 'Read More';
                 });
             });
             measure();
