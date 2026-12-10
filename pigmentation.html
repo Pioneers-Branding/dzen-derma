@@ -348,6 +348,47 @@
             display: none;
         }
 
+        /* Clinical Overview: first paragraph sits beside a small photo on its right */
+        .pg-intro-split {
+            display: flex;
+            align-items: center;
+            gap: 22px;
+            margin-bottom: 4px;
+        }
+
+        .pg-intro-split .hf-understanding-lead {
+            flex: 1 1 auto;
+            min-width: 0;
+        }
+
+        .pg-intro-split__img {
+            flex: 0 0 240px;
+            width: 240px;
+            margin: 0 0 16px;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 14px 30px -18px rgba(43, 26, 18, 0.45);
+        }
+
+        .pg-intro-split__img img {
+            display: block;
+            width: 100%;
+            height: auto;
+            aspect-ratio: 3 / 2;
+            object-fit: cover;
+        }
+
+        /* The side photo is a laptop/desktop detail only: hidden on phones and tablets */
+        @media (max-width: 991.98px) {
+            .pg-intro-split {
+                display: block;
+            }
+
+            .pg-intro-split__img {
+                display: none;
+            }
+        }
+
         /* Clinical Overview row spans the full container, same width as the Types track below */
         html body.dz-page-pigmentation #overview .hf-understanding-row {
             max-width: none;
@@ -2199,12 +2240,19 @@
                     </div>
 
                     <div class="col-lg-7 hf-understanding-body">
-                        <p class="hf-lead hf-understanding-lead mb-3">
-                            Pigmentation refers to areas of the skin that appear darker than the surrounding skin. It
-                            may appear as brown spots, dark patches, freckles, or uneven skin tone. This darkening
-                            occurs when there is an excess of melanin, the brown pigment that produces normal skin
-                            colour, forms deposits in the skin.
-                        </p>
+                        <!-- First paragraph with a photo on its right; the paragraphs below stay full width -->
+                        <div class="pg-intro-split">
+                            <p class="hf-lead hf-understanding-lead mb-3">
+                                Pigmentation refers to areas of the skin that appear darker than the surrounding skin.
+                                It may appear as brown spots, dark patches, freckles, or uneven skin tone. This
+                                darkening occurs when there is an excess of melanin, the brown pigment that produces
+                                normal skin colour, forms deposits in the skin.
+                            </p>
+                            <figure class="pg-intro-split__img">
+                                <img src="images/pigmentation/melasma.webp" alt="Pigmentation patches on the face"
+                                    loading="lazy" decoding="async" />
+                            </figure>
+                        </div>
                         <p class="hf-body-p mb-3">
                             These changes can occur due to sun exposure, hormonal changes, acne, or skin inflammation.
                         </p>
