@@ -348,50 +348,82 @@
             display: none;
         }
 
-        /* Clinical Overview: first paragraph sits beside a small photo on its right */
-        .pg-intro-split {
+        /* Clinical Overview: 3-column desktop layout — Video (left) | Content (center) | Full-height Image (right) */
+        html body.dz-page-pigmentation #overview .pg-overview-grid {
             display: flex;
-            align-items: center;
-            gap: 22px;
-            margin-bottom: 4px;
-        }
-
-        .pg-intro-split .hf-understanding-lead {
-            flex: 1 1 auto;
-            min-width: 0;
-        }
-
-        .pg-intro-split__img {
-            flex: 0 0 240px;
-            width: 240px;
-            margin: 0 0 16px;
-            border-radius: 18px;
-            overflow: hidden;
-            box-shadow: 0 14px 30px -18px rgba(43, 26, 18, 0.45);
-        }
-
-        .pg-intro-split__img img {
-            display: block;
-            width: 100%;
-            height: auto;
-            aspect-ratio: 3 / 2;
-            object-fit: cover;
-        }
-
-        /* The side photo is a laptop/desktop detail only: hidden on phones and tablets */
-        @media (max-width: 991.98px) {
-            .pg-intro-split {
-                display: block;
-            }
-
-            .pg-intro-split__img {
-                display: none;
-            }
-        }
-
-        /* Clinical Overview row spans the full container, same width as the Types track below */
-        html body.dz-page-pigmentation #overview .hf-understanding-row {
+            flex-direction: column;
+            gap: 28px;
             max-width: none;
+        }
+
+        html body.dz-page-pigmentation #overview .pg-overview-img-col {
+            display: none;
+        }
+
+        @media (max-width: 991.98px) {
+            html body.dz-page-pigmentation #overview .pg-overview-video-col {
+                width: 100%;
+                max-width: 340px;
+                margin: 0 auto;
+            }
+        }
+
+        @media (min-width: 992px) {
+            html body.dz-page-pigmentation #overview .pg-overview-grid {
+                display: grid;
+                grid-template-columns: clamp(235px, 22vw, 290px) minmax(0, 1fr) clamp(235px, 22vw, 290px);
+                gap: clamp(24px, 3vw, 44px);
+                align-items: stretch;
+            }
+
+            html body.dz-page-pigmentation #overview .pg-overview-video-col,
+            html body.dz-page-pigmentation #overview .pg-overview-img-col {
+                display: flex;
+                align-items: stretch;
+                min-width: 0;
+            }
+
+            html body.dz-page-pigmentation #overview .sig-arch-wrap {
+                width: 100%;
+                height: 100%;
+                padding: 0;
+                align-items: stretch;
+            }
+
+            html body.dz-page-pigmentation #overview .sig-oval-frame.sig-oval-frame--video {
+                width: 100% !important;
+                max-width: none !important;
+                height: 100% !important;
+                min-height: clamp(440px, 37vw, 515px);
+                aspect-ratio: auto !important;
+            }
+
+            html body.dz-page-pigmentation #overview .hf-understanding-body {
+                align-self: center;
+                padding-left: 0 !important;
+            }
+
+            html body.dz-page-pigmentation #overview .pg-intro-split__img {
+                width: 100%;
+                height: 100%;
+                min-height: clamp(440px, 37vw, 515px);
+                margin: 0;
+                padding: 0;
+                background: transparent;
+                border: none;
+                border-radius: 500px 500px 10px 10px;
+                overflow: hidden;
+                box-shadow: none;
+            }
+
+            html body.dz-page-pigmentation #overview .pg-intro-split__img img {
+                display: block;
+                width: 100%;
+                height: 100%;
+                aspect-ratio: auto;
+                object-fit: cover;
+                border-radius: 0;
+            }
         }
 
         /* ── Recommended treatments: 4 Clinical Buckets (Editorial, No Boxes, No Numbers, Compact) ── */
@@ -2216,8 +2248,8 @@
                         Renewed confidence.</p>
                 </div>
 
-                <div class="row align-items-center g-4 g-lg-5 justify-content-center hf-understanding-row">
-                    <div class="col-lg-5">
+                <div class="pg-overview-grid hf-understanding-row">
+                    <div class="pg-overview-video-col">
                         <!-- YouTube Short in the signature frame (same as laser-hair-removal.html) -->
                         <div class="sig-arch-wrap">
                             <div class="sig-arch-glow"></div>
@@ -2239,20 +2271,13 @@
                         </div>
                     </div>
 
-                    <div class="col-lg-7 hf-understanding-body">
-                        <!-- First paragraph with a photo on its right; the paragraphs below stay full width -->
-                        <div class="pg-intro-split">
-                            <p class="hf-lead hf-understanding-lead mb-3">
-                                Pigmentation refers to areas of the skin that appear darker than the surrounding skin.
-                                It may appear as brown spots, dark patches, freckles, or uneven skin tone. This
-                                darkening occurs when there is an excess of melanin, the brown pigment that produces
-                                normal skin colour, forms deposits in the skin.
-                            </p>
-                            <figure class="pg-intro-split__img">
-                                <img src="images/pigmentation/melasma.webp" alt="Pigmentation patches on the face"
-                                    loading="lazy" decoding="async" />
-                            </figure>
-                        </div>
+                    <div class="hf-understanding-body">
+                        <p class="hf-lead hf-understanding-lead mb-3">
+                            Pigmentation refers to areas of the skin that appear darker than the surrounding skin.
+                            It may appear as brown spots, dark patches, freckles, or uneven skin tone. This
+                            darkening occurs when there is an excess of melanin, the brown pigment that produces
+                            normal skin colour, forms deposits in the skin.
+                        </p>
                         <p class="hf-body-p mb-3">
                             These changes can occur due to sun exposure, hormonal changes, acne, or skin inflammation.
                         </p>
@@ -2269,6 +2294,13 @@
                             <span>Book Consultation</span>
                             <img src="nemonic1.png" class="btn-icon" alt="icon" />
                         </a>
+                    </div>
+
+                    <div class="pg-overview-img-col">
+                        <figure class="pg-intro-split__img">
+                            <img src="images/pigmentation/melasma.webp" alt="Pigmentation patches on the face"
+                                loading="lazy" decoding="async" />
+                        </figure>
                     </div>
                 </div>
             </div>
@@ -2320,7 +2352,8 @@
                             <p>Melasma appears as brown or grey-brown patches, commonly on the cheeks, forehead, nose,
                                 and upper lip. It is often associated with hormonal changes, sun exposure and thyroid
                                 disorders.</p>
-                            <button type="button" class="hf-why-more" aria-expanded="false"><span>Read More</span></button>
+                            <button type="button" class="hf-why-more" aria-expanded="false"><span>Read
+                                    More</span></button>
                         </div>
                     </article>
                     <article class="service-arch-card">
@@ -2333,7 +2366,8 @@
                             <p>Patches lighter or darker than the surrounding skin rather than distinct spots, making
                                 the overall complexion look uneven. This may be linked to sun exposure, acne marks,
                                 pollution or hormonal changes.</p>
-                            <button type="button" class="hf-why-more" aria-expanded="false"><span>Read More</span></button>
+                            <button type="button" class="hf-why-more" aria-expanded="false"><span>Read
+                                    More</span></button>
                         </div>
                     </article>
                     <article class="service-arch-card">
@@ -2346,7 +2380,8 @@
                             <p>Age spots and freckles are small, flat dark areas on the skin. They vary in size and
                                 usually appear on areas exposed to the sun, such as the face, hands, shoulders, and
                                 arms.</p>
-                            <button type="button" class="hf-why-more" aria-expanded="false"><span>Read More</span></button>
+                            <button type="button" class="hf-why-more" aria-expanded="false"><span>Read
+                                    More</span></button>
                         </div>
                     </article>
                     <article class="service-arch-card">
@@ -2359,7 +2394,8 @@
                             <p>Small brown or reddish-brown spots that commonly appear on sun-exposed areas such as the
                                 cheeks, nose, and forehead. They are influenced by genetics and UV exposure and may
                                 become more noticeable over time.</p>
-                            <button type="button" class="hf-why-more" aria-expanded="false"><span>Read More</span></button>
+                            <button type="button" class="hf-why-more" aria-expanded="false"><span>Read
+                                    More</span></button>
                         </div>
                     </article>
                     <article class="service-arch-card">
@@ -2371,7 +2407,8 @@
                             <h3>Post-Acne Pigmentation</h3>
                             <p>Acne can leave dark or brown marks even after breakouts have healed. These marks develop
                                 due to skin inflammation and may take time to fade.</p>
-                            <button type="button" class="hf-why-more" aria-expanded="false"><span>Read More</span></button>
+                            <button type="button" class="hf-why-more" aria-expanded="false"><span>Read
+                                    More</span></button>
                         </div>
                     </article>
                     <article class="service-arch-card">
@@ -2384,7 +2421,8 @@
                             <p>Tanning can put off your entire facial regime, especially when you want to attend a big
                                 event and look your best. Knowing this, we&rsquo;re always very prepared to treat
                                 tanning, especially in a tropical country like ours.</p>
-                            <button type="button" class="hf-why-more" aria-expanded="false"><span>Read More</span></button>
+                            <button type="button" class="hf-why-more" aria-expanded="false"><span>Read
+                                    More</span></button>
                         </div>
                     </article>
                     <article class="service-arch-card">
@@ -2397,7 +2435,8 @@
                             <p>Skin loses natural luminosity with accumulated sun damage, pollution exposure,
                                 dehydration, and a slowing renewal cycle, resulting in a lacklustre, tired appearance.
                                 Not pigmentation in the true sense, but treated with treatment stacking.</p>
-                            <button type="button" class="hf-why-more" aria-expanded="false"><span>Read More</span></button>
+                            <button type="button" class="hf-why-more" aria-expanded="false"><span>Read
+                                    More</span></button>
                         </div>
                     </article>
                     <article class="service-arch-card">
@@ -2411,7 +2450,8 @@
                             <p>Extremely common in Indian skin, PIH occurs as a result of inflammation or injury to the
                                 skin, such as acne, burns, cuts, or insect bites. It leads to the darkening of the
                                 affected area after the initial inflammation has healed.</p>
-                            <button type="button" class="hf-why-more" aria-expanded="false"><span>Read More</span></button>
+                            <button type="button" class="hf-why-more" aria-expanded="false"><span>Read
+                                    More</span></button>
                         </div>
                     </article>
                 </div>
