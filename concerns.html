@@ -590,6 +590,123 @@
             }
         }
 
+        /* "All" filter tab only, on phones: horizontal compact card (image left, text and
+           buttons right), same as the All tab on treatments.html */
+        @media (max-width: 767.98px) {
+            html body.dz-treatments-page #concerns-hub #hubGrid.cn-is-all {
+                --bs-gutter-y: 16px;
+            }
+
+            html body.dz-treatments-page #concerns-hub #hubGrid.cn-is-all .dz-treatment-card {
+                flex-direction: row !important;
+                align-items: stretch !important;
+                width: 100% !important;
+                max-width: none !important;
+                height: auto !important;
+                min-height: 146px !important;
+                max-height: none !important;
+                margin: 0 !important;
+                background: #ffffff !important;
+                border: 1px solid rgba(196, 146, 74, 0.16) !important;
+                border-radius: 16px !important;
+                box-shadow: 0 8px 24px rgba(43, 26, 18, 0.06) !important;
+                overflow: hidden !important;
+                transform: none !important;
+            }
+
+            html body.dz-treatments-page #concerns-hub #hubGrid.cn-is-all .dz-treatment-card::before {
+                display: none !important;
+            }
+
+            html body.dz-treatments-page #concerns-hub #hubGrid.cn-is-all .dz-treatment-card .dz-card-media {
+                flex: 0 0 35% !important;
+                width: 35% !important;
+                max-width: 35% !important;
+                height: auto !important;
+                min-height: 100% !important;
+                background: #FAF8F5 !important;
+                border-radius: 0 !important;
+            }
+
+            html body.dz-treatments-page #concerns-hub #hubGrid.cn-is-all .dz-treatment-card .dz-card-img {
+                width: 100% !important;
+                height: 100% !important;
+                object-fit: cover !important;
+                object-position: center 20% !important;
+                transform: none !important;
+            }
+
+            html body.dz-treatments-page #concerns-hub #hubGrid.cn-is-all .dz-treatment-card .dz-card-body {
+                flex: 1 1 auto !important;
+                min-width: 0 !important;
+                padding: 13px 13px 13px 14px !important;
+                background: transparent !important;
+                text-align: left !important;
+                display: flex !important;
+                flex-direction: column !important;
+                justify-content: space-between !important;
+            }
+
+            html body.dz-treatments-page #concerns-hub #hubGrid.cn-is-all .dz-treatment-card .dz-card-title {
+                font-size: 16px !important;
+                font-weight: 600 !important;
+                line-height: 1.28 !important;
+                margin: 0 0 5px 0 !important;
+                display: -webkit-box;
+                -webkit-line-clamp: 2;
+                line-clamp: 2;
+                -webkit-box-orient: vertical;
+                overflow: hidden;
+            }
+
+            html body.dz-treatments-page #concerns-hub #hubGrid.cn-is-all .dz-treatment-card:not(.is-expanded) .dz-card-text {
+                font-size: 12px !important;
+                line-height: 1.45 !important;
+                color: rgba(43, 26, 18, 0.72) !important;
+                margin: 0 0 10px 0 !important;
+                display: -webkit-box !important;
+                -webkit-line-clamp: 2 !important;
+                line-clamp: 2 !important;
+                -webkit-box-orient: vertical;
+                overflow: hidden;
+            }
+
+            html body.dz-treatments-page #concerns-hub #hubGrid.cn-is-all .dz-treatment-card.is-expanded .dz-card-text {
+                font-size: 12px !important;
+                line-height: 1.45 !important;
+                color: rgba(43, 26, 18, 0.72) !important;
+                margin: 0 0 10px 0 !important;
+            }
+
+            html body.dz-treatments-page #concerns-hub #hubGrid.cn-is-all .dz-treatment-card .dz-card-footer {
+                display: flex !important;
+                flex-direction: row !important;
+                align-items: center !important;
+                justify-content: flex-start !important;
+                gap: 6px !important;
+                margin-top: auto !important;
+                padding: 0 !important;
+                border-top: none !important;
+            }
+
+            html body.dz-treatments-page #concerns-hub #hubGrid.cn-is-all .dz-treatment-card .dz-card-book-btn,
+            html body.dz-treatments-page #concerns-hub #hubGrid.cn-is-all .dz-treatment-card .dz-card-more-btn {
+                flex: 1 1 0 !important;
+                min-width: 0 !important;
+                height: 32px !important;
+                padding: 0 8px !important;
+                gap: 5px !important;
+                font-size: 11px !important;
+                white-space: nowrap !important;
+            }
+
+            html body.dz-treatments-page #concerns-hub #hubGrid.cn-is-all .dz-treatment-card .dz-card-book-btn .btn-icon,
+            html body.dz-treatments-page #concerns-hub #hubGrid.cn-is-all .dz-treatment-card .dz-card-more-btn .btn-icon {
+                width: 10px !important;
+                height: 10px !important;
+            }
+        }
+
         /* Cards hidden by the filter */
         .cn-grid .is-filtered-out {
             display: none !important;
@@ -1200,7 +1317,7 @@
                     </div>
                 </div>
 
-                <div class="row g-4 cn-grid" id="hubGrid">
+                <div class="row g-4 cn-grid cn-is-all" id="hubGrid">
                     <div class="col-12 col-md-4 col-xl-3 d-flex" data-cat="cat-face">
                         <article class="dz-treatment-card">
                             <div class="dz-card-media">
@@ -2027,113 +2144,6 @@
                             </div>
                         </article>
                     </div>
-                    <div class="col-12 col-md-4 col-xl-3 d-flex" data-order-cat-ageing="1" data-cat="cat-ageing">
-                        <article class="dz-treatment-card">
-                            <div class="dz-card-media">
-                                <img src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=800&q=80"
-                                    alt="Sagging Skin" class="dz-card-img" loading="lazy" />
-                            </div>
-                            <div class="dz-card-body">
-                                <div class="dz-card-main">
-                                    <h3 class="dz-card-title">Sagging Skin</h3>
-                                    <p class="dz-card-text">
-                                        Deep SMAS fascial layer contraction and neo-collagenesis using focused
-                                        ultrasound and biocompatible structural vectors.
-                                    </p>
-                                </div>
-                                <div class="dz-card-footer">
-                                    <a href="contact" class="dz-card-book-btn">
-                                        <span>Book Now</span>
-                                        <img src="nemonic1.png" class="btn-icon" alt="" />
-                                    </a>
-                                    <a href="sagging-skin.html" class="dz-card-more-btn">
-                                        <span>Read More</span>
-                                        <img src="nemonic1.png" class="btn-icon" alt="" />
-                                    </a>
-                                </div>
-                            </div>
-                        </article>
-                    </div>
-                    <div class="col-12 col-md-4 col-xl-3 d-flex" data-order-cat-ageing="3" data-cat="cat-ageing">
-                        <article class="dz-treatment-card">
-                            <div class="dz-card-media">
-                                <img src="https://images.unsplash.com/photo-1588516903720-8ceb67f9ef84?w=800&q=80"
-                                    alt="Loss of Volume (Thin Face)" class="dz-card-img" loading="lazy" />
-                            </div>
-                            <div class="dz-card-body">
-                                <div class="dz-card-main">
-                                    <h3 class="dz-card-title">Loss of Volume (Thin Face)</h3>
-                                    <p class="dz-card-text">
-                                        Deep medial and lateral fat compartment replenishment restoring youthful
-                                        mid-face projection and natural structural curvature.
-                                    </p>
-                                </div>
-                                <div class="dz-card-footer">
-                                    <a href="contact" class="dz-card-book-btn">
-                                        <span>Book Now</span>
-                                        <img src="nemonic1.png" class="btn-icon" alt="" />
-                                    </a>
-                                    <a href="#" class="dz-card-more-btn">
-                                        <span>Read More</span>
-                                        <img src="nemonic1.png" class="btn-icon" alt="" />
-                                    </a>
-                                </div>
-                            </div>
-                        </article>
-                    </div>
-                    <div class="col-12 col-md-4 col-xl-3 d-flex" data-order-cat-ageing="4" data-cat="cat-ageing">
-                        <article class="dz-treatment-card">
-                            <div class="dz-card-media">
-                                <img src="https://images.unsplash.com/photo-1515688594390-b649af70d282?w=800&q=80"
-                                    alt="Ageing Hands" class="dz-card-img" loading="lazy" />
-                            </div>
-                            <div class="dz-card-body">
-                                <div class="dz-card-main">
-                                    <h3 class="dz-card-title">Ageing Hands</h3>
-                                    <p class="dz-card-text">
-                                        Dorsal hand volume restoration and photo-aged solar lentigines clearance using
-                                        calcium hydroxylapatite and laser toning.
-                                    </p>
-                                </div>
-                                <div class="dz-card-footer">
-                                    <a href="contact" class="dz-card-book-btn">
-                                        <span>Book Now</span>
-                                        <img src="nemonic1.png" class="btn-icon" alt="" />
-                                    </a>
-                                    <a href="#" class="dz-card-more-btn">
-                                        <span>Read More</span>
-                                        <img src="nemonic1.png" class="btn-icon" alt="" />
-                                    </a>
-                                </div>
-                            </div>
-                        </article>
-                    </div>
-                    <div class="col-12 col-md-4 col-xl-3 d-flex" data-order-cat-ageing="5" data-cat="cat-ageing">
-                        <article class="dz-treatment-card">
-                            <div class="dz-card-media">
-                                <img src="https://images.unsplash.com/photo-1515377905703-c4788e51af15?w=800&q=80"
-                                    alt="Neck Laxity" class="dz-card-img" loading="lazy" />
-                            </div>
-                            <div class="dz-card-body">
-                                <div class="dz-card-main">
-                                    <h3 class="dz-card-title">Neck Laxity</h3>
-                                    <p class="dz-card-text">
-                                        Loose, crepey neck skin firmed with focused ultrasound, radiofrequency tightening and collagen bio-stimulators for a smoother neck contour.
-                                    </p>
-                                </div>
-                                <div class="dz-card-footer">
-                                    <a href="contact" class="dz-card-book-btn">
-                                        <span>Book Now</span>
-                                        <img src="nemonic1.png" class="btn-icon" alt="" />
-                                    </a>
-                                    <a href="#" class="dz-card-more-btn">
-                                        <span>Read More</span>
-                                        <img src="nemonic1.png" class="btn-icon" alt="" />
-                                    </a>
-                                </div>
-                            </div>
-                        </article>
-                    </div>
                     <div class="col-12 col-md-4 col-xl-3 d-flex" data-cat="cat-hair">
                         <article class="dz-treatment-card">
                             <div class="dz-card-media">
@@ -2240,180 +2250,45 @@
                             </div>
                         </article>
                     </div>
-                    <div class="col-12 col-md-4 col-xl-3 d-flex" data-cat="">
-                        <article class="dz-treatment-card">
-                            <div class="dz-card-media">
-                                <img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?w=800&q=80"
-                                    alt="Rosacea, Milias" class="dz-card-img" loading="lazy" />
-                            </div>
-                            <div class="dz-card-body">
-                                <div class="dz-card-main">
-                                    <h3 class="dz-card-title">Rosacea, Milias</h3>
-                                    <p class="dz-card-text">
-                                        Vascular reactivity calming and epidermal keratin cyst extraction using medical
-                                        electrocautery and gentle restorative therapies.
-                                    </p>
-                                </div>
-                                <div class="dz-card-footer">
-                                    <a href="contact" class="dz-card-book-btn">
-                                        <span>Book Now</span>
-                                        <img src="nemonic1.png" class="btn-icon" alt="" />
-                                    </a>
-                                    <a href="#" class="dz-card-more-btn">
-                                        <span>Read More</span>
-                                        <img src="nemonic1.png" class="btn-icon" alt="" />
-                                    </a>
-                                </div>
-                            </div>
-                        </article>
-                    </div>
-                    <div class="col-12 col-md-4 col-xl-3 d-flex" data-cat="">
-                        <article class="dz-treatment-card">
-                            <div class="dz-card-media">
-                                <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?w=800&q=80"
-                                    alt="Moles and Birthmarks" class="dz-card-img" loading="lazy" />
-                            </div>
-                            <div class="dz-card-body">
-                                <div class="dz-card-main">
-                                    <h3 class="dz-card-title">Moles and Birthmarks</h3>
-                                    <p class="dz-card-text">
-                                        Advanced dermatoscopic lesion evaluation followed by radiofrequency
-                                        micro-ablation with minimal scarring.
-                                    </p>
-                                </div>
-                                <div class="dz-card-footer">
-                                    <a href="contact" class="dz-card-book-btn">
-                                        <span>Book Now</span>
-                                        <img src="nemonic1.png" class="btn-icon" alt="" />
-                                    </a>
-                                    <a href="#" class="dz-card-more-btn">
-                                        <span>Read More</span>
-                                        <img src="nemonic1.png" class="btn-icon" alt="" />
-                                    </a>
-                                </div>
-                            </div>
-                        </article>
-                    </div>
-                    <div class="col-12 col-md-4 col-xl-3 d-flex" data-cat="">
-                        <article class="dz-treatment-card">
-                            <div class="dz-card-media">
-                                <img src="https://images.unsplash.com/photo-1507652313519-d4e9174996dd?w=800&q=80"
-                                    alt="Skin Psoriasis" class="dz-card-img" loading="lazy" />
-                            </div>
-                            <div class="dz-card-body">
-                                <div class="dz-card-main">
-                                    <h3 class="dz-card-title">Skin Psoriasis</h3>
-                                    <p class="dz-card-text">
-                                        Plaque inflammation suppression and epidermal turnover stabilization through
-                                        targeted biologics and restorative barrier therapy.
-                                    </p>
-                                </div>
-                                <div class="dz-card-footer">
-                                    <a href="contact" class="dz-card-book-btn">
-                                        <span>Book Now</span>
-                                        <img src="nemonic1.png" class="btn-icon" alt="" />
-                                    </a>
-                                    <a href="#" class="dz-card-more-btn">
-                                        <span>Read More</span>
-                                        <img src="nemonic1.png" class="btn-icon" alt="" />
-                                    </a>
-                                </div>
-                            </div>
-                        </article>
-                    </div>
-                    <div class="col-12 col-md-4 col-xl-3 d-flex" data-cat="">
-                        <article class="dz-treatment-card">
-                            <div class="dz-card-media">
-                                <img src="https://images.unsplash.com/photo-1519699047748-de8e457a634e?w=800&q=80"
-                                    alt="Corns, Callus & Cracked Feet" class="dz-card-img" loading="lazy" />
-                            </div>
-                            <div class="dz-card-body">
-                                <div class="dz-card-main">
-                                    <h3 class="dz-card-title">Corns, Callus & Cracked Feet</h3>
-                                    <p class="dz-card-text">
-                                        Medical hyperkeratosis podiatric debridement and urea-infused lipid barrier
-                                        restoration for pain-free, smooth feet.
-                                    </p>
-                                </div>
-                                <div class="dz-card-footer">
-                                    <a href="contact" class="dz-card-book-btn">
-                                        <span>Book Now</span>
-                                        <img src="nemonic1.png" class="btn-icon" alt="" />
-                                    </a>
-                                    <a href="#" class="dz-card-more-btn">
-                                        <span>Read More</span>
-                                        <img src="nemonic1.png" class="btn-icon" alt="" />
-                                    </a>
-                                </div>
-                            </div>
-                        </article>
-                    </div>
-                    <div class="col-12 col-md-4 col-xl-3 d-flex" data-cat="">
-                        <article class="dz-treatment-card">
-                            <div class="dz-card-media">
-                                <img src="https://images.unsplash.com/photo-1527799820374-dcf8d9d4a388?w=800&q=80"
-                                    alt="Chronic Allergies, Eczema" class="dz-card-img" loading="lazy" />
-                            </div>
-                            <div class="dz-card-body">
-                                <div class="dz-card-main">
-                                    <h3 class="dz-card-title">Chronic Allergies, Eczema</h3>
-                                    <p class="dz-card-text">
-                                        Atopic dermatitis barrier repair therapy, non-steroidal immunomodulation, and
-                                        systemic gut-skin axis stabilization.
-                                    </p>
-                                </div>
-                                <div class="dz-card-footer">
-                                    <a href="contact" class="dz-card-book-btn">
-                                        <span>Book Now</span>
-                                        <img src="nemonic1.png" class="btn-icon" alt="" />
-                                    </a>
-                                    <a href="#" class="dz-card-more-btn">
-                                        <span>Read More</span>
-                                        <img src="nemonic1.png" class="btn-icon" alt="" />
-                                    </a>
-                                </div>
-                            </div>
-                        </article>
-                    </div>
-                    <div class="col-12 col-md-4 col-xl-3 d-flex" data-cat="">
-                        <article class="dz-treatment-card">
-                            <div class="dz-card-media">
-                                <img src="https://images.unsplash.com/photo-1584515933487-779824d29309?w=800&q=80"
-                                    alt="Fungal Infections" class="dz-card-img" loading="lazy" />
-                            </div>
-                            <div class="dz-card-body">
-                                <div class="dz-card-main">
-                                    <h3 class="dz-card-title">Fungal Infections</h3>
-                                    <p class="dz-card-text">
-                                        Deep nail-plate thermal laser penetration destroying stubborn dermatophyte
-                                        colonies without systemic hepatic burden.
-                                    </p>
-                                </div>
-                                <div class="dz-card-footer">
-                                    <a href="contact" class="dz-card-book-btn">
-                                        <span>Book Now</span>
-                                        <img src="nemonic1.png" class="btn-icon" alt="" />
-                                    </a>
-                                    <a href="#" class="dz-card-more-btn">
-                                        <span>Read More</span>
-                                        <img src="nemonic1.png" class="btn-icon" alt="" />
-                                    </a>
-                                </div>
-                            </div>
-                        </article>
-                    </div>
-                    <div class="col-12 col-md-4 col-xl-3 d-flex" data-cat="">
+                    <div class="col-12 col-md-4 col-xl-3 d-flex" data-order-cat-ageing="1" data-cat="cat-ageing">
                         <article class="dz-treatment-card">
                             <div class="dz-card-media">
                                 <img src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=800&q=80"
-                                    alt="Crows Feet" class="dz-card-img" loading="lazy" />
+                                    alt="Sagging Skin" class="dz-card-img" loading="lazy" />
                             </div>
                             <div class="dz-card-body">
                                 <div class="dz-card-main">
-                                    <h3 class="dz-card-title">Crows Feet</h3>
+                                    <h3 class="dz-card-title">Sagging Skin</h3>
                                     <p class="dz-card-text">
-                                        Hyperkinetic orbicularis oculi relaxation with micro-dosed botulinum
-                                        neuromodulators to soften lateral periorbital creasing.
+                                        Deep SMAS fascial layer contraction and neo-collagenesis using focused
+                                        ultrasound and biocompatible structural vectors.
+                                    </p>
+                                </div>
+                                <div class="dz-card-footer">
+                                    <a href="contact" class="dz-card-book-btn">
+                                        <span>Book Now</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </a>
+                                    <a href="sagging-skin.html" class="dz-card-more-btn">
+                                        <span>Read More</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </a>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                    <div class="col-12 col-md-4 col-xl-3 d-flex" data-order-cat-ageing="3" data-cat="cat-ageing">
+                        <article class="dz-treatment-card">
+                            <div class="dz-card-media">
+                                <img src="https://images.unsplash.com/photo-1588516903720-8ceb67f9ef84?w=800&q=80"
+                                    alt="Loss of Volume (Thin Face)" class="dz-card-img" loading="lazy" />
+                            </div>
+                            <div class="dz-card-body">
+                                <div class="dz-card-main">
+                                    <h3 class="dz-card-title">Loss of Volume (Thin Face)</h3>
+                                    <p class="dz-card-text">
+                                        Deep medial and lateral fat compartment replenishment restoring youthful
+                                        mid-face projection and natural structural curvature.
                                     </p>
                                 </div>
                                 <div class="dz-card-footer">
@@ -2429,18 +2304,18 @@
                             </div>
                         </article>
                     </div>
-                    <div class="col-12 col-md-4 col-xl-3 d-flex" data-cat="">
+                    <div class="col-12 col-md-4 col-xl-3 d-flex" data-order-cat-ageing="4" data-cat="cat-ageing">
                         <article class="dz-treatment-card">
                             <div class="dz-card-media">
-                                <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=800&q=80"
-                                    alt="Forehead & Frown Lines" class="dz-card-img" loading="lazy" />
+                                <img src="https://images.unsplash.com/photo-1515688594390-b649af70d282?w=800&q=80"
+                                    alt="Ageing Hands" class="dz-card-img" loading="lazy" />
                             </div>
                             <div class="dz-card-body">
                                 <div class="dz-card-main">
-                                    <h3 class="dz-card-title">Forehead & Frown Lines</h3>
+                                    <h3 class="dz-card-title">Ageing Hands</h3>
                                     <p class="dz-card-text">
-                                        Precision smoothing of dynamic glabella frown creases and horizontal frontal
-                                        rhytids while preserving natural facial expressions.
+                                        Dorsal hand volume restoration and photo-aged solar lentigines clearance using
+                                        calcium hydroxylapatite and laser toning.
                                     </p>
                                 </div>
                                 <div class="dz-card-footer">
@@ -2456,72 +2331,17 @@
                             </div>
                         </article>
                     </div>
-                    <div class="col-12 col-md-4 col-xl-3 d-flex" data-cat="">
+                    <div class="col-12 col-md-4 col-xl-3 d-flex" data-order-cat-ageing="5" data-cat="cat-ageing">
                         <article class="dz-treatment-card">
                             <div class="dz-card-media">
-                                <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?w=800&q=80"
-                                    alt="Sagging Breast, Arms" class="dz-card-img" loading="lazy" />
+                                <img src="https://images.unsplash.com/photo-1515377905703-c4788e51af15?w=800&q=80"
+                                    alt="Neck Laxity" class="dz-card-img" loading="lazy" />
                             </div>
                             <div class="dz-card-body">
                                 <div class="dz-card-main">
-                                    <h3 class="dz-card-title">Sagging Breast, Arms</h3>
+                                    <h3 class="dz-card-title">Neck Laxity</h3>
                                     <p class="dz-card-text">
-                                        Bipolar radiofrequency and focused ultrasound protocols tightening collagen
-                                        fibers in the upper arms and décolletage.
-                                    </p>
-                                </div>
-                                <div class="dz-card-footer">
-                                    <a href="contact" class="dz-card-book-btn">
-                                        <span>Book Now</span>
-                                        <img src="nemonic1.png" class="btn-icon" alt="" />
-                                    </a>
-                                    <a href="#" class="dz-card-more-btn">
-                                        <span>Read More</span>
-                                        <img src="nemonic1.png" class="btn-icon" alt="" />
-                                    </a>
-                                </div>
-                            </div>
-                        </article>
-                    </div>
-                    <div class="col-12 col-md-4 col-xl-3 d-flex" data-cat="">
-                        <article class="dz-treatment-card">
-                            <div class="dz-card-media">
-                                <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=800&q=80"
-                                    alt="Receding Hairline" class="dz-card-img" loading="lazy" />
-                            </div>
-                            <div class="dz-card-body">
-                                <div class="dz-card-main">
-                                    <h3 class="dz-card-title">Receding Hairline</h3>
-                                    <p class="dz-card-text">
-                                        Frontal hairline follicle awakening through concentrated growth factor
-                                        concentrates (GFC) and micro-needling stimulation.
-                                    </p>
-                                </div>
-                                <div class="dz-card-footer">
-                                    <a href="contact" class="dz-card-book-btn">
-                                        <span>Book Now</span>
-                                        <img src="nemonic1.png" class="btn-icon" alt="" />
-                                    </a>
-                                    <a href="#" class="dz-card-more-btn">
-                                        <span>Read More</span>
-                                        <img src="nemonic1.png" class="btn-icon" alt="" />
-                                    </a>
-                                </div>
-                            </div>
-                        </article>
-                    </div>
-                    <div class="col-12 col-md-4 col-xl-3 d-flex" data-cat="">
-                        <article class="dz-treatment-card">
-                            <div class="dz-card-media">
-                                <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=800&q=80"
-                                    alt="Beard Shaping Through Laser" class="dz-card-img" loading="lazy" />
-                            </div>
-                            <div class="dz-card-body">
-                                <div class="dz-card-main">
-                                    <h3 class="dz-card-title">Beard Shaping Through Laser</h3>
-                                    <p class="dz-card-text">
-                                        Permanent precision beard border contouring eliminating neck razor bumps,
-                                        folliculitis, and defining sharp cheek lines.
+                                        Loose, crepey neck skin firmed with focused ultrasound, radiofrequency tightening and collagen bio-stimulators for a smoother neck contour.
                                     </p>
                                 </div>
                                 <div class="dz-card-footer">
@@ -3033,6 +2853,8 @@
                         b.setAttribute('aria-pressed', on ? 'true' : 'false');
                         if (on && b.scrollIntoView) b.scrollIntoView({ block: 'nearest', inline: 'center' });
                     });
+                    var grid = document.getElementById('hubGrid');
+                    if (grid) grid.classList.toggle('cn-is-all', key === 'all');
                     var visibleCount = 0;
                     items.forEach(function (item) {
                         var catOk = (key === 'all' || item.cats.indexOf(key) !== -1);

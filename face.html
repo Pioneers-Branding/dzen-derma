@@ -523,7 +523,7 @@
         /* The shared arch rule sizes cards for a slider (fixed 300px); in the grid each
            card fills its column and stretches to the row height. Selector carries
            #face-concerns so it outranks the shared :is(#treatments …) rule. */
-        html body #face-concerns .fc-grid .dz-treatment-card {
+        html body :is(#face-concerns, #face-treatments) .fc-grid .dz-treatment-card {
             flex: 1 1 auto !important;
             width: 100% !important;
             max-width: none !important;
@@ -641,6 +641,28 @@
             html body #face-concerns .fc-grid .dz-treatment-card .dz-card-more-btn .btn-icon {
                 width: 10px !important;
                 height: 10px !important;
+            }
+        }
+
+        /* Phones, treatments grid: keep the arch card (one per row), compact image height */
+        @media (max-width: 767.98px) {
+            html body #face-treatments .fc-grid .dz-treatment-card {
+                max-width: none !important;
+                margin: 0;
+                border-radius: 170px 170px 18px 18px;
+            }
+
+            html body #face-treatments .fc-grid .dz-treatment-card .dz-card-media {
+                flex-basis: 190px !important;
+                height: 190px !important;
+            }
+
+            html body #face-treatments .fc-grid .dz-treatment-card .dz-card-img {
+                object-position: center 22%;
+            }
+
+            html body #face-treatments .fc-grid .dz-treatment-card .dz-card-body {
+                padding: 18px 18px 20px !important;
             }
         }
 
@@ -999,7 +1021,7 @@
 
 
         <!-- ═══════════════════════════════════════════════════════════
-             1. FACE CONCERNS — arch cards in a responsive grid: 4 / 3 / 1 per row (15 concerns)
+             1. FACE CONCERNS — arch cards in a responsive grid: 4 / 3 / 1 per row (21 concerns)
              ═══════════════════════════════════════════════════════════ -->
         <section class="dz-treatment-section" id="face-concerns" aria-labelledby="face-concerns-title">
             <div class="container">
@@ -1016,134 +1038,6 @@
 
                 <div class="row g-4 fc-grid">
                     <div class="col-12 col-md-4 col-xl-3 d-flex">
-                        <article class="dz-treatment-card" id="c-under-eye-darkness-bags-hollowness">
-                            <div class="dz-card-media">
-                                <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=800&q=80"
-                                    alt="Under Eye Darkness, Bags & Hollowness" class="dz-card-img" loading="lazy" />
-                            </div>
-                            <div class="dz-card-body">
-                                <div class="dz-card-main">
-                                    <h3 class="dz-card-title">Under Eye Darkness, Bags & Hollowness</h3>
-                                    <p class="dz-card-text">Micro-vascular pooling and periorbital fat pad attenuation
-                                        restored via targeted polynucleotides, tear trough micro-fillers, and collagen
-                                        bio-stimulators.</p>
-                                </div>
-                                <div class="dz-card-footer">
-                                    <a href="contact" class="dz-card-book-btn">
-                                        <span>Book Now</span>
-                                        <img src="nemonic1.png" class="btn-icon" alt="" />
-                                    </a>
-                                    <a href="under-eye-darkness.html" class="dz-card-more-btn">
-                                        <span>Read More</span>
-                                        <img src="nemonic1.png" class="btn-icon" alt="" />
-                                    </a>
-                                </div>
-                            </div>
-                        </article>
-                    </div>
-                    <div class="col-12 col-md-4 col-xl-3 d-flex">
-                        <article class="dz-treatment-card" id="c-laugh-lines-nasolabial-folds">
-                            <div class="dz-card-media">
-                                <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=800&q=80"
-                                    alt="Laugh Lines (Nasolabial Folds)" class="dz-card-img" loading="lazy" />
-                            </div>
-                            <div class="dz-card-body">
-                                <div class="dz-card-main">
-                                    <h3 class="dz-card-title">Laugh Lines (Nasolabial Folds)</h3>
-                                    <p class="dz-card-text">Midface structural descent softening with structural
-                                        hyaluronic acid vectoring and deep cheek apex volumetric restoration.</p>
-                                </div>
-                                <div class="dz-card-footer">
-                                    <a href="contact" class="dz-card-book-btn">
-                                        <span>Book Now</span>
-                                        <img src="nemonic1.png" class="btn-icon" alt="" />
-                                    </a>
-                                    <a href="#" class="dz-card-more-btn">
-                                        <span>Read More</span>
-                                        <img src="nemonic1.png" class="btn-icon" alt="" />
-                                    </a>
-                                </div>
-                            </div>
-                        </article>
-                    </div>
-                    <div class="col-12 col-md-4 col-xl-3 d-flex">
-                        <article class="dz-treatment-card" id="c-thin-lips">
-                            <div class="dz-card-media">
-                                <img src="https://images.unsplash.com/photo-1588516903720-8ceb67f9ef84?w=800&q=80"
-                                    alt="Thin Lips" class="dz-card-img" loading="lazy" />
-                            </div>
-                            <div class="dz-card-body">
-                                <div class="dz-card-main">
-                                    <h3 class="dz-card-title">Thin Lips</h3>
-                                    <p class="dz-card-text">Precision vermilion border definition and mucosal hydration
-                                        using micro-droplet viscoelastic hyaluronic acid for natural volume.</p>
-                                </div>
-                                <div class="dz-card-footer">
-                                    <a href="contact" class="dz-card-book-btn">
-                                        <span>Book Now</span>
-                                        <img src="nemonic1.png" class="btn-icon" alt="" />
-                                    </a>
-                                    <a href="thin-lip-augmentation.html" class="dz-card-more-btn">
-                                        <span>Read More</span>
-                                        <img src="nemonic1.png" class="btn-icon" alt="" />
-                                    </a>
-                                </div>
-                            </div>
-                        </article>
-                    </div>
-                    <div class="col-12 col-md-4 col-xl-3 d-flex">
-                        <article class="dz-treatment-card" id="c-neck-lines-tech-neck">
-                            <div class="dz-card-media">
-                                <img src="https://images.unsplash.com/photo-1515377905703-c4788e51af15?w=800&q=80"
-                                    alt="Neck Lines (Tech Neck)" class="dz-card-img" loading="lazy" />
-                            </div>
-                            <div class="dz-card-body">
-                                <div class="dz-card-main">
-                                    <h3 class="dz-card-title">Neck Lines (Tech Neck)</h3>
-                                    <p class="dz-card-text">Horizontal cervical band smoothing and skin tightening
-                                        combining micro-botox, superficial polynucleotide boosters, and skin
-                                        redensification.</p>
-                                </div>
-                                <div class="dz-card-footer">
-                                    <a href="contact" class="dz-card-book-btn">
-                                        <span>Book Now</span>
-                                        <img src="nemonic1.png" class="btn-icon" alt="" />
-                                    </a>
-                                    <a href="#" class="dz-card-more-btn">
-                                        <span>Read More</span>
-                                        <img src="nemonic1.png" class="btn-icon" alt="" />
-                                    </a>
-                                </div>
-                            </div>
-                        </article>
-                    </div>
-                    <div class="col-12 col-md-4 col-xl-3 d-flex">
-                        <article class="dz-treatment-card" id="c-uneven-dull-skin">
-                            <div class="dz-card-media">
-                                <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=800&q=80"
-                                    alt="Uneven & Dull Skin" class="dz-card-img" loading="lazy" />
-                            </div>
-                            <div class="dz-card-body">
-                                <div class="dz-card-main">
-                                    <h3 class="dz-card-title">Uneven & Dull Skin</h3>
-                                    <p class="dz-card-text">Cellular turnover enhancement and photic dullness renewal
-                                        through medical vortex-fusion, hyperbaric oxygen, and gentle chemical
-                                        resurfacing.</p>
-                                </div>
-                                <div class="dz-card-footer">
-                                    <a href="contact" class="dz-card-book-btn">
-                                        <span>Book Now</span>
-                                        <img src="nemonic1.png" class="btn-icon" alt="" />
-                                    </a>
-                                    <a href="uneven-skin-texture.html" class="dz-card-more-btn">
-                                        <span>Read More</span>
-                                        <img src="nemonic1.png" class="btn-icon" alt="" />
-                                    </a>
-                                </div>
-                            </div>
-                        </article>
-                    </div>
-                    <div class="col-12 col-md-4 col-xl-3 d-flex">
                         <article class="dz-treatment-card" id="c-acne-scars">
                             <div class="dz-card-media">
                                 <img src="https://images.unsplash.com/photo-1576426863848-c21f53c60b19?w=800&q=80"
@@ -1152,8 +1046,10 @@
                             <div class="dz-card-body">
                                 <div class="dz-card-main">
                                     <h3 class="dz-card-title">Acne Scars</h3>
-                                    <p class="dz-card-text">Subcision of fibrotic tethering and collagen remodeling via
-                                        fractional radiofrequency microneedling and non-ablative laser toning.</p>
+                                    <p class="dz-card-text">
+                                        Subcision of fibrotic tethering and collagen remodeling via fractional
+                                        radiofrequency microneedling and non-ablative laser toning.
+                                    </p>
                                 </div>
                                 <div class="dz-card-footer">
                                     <a href="contact" class="dz-card-book-btn">
@@ -1169,23 +1065,51 @@
                         </article>
                     </div>
                     <div class="col-12 col-md-4 col-xl-3 d-flex">
-                        <article class="dz-treatment-card" id="c-feature-correction">
+                        <article class="dz-treatment-card" id="c-pigmentation">
                             <div class="dz-card-media">
-                                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=800&q=80"
-                                    alt="Feature Correction" class="dz-card-img" loading="lazy" />
+                                <img src="https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?w=800&q=80"
+                                    alt="Pigmentation" class="dz-card-img" loading="lazy" />
                             </div>
                             <div class="dz-card-body">
                                 <div class="dz-card-main">
-                                    <h3 class="dz-card-title">Feature Correction</h3>
-                                    <p class="dz-card-text">Anatomical balance refinement through ultrasound-guided
-                                        volumetric micro-contouring and neuromuscular modulation.</p>
+                                    <h3 class="dz-card-title">Pigmentation</h3>
+                                    <p class="dz-card-text">
+                                        Melasma, freckles and sun-induced dark patches addressed through pigment-targeted lasers, medical peels and tyrosinase-regulating topical protocols.
+                                    </p>
                                 </div>
                                 <div class="dz-card-footer">
                                     <a href="contact" class="dz-card-book-btn">
                                         <span>Book Now</span>
                                         <img src="nemonic1.png" class="btn-icon" alt="" />
                                     </a>
-                                    <a href="#" class="dz-card-more-btn">
+                                    <a href="pigmentation.html" class="dz-card-more-btn">
+                                        <span>Read More</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </a>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                    <div class="col-12 col-md-4 col-xl-3 d-flex">
+                        <article class="dz-treatment-card" id="c-under-eye-darkness">
+                            <div class="dz-card-media">
+                                <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=800&q=80"
+                                    alt="Under Eye Darkness" class="dz-card-img" loading="lazy" />
+                            </div>
+                            <div class="dz-card-body">
+                                <div class="dz-card-main">
+                                    <h3 class="dz-card-title">Under Eye Darkness</h3>
+                                    <p class="dz-card-text">
+                                        Micro-vascular pooling and periorbital fat pad attenuation restored via targeted
+                                        polynucleotides, tear trough micro-fillers, and collagen bio-stimulators.
+                                    </p>
+                                </div>
+                                <div class="dz-card-footer">
+                                    <a href="contact" class="dz-card-book-btn">
+                                        <span>Book Now</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </a>
+                                    <a href="under-eye-darkness.html" class="dz-card-more-btn">
                                         <span>Read More</span>
                                         <img src="nemonic1.png" class="btn-icon" alt="" />
                                     </a>
@@ -1202,8 +1126,10 @@
                             <div class="dz-card-body">
                                 <div class="dz-card-main">
                                     <h3 class="dz-card-title">Double Chin</h3>
-                                    <p class="dz-card-text">Targeted submental adipocyte cytolysis and tissue retraction
-                                        utilizing deoxycholic micro-infusions combined with focal ultrasound.</p>
+                                    <p class="dz-card-text">
+                                        Targeted submental adipocyte cytolysis and tissue retraction utilizing
+                                        deoxycholic micro-infusions combined with focal ultrasound.
+                                    </p>
                                 </div>
                                 <div class="dz-card-footer">
                                     <a href="contact" class="dz-card-book-btn">
@@ -1219,16 +1145,44 @@
                         </article>
                     </div>
                     <div class="col-12 col-md-4 col-xl-3 d-flex">
-                        <article class="dz-treatment-card" id="c-facial-hair">
+                        <article class="dz-treatment-card" id="c-fine-lines-wrinkles">
                             <div class="dz-card-media">
-                                <img src="https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?w=800&q=80"
-                                    alt="Facial Hair" class="dz-card-img" loading="lazy" />
+                                <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=800&q=80"
+                                    alt="Fine Lines & Wrinkles" class="dz-card-img" loading="lazy" />
                             </div>
                             <div class="dz-card-body">
                                 <div class="dz-card-main">
-                                    <h3 class="dz-card-title">Facial Hair</h3>
-                                    <p class="dz-card-text">Medical diode laser photothermolysis destroying targeted
-                                        follicular papillae for permanently smooth, hair-free facial skin.</p>
+                                    <h3 class="dz-card-title">Fine Lines & Wrinkles</h3>
+                                    <p class="dz-card-text">
+                                        Multi-plane skin redensification through micro-botulinum smoothing and
+                                        non-crosslinked hyaluronic acid boosters.
+                                    </p>
+                                </div>
+                                <div class="dz-card-footer">
+                                    <a href="contact" class="dz-card-book-btn">
+                                        <span>Book Now</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </a>
+                                    <a href="fine-lines-and-wrinkles.html" class="dz-card-more-btn">
+                                        <span>Read More</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </a>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                    <div class="col-12 col-md-4 col-xl-3 d-flex">
+                        <article class="dz-treatment-card" id="c-unwanted-hair-growth">
+                            <div class="dz-card-media">
+                                <img src="https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?w=800&q=80"
+                                    alt="Unwanted Hair Growth" class="dz-card-img" loading="lazy" />
+                            </div>
+                            <div class="dz-card-body">
+                                <div class="dz-card-main">
+                                    <h3 class="dz-card-title">Unwanted Hair Growth</h3>
+                                    <p class="dz-card-text">
+                                        Medical diode laser hair reduction targeting the follicle for lastingly smooth skin across the face and body.
+                                    </p>
                                 </div>
                                 <div class="dz-card-footer">
                                     <a href="contact" class="dz-card-book-btn">
@@ -1244,23 +1198,25 @@
                         </article>
                     </div>
                     <div class="col-12 col-md-4 col-xl-3 d-flex">
-                        <article class="dz-treatment-card" id="c-freckles">
+                        <article class="dz-treatment-card" id="c-thin-lip-augmentation">
                             <div class="dz-card-media">
-                                <img src="https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?w=800&q=80"
-                                    alt="Freckles" class="dz-card-img" loading="lazy" />
+                                <img src="https://images.unsplash.com/photo-1588516903720-8ceb67f9ef84?w=800&q=80"
+                                    alt="Thin Lip Augmentation" class="dz-card-img" loading="lazy" />
                             </div>
                             <div class="dz-card-body">
                                 <div class="dz-card-main">
-                                    <h3 class="dz-card-title">Freckles</h3>
-                                    <p class="dz-card-text">Selective melanin fragmentation through targeted Q-switched
-                                        picosecond lasers and medically prescribed pigment inhibitors.</p>
+                                    <h3 class="dz-card-title">Thin Lip Augmentation</h3>
+                                    <p class="dz-card-text">
+                                        Precision vermilion border definition and mucosal hydration using micro-droplet
+                                        viscoelastic hyaluronic acid for natural volume.
+                                    </p>
                                 </div>
                                 <div class="dz-card-footer">
                                     <a href="contact" class="dz-card-book-btn">
                                         <span>Book Now</span>
                                         <img src="nemonic1.png" class="btn-icon" alt="" />
                                     </a>
-                                    <a href="#" class="dz-card-more-btn">
+                                    <a href="thin-lip-augmentation.html" class="dz-card-more-btn">
                                         <span>Read More</span>
                                         <img src="nemonic1.png" class="btn-icon" alt="" />
                                     </a>
@@ -1277,58 +1233,10 @@
                             <div class="dz-card-body">
                                 <div class="dz-card-main">
                                     <h3 class="dz-card-title">Dark Lips</h3>
-                                    <p class="dz-card-text">Lip redensification and gentle pigment clearance via
-                                        fractional gentle laser toning and glutathione antioxidant mesotherapy.</p>
-                                </div>
-                                <div class="dz-card-footer">
-                                    <a href="contact" class="dz-card-book-btn">
-                                        <span>Book Now</span>
-                                        <img src="nemonic1.png" class="btn-icon" alt="" />
-                                    </a>
-                                    <a href="#" class="dz-card-more-btn">
-                                        <span>Read More</span>
-                                        <img src="nemonic1.png" class="btn-icon" alt="" />
-                                    </a>
-                                </div>
-                            </div>
-                        </article>
-                    </div>
-                    <div class="col-12 col-md-4 col-xl-3 d-flex">
-                        <article class="dz-treatment-card" id="c-crows-feet">
-                            <div class="dz-card-media">
-                                <img src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=800&q=80"
-                                    alt="Crows Feet" class="dz-card-img" loading="lazy" />
-                            </div>
-                            <div class="dz-card-body">
-                                <div class="dz-card-main">
-                                    <h3 class="dz-card-title">Crows Feet</h3>
-                                    <p class="dz-card-text">Hyperkinetic orbicularis oculi relaxation with micro-dosed
-                                        botulinum neuromodulators to soften lateral periorbital creasing.</p>
-                                </div>
-                                <div class="dz-card-footer">
-                                    <a href="contact" class="dz-card-book-btn">
-                                        <span>Book Now</span>
-                                        <img src="nemonic1.png" class="btn-icon" alt="" />
-                                    </a>
-                                    <a href="#" class="dz-card-more-btn">
-                                        <span>Read More</span>
-                                        <img src="nemonic1.png" class="btn-icon" alt="" />
-                                    </a>
-                                </div>
-                            </div>
-                        </article>
-                    </div>
-                    <div class="col-12 col-md-4 col-xl-3 d-flex">
-                        <article class="dz-treatment-card" id="c-droopy-eye-lids">
-                            <div class="dz-card-media">
-                                <img src="https://images.unsplash.com/photo-1500917293891-ef795e70e1f6?w=800&q=80"
-                                    alt="Droopy Eye Lids" class="dz-card-img" loading="lazy" />
-                            </div>
-                            <div class="dz-card-body">
-                                <div class="dz-card-main">
-                                    <h3 class="dz-card-title">Droopy Eye Lids</h3>
-                                    <p class="dz-card-text">Non-surgical periorbital lifting combining high-intensity
-                                        focused ultrasound and micro-vector thread lifting along the temporal crest.</p>
+                                    <p class="dz-card-text">
+                                        Lip redensification and gentle pigment clearance via fractional gentle laser
+                                        toning and glutathione antioxidant mesotherapy.
+                                    </p>
                                 </div>
                                 <div class="dz-card-footer">
                                     <a href="contact" class="dz-card-book-btn">
@@ -1352,8 +1260,10 @@
                             <div class="dz-card-body">
                                 <div class="dz-card-main">
                                     <h3 class="dz-card-title">Bulky Face</h3>
-                                    <p class="dz-card-text">Lower facial slimming via targeted masseter motor endplate
-                                        modulation to contour the angular jawline and relieve bruxism.</p>
+                                    <p class="dz-card-text">
+                                        Lower facial slimming via targeted masseter motor endplate modulation to contour
+                                        the angular jawline and relieve bruxism.
+                                    </p>
                                 </div>
                                 <div class="dz-card-footer">
                                     <a href="contact" class="dz-card-book-btn">
@@ -1369,16 +1279,307 @@
                         </article>
                     </div>
                     <div class="col-12 col-md-4 col-xl-3 d-flex">
-                        <article class="dz-treatment-card" id="c-forehead-frown-lines">
+                        <article class="dz-treatment-card" id="c-uneven-tanned-skin">
                             <div class="dz-card-media">
-                                <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=800&q=80"
-                                    alt="Forehead & Frown Lines" class="dz-card-img" loading="lazy" />
+                                <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=800&q=80"
+                                    alt="Uneven / Tanned Skin" class="dz-card-img" loading="lazy" />
                             </div>
                             <div class="dz-card-body">
                                 <div class="dz-card-main">
-                                    <h3 class="dz-card-title">Forehead & Frown Lines</h3>
-                                    <p class="dz-card-text">Precision smoothing of dynamic glabella frown creases and
-                                        horizontal frontal rhytids while preserving natural facial expressions.</p>
+                                    <h3 class="dz-card-title">Uneven / Tanned Skin</h3>
+                                    <p class="dz-card-text">
+                                        Patchy tone and sun-induced tanning evened out through controlled exfoliation, pigment-regulating peels and laser toning.
+                                    </p>
+                                </div>
+                                <div class="dz-card-footer">
+                                    <a href="contact" class="dz-card-book-btn">
+                                        <span>Book Now</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </a>
+                                    <a href="uneven-skin-texture.html" class="dz-card-more-btn">
+                                        <span>Read More</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </a>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                    <div class="col-12 col-md-4 col-xl-3 d-flex">
+                        <article class="dz-treatment-card" id="c-dull-skin">
+                            <div class="dz-card-media">
+                                <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=800&q=80"
+                                    alt="Dull Skin" class="dz-card-img" loading="lazy" />
+                            </div>
+                            <div class="dz-card-body">
+                                <div class="dz-card-main">
+                                    <h3 class="dz-card-title">Dull Skin</h3>
+                                    <p class="dz-card-text">
+                                        Tired, lacklustre skin revived with deep hydration infusions, gentle resurfacing and antioxidant skin boosters that restore natural radiance.
+                                    </p>
+                                </div>
+                                <div class="dz-card-footer">
+                                    <a href="contact" class="dz-card-book-btn">
+                                        <span>Book Now</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </a>
+                                    <a href="#" class="dz-card-more-btn">
+                                        <span>Read More</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </a>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                    <div class="col-12 col-md-4 col-xl-3 d-flex">
+                        <article class="dz-treatment-card" id="c-burns-scars">
+                            <div class="dz-card-media">
+                                <img src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=800&q=80"
+                                    alt="Burns, Scars" class="dz-card-img" loading="lazy" />
+                            </div>
+                            <div class="dz-card-body">
+                                <div class="dz-card-main">
+                                    <h3 class="dz-card-title">Burns, Scars</h3>
+                                    <p class="dz-card-text">
+                                        Hypertrophic tissue softening and functional pliability restoration via steroid
+                                        micro-dosing and fractional laser remodeling.
+                                    </p>
+                                </div>
+                                <div class="dz-card-footer">
+                                    <a href="contact" class="dz-card-book-btn">
+                                        <span>Book Now</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </a>
+                                    <a href="#" class="dz-card-more-btn">
+                                        <span>Read More</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </a>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                    <div class="col-12 col-md-4 col-xl-3 d-flex">
+                        <article class="dz-treatment-card" id="c-enlarged-pores">
+                            <div class="dz-card-media">
+                                <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=800&q=80"
+                                    alt="Enlarged Pores" class="dz-card-img" loading="lazy" />
+                            </div>
+                            <div class="dz-card-body">
+                                <div class="dz-card-main">
+                                    <h3 class="dz-card-title">Enlarged Pores</h3>
+                                    <p class="dz-card-text">
+                                        Visible pore dilation refined through sebum regulation, fractional resurfacing and collagen-tightening micro-needling protocols.
+                                    </p>
+                                </div>
+                                <div class="dz-card-footer">
+                                    <a href="contact" class="dz-card-book-btn">
+                                        <span>Book Now</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </a>
+                                    <a href="#" class="dz-card-more-btn">
+                                        <span>Read More</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </a>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                    <div class="col-12 col-md-4 col-xl-3 d-flex">
+                        <article class="dz-treatment-card" id="c-un-defined-jawline">
+                            <div class="dz-card-media">
+                                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=800&q=80"
+                                    alt="Un-defined Jawline" class="dz-card-img" loading="lazy" />
+                            </div>
+                            <div class="dz-card-body">
+                                <div class="dz-card-main">
+                                    <h3 class="dz-card-title">Un-defined Jawline</h3>
+                                    <p class="dz-card-text">
+                                        Mandibular angle augmentation and pre-jowl sulcus contouring with
+                                        high-elasticity structural dermal fillers.
+                                    </p>
+                                </div>
+                                <div class="dz-card-footer">
+                                    <a href="contact" class="dz-card-book-btn">
+                                        <span>Book Now</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </a>
+                                    <a href="#" class="dz-card-more-btn">
+                                        <span>Read More</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </a>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                    <div class="col-12 col-md-4 col-xl-3 d-flex">
+                        <article class="dz-treatment-card" id="c-droopy-eye-lids">
+                            <div class="dz-card-media">
+                                <img src="https://images.unsplash.com/photo-1500917293891-ef795e70e1f6?w=800&q=80"
+                                    alt="Droopy Eye Lids" class="dz-card-img" loading="lazy" />
+                            </div>
+                            <div class="dz-card-body">
+                                <div class="dz-card-main">
+                                    <h3 class="dz-card-title">Droopy Eye Lids</h3>
+                                    <p class="dz-card-text">
+                                        Non-surgical periorbital lifting combining high-intensity focused ultrasound and
+                                        micro-vector thread lifting along the temporal crest.
+                                    </p>
+                                </div>
+                                <div class="dz-card-footer">
+                                    <a href="contact" class="dz-card-book-btn">
+                                        <span>Book Now</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </a>
+                                    <a href="#" class="dz-card-more-btn">
+                                        <span>Read More</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </a>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                    <div class="col-12 col-md-4 col-xl-3 d-flex">
+                        <article class="dz-treatment-card" id="c-laugh-lines-nasolabial-folds">
+                            <div class="dz-card-media">
+                                <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=800&q=80"
+                                    alt="Laugh Lines (Nasolabial Folds)" class="dz-card-img" loading="lazy" />
+                            </div>
+                            <div class="dz-card-body">
+                                <div class="dz-card-main">
+                                    <h3 class="dz-card-title">Laugh Lines (Nasolabial Folds)</h3>
+                                    <p class="dz-card-text">
+                                        Midface structural descent softening with structural hyaluronic acid vectoring
+                                        and deep cheek apex volumetric restoration.
+                                    </p>
+                                </div>
+                                <div class="dz-card-footer">
+                                    <a href="contact" class="dz-card-book-btn">
+                                        <span>Book Now</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </a>
+                                    <a href="#" class="dz-card-more-btn">
+                                        <span>Read More</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </a>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                    <div class="col-12 col-md-4 col-xl-3 d-flex">
+                        <article class="dz-treatment-card" id="c-chin-enhancement">
+                            <div class="dz-card-media">
+                                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=800&q=80"
+                                    alt="Chin Enhancement" class="dz-card-img" loading="lazy" />
+                            </div>
+                            <div class="dz-card-body">
+                                <div class="dz-card-main">
+                                    <h3 class="dz-card-title">Chin Enhancement</h3>
+                                    <p class="dz-card-text">
+                                        Non-surgical chin projection and profile balancing using structural hyaluronic acid fillers placed for natural facial proportion.
+                                    </p>
+                                </div>
+                                <div class="dz-card-footer">
+                                    <a href="contact" class="dz-card-book-btn">
+                                        <span>Book Now</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </a>
+                                    <a href="#" class="dz-card-more-btn">
+                                        <span>Read More</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </a>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                    <div class="col-12 col-md-4 col-xl-3 d-flex">
+                        <article class="dz-treatment-card" id="c-xanthelasma-cholesterol-deposits-around-eyes">
+                            <div class="dz-card-media">
+                                <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=800&q=80"
+                                    alt="Xanthelasma (Cholesterol Deposits Around Eyes)" class="dz-card-img" loading="lazy" />
+                            </div>
+                            <div class="dz-card-body">
+                                <div class="dz-card-main">
+                                    <h3 class="dz-card-title">Xanthelasma (Cholesterol Deposits Around Eyes)</h3>
+                                    <p class="dz-card-text">
+                                        Yellowish cholesterol deposits on the eyelids removed with precise radiofrequency or laser ablation, alongside lipid profile evaluation.
+                                    </p>
+                                </div>
+                                <div class="dz-card-footer">
+                                    <a href="contact" class="dz-card-book-btn">
+                                        <span>Book Now</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </a>
+                                    <a href="#" class="dz-card-more-btn">
+                                        <span>Read More</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </a>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                    <div class="col-12 col-md-4 col-xl-3 d-flex">
+                        <article class="dz-treatment-card" id="c-acne">
+                            <div class="dz-card-media">
+                                <img src="https://images.unsplash.com/photo-1576426863848-c21f53c60b19?w=800&q=80"
+                                    alt="Acne" class="dz-card-img" loading="lazy" />
+                            </div>
+                            <div class="dz-card-body">
+                                <div class="dz-card-main">
+                                    <h3 class="dz-card-title">Acne</h3>
+                                    <p class="dz-card-text">
+                                        Active breakouts, blackheads and hormonal flare-ups managed with dermatologist-prescribed medication, medical peels and light-based therapies.
+                                    </p>
+                                </div>
+                                <div class="dz-card-footer">
+                                    <a href="contact" class="dz-card-book-btn">
+                                        <span>Book Now</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </a>
+                                    <a href="#" class="dz-card-more-btn">
+                                        <span>Read More</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </a>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                    <div class="col-12 col-md-4 col-xl-3 d-flex">
+                        <article class="dz-treatment-card" id="c-non-surgical-nose-definition">
+                            <div class="dz-card-media">
+                                <img src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=800&q=80"
+                                    alt="Non-Surgical Nose Definition" class="dz-card-img" loading="lazy" />
+                            </div>
+                            <div class="dz-card-body">
+                                <div class="dz-card-main">
+                                    <h3 class="dz-card-title">Non-Surgical Nose Definition</h3>
+                                    <p class="dz-card-text">
+                                        Nasal bridge and tip refinement with precisely placed dermal fillers that improve contour and symmetry without surgery.
+                                    </p>
+                                </div>
+                                <div class="dz-card-footer">
+                                    <a href="contact" class="dz-card-book-btn">
+                                        <span>Book Now</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </a>
+                                    <a href="#" class="dz-card-more-btn">
+                                        <span>Read More</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </a>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                    <div class="col-12 col-md-4 col-xl-3 d-flex">
+                        <article class="dz-treatment-card" id="c-brow-lift">
+                            <div class="dz-card-media">
+                                <img src="https://images.unsplash.com/photo-1500917293891-ef795e70e1f6?w=800&q=80"
+                                    alt="Brow Lift" class="dz-card-img" loading="lazy" />
+                            </div>
+                            <div class="dz-card-body">
+                                <div class="dz-card-main">
+                                    <h3 class="dz-card-title">Brow Lift</h3>
+                                    <p class="dz-card-text">
+                                        Subtle elevation of heavy or descended brows using neuromodulators, threads and energy-based tightening for a more open eye area.
+                                    </p>
                                 </div>
                                 <div class="dz-card-footer">
                                     <a href="contact" class="dz-card-book-btn">
@@ -1413,325 +1614,871 @@
                             class="scribble">Type</span></h2>
                 </div>
 
-                <div class="fc-bucket" id="type-injectables">
+                <div class="fc-bucket" id="type-injectables-contouring">
                     <div class="fc-bucket__head">
-                        <h3 class="fc-bucket__title">Injectables</h3>
+                        <h3 class="fc-bucket__title">Injectables &amp; Contouring</h3>
                         <span class="fc-bucket__line" aria-hidden="true"></span>
-                        <span class="fc-bucket__count">3 treatments</span>
+                        <span class="fc-bucket__count">9 treatments</span>
                     </div>
-                    <div class="dz-carousel-track-wrapper">
-                        <div class="dz-carousel-track" role="region" aria-label="Injectables face treatments">
-                            <article class="dz-treatment-card" id="t-mesotherapy">
-                                <div class="dz-card-media">
-                                    <img src="https://images.unsplash.com/photo-1598256989800-fe5f95da9787?w=800&q=80"
-                                        alt="Facial Mesotherapy" class="dz-card-img" loading="lazy" />
+                    <div class="row g-4 fc-grid" role="region" aria-label="Injectables and Contouring face treatments">
+                        <div class="col-12 col-md-4 col-xl-3 d-flex">
+                        <article class="dz-treatment-card">
+                            <div class="dz-card-media">
+                                <img src="images/home/Volume-Loss.webp"
+                                    alt="Dermal Fillers" class="dz-card-img" loading="lazy" />
+                            </div>
+                            <div class="dz-card-body">
+                                <div class="dz-card-main">
+                                    <h3 class="dz-card-title">Dermal Fillers</h3>
+                                    <p class="dz-card-text">
+                                        Hyaluronic acid volume restoration for cheeks, jawline, lips, and nasolabial contours tailored to maintain natural facial proportions.
+                                    </p>
                                 </div>
-                                <div class="dz-card-body">
-                                    <div class="dz-card-main">
-                                        <h3 class="dz-card-title">Mesotherapy</h3>
-                                        <p class="dz-card-text">Precision micro-papular delivery of non-crosslinked
-                                            hyaluronic acid, co-enzymes, minerals, and amino acids straight into the
-                                            active mesoderm to reverse dullness and loss of elasticity.</p>
-                                    </div>
-                                    <div class="dz-card-footer">
-                                        <a href="contact" class="dz-card-book-btn">
-                                            <span>Book Now</span>
-                                            <img src="nemonic1.png" class="btn-icon" alt="" />
-                                        </a>
-                                        <a href="#" class="dz-card-more-btn">
-                                            <span>Read More</span>
-                                            <img src="nemonic1.png" class="btn-icon" alt="" />
-                                        </a>
-                                    </div>
+                                <div class="dz-card-footer">
+                                    <a href="contact" class="dz-card-book-btn">
+                                        <span>Book Now</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </a>
+                                    <a href="#" class="dz-card-more-btn">
+                                        <span>Read More</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </a>
                                 </div>
-                            </article>
-                            <article class="dz-treatment-card" id="t-mesolipolysis-double-chin-buccal">
-                                <div class="dz-card-media">
-                                    <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=800&q=80"
-                                        alt="Facial Mesolipolysis" class="dz-card-img" loading="lazy" />
+                            </div>
+                        </article>
+                        </div>
+                        <div class="col-12 col-md-4 col-xl-3 d-flex">
+                        <article class="dz-treatment-card">
+                            <div class="dz-card-media">
+                                <img src="images/botox/benefit-of-botox.webp"
+                                    alt="Botox" class="dz-card-img" loading="lazy" />
+                            </div>
+                            <div class="dz-card-body">
+                                <div class="dz-card-main">
+                                    <h3 class="dz-card-title">Botox</h3>
+                                    <p class="dz-card-text">
+                                        Precision neuromodulator micro-dosing that softens dynamic frown lines, forehead creases, and crow&rsquo;s feet while keeping natural expression intact.
+                                    </p>
                                 </div>
-                                <div class="dz-card-body">
-                                    <div class="dz-card-main">
-                                        <h3 class="dz-card-title">Mesolipolysis (Double Chin &amp; Buccal)</h3>
-                                        <p class="dz-card-text">Targeted injectable deoxycholic bile salts permanently
-                                            dissolve stubborn localized submental adipocytes and lower cheek buccal
-                                            fullness, sharply sculpting mandibular lines.</p>
-                                    </div>
-                                    <div class="dz-card-footer">
-                                        <a href="contact" class="dz-card-book-btn">
-                                            <span>Book Now</span>
-                                            <img src="nemonic1.png" class="btn-icon" alt="" />
-                                        </a>
-                                        <a href="#" class="dz-card-more-btn">
-                                            <span>Read More</span>
-                                            <img src="nemonic1.png" class="btn-icon" alt="" />
-                                        </a>
-                                    </div>
+                                <div class="dz-card-footer">
+                                    <a href="contact" class="dz-card-book-btn">
+                                        <span>Book Now</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </a>
+                                    <a href="botox.html" class="dz-card-more-btn">
+                                        <span>Read More</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </a>
                                 </div>
-                            </article>
-                            <article class="dz-treatment-card" id="t-jawline-enhancement">
-                                <div class="dz-card-media">
-                                    <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=800&q=80"
-                                        alt="Jawline Enhancement" class="dz-card-img" loading="lazy" />
+                            </div>
+                        </article>
+                        </div>
+                        <div class="col-12 col-md-4 col-xl-3 d-flex">
+                        <article class="dz-treatment-card">
+                            <div class="dz-card-media">
+                                <img src="images/sagging-skin/Thread-Lifts.webp"
+                                    alt="Thread Lift" class="dz-card-img" loading="lazy" />
+                            </div>
+                            <div class="dz-card-body">
+                                <div class="dz-card-main">
+                                    <h3 class="dz-card-title">Thread Lift</h3>
+                                    <p class="dz-card-text">
+                                        Dissolvable PDO structural suspension threads delivering immediate mechanical lift to sagging jowls and cheeks alongside gradual collagen synthesis.
+                                    </p>
                                 </div>
-                                <div class="dz-card-body">
-                                    <div class="dz-card-main">
-                                        <h3 class="dz-card-title">Jawline Enhancement</h3>
-                                        <p class="dz-card-text">Artful anatomical augmentation using high-modulus
-                                            hyaluronic volumizers to sharpen the mandibular border, eliminate pre-jowl
-                                            indentations, and elongate neck symmetry.</p>
-                                    </div>
-                                    <div class="dz-card-footer">
-                                        <a href="contact" class="dz-card-book-btn">
-                                            <span>Book Now</span>
-                                            <img src="nemonic1.png" class="btn-icon" alt="" />
-                                        </a>
-                                        <a href="#" class="dz-card-more-btn">
-                                            <span>Read More</span>
-                                            <img src="nemonic1.png" class="btn-icon" alt="" />
-                                        </a>
-                                    </div>
+                                <div class="dz-card-footer">
+                                    <a href="contact" class="dz-card-book-btn">
+                                        <span>Book Now</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </a>
+                                    <a href="#" class="dz-card-more-btn">
+                                        <span>Read More</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </a>
                                 </div>
-                            </article>
+                            </div>
+                        </article>
+                        </div>
+                        <div class="col-12 col-md-4 col-xl-3 d-flex">
+                        <article class="dz-treatment-card">
+                            <div class="dz-card-media">
+                                <img src="images/sagging-skin/Skin-Boosters.webp"
+                                    alt="Skin Boosters" class="dz-card-img" loading="lazy" />
+                            </div>
+                            <div class="dz-card-body">
+                                <div class="dz-card-main">
+                                    <h3 class="dz-card-title">Skin Boosters</h3>
+                                    <p class="dz-card-text">
+                                        Micro-droplet intradermal hydration infusions formulated to replenish skin elasticity, smooth fine cr&ecirc;pey texture, and impart an even dewiness.
+                                    </p>
+                                </div>
+                                <div class="dz-card-footer">
+                                    <a href="contact" class="dz-card-book-btn">
+                                        <span>Book Now</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </a>
+                                    <a href="#" class="dz-card-more-btn">
+                                        <span>Read More</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </a>
+                                </div>
+                            </div>
+                        </article>
+                        </div>
+                        <div class="col-12 col-md-4 col-xl-3 d-flex">
+                        <article class="dz-treatment-card">
+                            <div class="dz-card-media">
+                                <img src="images/under-eye-darkness/Tear-Trough-restoration.webp"
+                                    alt="Lumieyes" class="dz-card-img" loading="lazy" />
+                            </div>
+                            <div class="dz-card-body">
+                                <div class="dz-card-main">
+                                    <h3 class="dz-card-title">Lumieyes</h3>
+                                    <p class="dz-card-text">
+                                        Polynucleotide tissue-regenerating treatment designed specifically for delicate under-eye skin to brighten dark circles and reduce tear-trough hollowness.
+                                    </p>
+                                </div>
+                                <div class="dz-card-footer">
+                                    <a href="contact" class="dz-card-book-btn">
+                                        <span>Book Now</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </a>
+                                    <a href="#" class="dz-card-more-btn">
+                                        <span>Read More</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </a>
+                                </div>
+                            </div>
+                        </article>
+                        </div>
+                        <div class="col-12 col-md-4 col-xl-3 d-flex">
+                        <article class="dz-treatment-card">
+                            <div class="dz-card-media">
+                                <img src="images/under-eye-darkness/Eyecon-Protocol.webp"
+                                    alt="Eyecon" class="dz-card-img" loading="lazy" />
+                            </div>
+                            <div class="dz-card-body">
+                                <div class="dz-card-main">
+                                    <h3 class="dz-card-title">Eyecon</h3>
+                                    <p class="dz-card-text">
+                                        Combined periorbital protocol uniting gentle chemical resurfacing and micro-needled brightening actives to correct under-eye pigmentation and laxity.
+                                    </p>
+                                </div>
+                                <div class="dz-card-footer">
+                                    <a href="contact" class="dz-card-book-btn">
+                                        <span>Book Now</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </a>
+                                    <a href="#" class="dz-card-more-btn">
+                                        <span>Read More</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </a>
+                                </div>
+                            </div>
+                        </article>
+                        </div>
+                        <div class="col-12 col-md-4 col-xl-3 d-flex">
+                        <article class="dz-treatment-card">
+                            <div class="dz-card-media">
+                                <img src="images/home/Korean-Skin.webp"
+                                    alt="NCTF (French)" class="dz-card-img" loading="lazy" />
+                            </div>
+                            <div class="dz-card-body">
+                                <div class="dz-card-main">
+                                    <h3 class="dz-card-title">NCTF (French)</h3>
+                                    <p class="dz-card-text">
+                                        French polyrevitalising cocktail of hyaluronic acid and 50+ micronutrients engineered to restore cellular density, brightness, and supple hydration.
+                                    </p>
+                                </div>
+                                <div class="dz-card-footer">
+                                    <a href="contact" class="dz-card-book-btn">
+                                        <span>Book Now</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </a>
+                                    <a href="#" class="dz-card-more-btn">
+                                        <span>Read More</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </a>
+                                </div>
+                            </div>
+                        </article>
+                        </div>
+                        <div class="col-12 col-md-4 col-xl-3 d-flex">
+                        <article class="dz-treatment-card">
+                            <div class="dz-card-media">
+                                <img src="images/sagging-skin/Collagen-Biostimulators.webp"
+                                    alt="Collagen Biostimulators" class="dz-card-img" loading="lazy" />
+                            </div>
+                            <div class="dz-card-body">
+                                <div class="dz-card-main">
+                                    <h3 class="dz-card-title">Collagen Biostimulators</h3>
+                                    <p class="dz-card-text">
+                                        Injectable regenerative scaffolds that activate fibroblasts to rebuild your skin&rsquo;s own endogenous collagen network for firmer, natural long-term support.
+                                    </p>
+                                </div>
+                                <div class="dz-card-footer">
+                                    <a href="contact" class="dz-card-book-btn">
+                                        <span>Book Now</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </a>
+                                    <a href="#" class="dz-card-more-btn">
+                                        <span>Read More</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </a>
+                                </div>
+                            </div>
+                        </article>
+                        </div>
+                        <div class="col-12 col-md-4 col-xl-3 d-flex">
+                        <article class="dz-treatment-card">
+                            <div class="dz-card-media">
+                                <img src="images/double-chin/Fat-Dissolving-Injections.webp"
+                                    alt="Mesolipo Fat reduction (Double chin reduction and Cheek buckle Fat)" class="dz-card-img" loading="lazy" />
+                            </div>
+                            <div class="dz-card-body">
+                                <div class="dz-card-main">
+                                    <h3 class="dz-card-title">Mesolipo Fat reduction (Double chin reduction &amp; Cheek buckle Fat)</h3>
+                                    <p class="dz-card-text">
+                                        Targeted injectable lipolytic therapy formulated to dissolve stubborn localised fat pockets beneath the chin and along the lower cheek buccal contour.
+                                    </p>
+                                </div>
+                                <div class="dz-card-footer">
+                                    <a href="contact" class="dz-card-book-btn">
+                                        <span>Book Now</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </a>
+                                    <a href="#" class="dz-card-more-btn">
+                                        <span>Read More</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </a>
+                                </div>
+                            </div>
+                        </article>
                         </div>
                     </div>
                 </div>
-                <div class="fc-bucket" id="type-energy-based">
+                <div class="fc-bucket" id="type-laser-energy-based">
                     <div class="fc-bucket__head">
-                        <h3 class="fc-bucket__title">Energy-Based</h3>
+                        <h3 class="fc-bucket__title">Laser &amp; Energy Based</h3>
                         <span class="fc-bucket__line" aria-hidden="true"></span>
-                        <span class="fc-bucket__count">4 treatments</span>
+                        <span class="fc-bucket__count">9 treatments</span>
                     </div>
-                    <div class="dz-carousel-track-wrapper">
-                        <div class="dz-carousel-track" role="region" aria-label="Energy-Based face treatments">
-                            <article class="dz-treatment-card" id="t-lhr-face">
-                                <div class="dz-card-media">
-                                    <img src="https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?w=800&q=80"
-                                        alt="Laser Hair Reduction Face" class="dz-card-img" loading="lazy" />
+                    <div class="row g-4 fc-grid" role="region" aria-label="Laser and Energy Based face treatments">
+                        <div class="col-12 col-md-4 col-xl-3 d-flex">
+                        <article class="dz-treatment-card">
+                            <div class="dz-card-media">
+                                <img src="images/lhr-machine-angle.webp"
+                                    alt="Laser Hair Reduction" class="dz-card-img" loading="lazy" />
+                            </div>
+                            <div class="dz-card-body">
+                                <div class="dz-card-main">
+                                    <h3 class="dz-card-title">Laser Hair Reduction</h3>
+                                    <p class="dz-card-text">
+                                        Medical-grade diode laser hair reduction with sapphire contact cooling calibrated safely for facial areas on Indian skin tones.
+                                    </p>
                                 </div>
-                                <div class="dz-card-body">
-                                    <div class="dz-card-main">
-                                        <h3 class="dz-card-title">LHR (Face)</h3>
-                                        <p class="dz-card-text">Medical triple-wavelength laser targeting melanin within
-                                            hair bulb structures across upper lip, chin, sideburns, and jawline with
-                                            integrated sub-zero skin contact cooling.</p>
-                                    </div>
-                                    <div class="dz-card-footer">
-                                        <a href="contact" class="dz-card-book-btn">
-                                            <span>Book Now</span>
-                                            <img src="nemonic1.png" class="btn-icon" alt="" />
-                                        </a>
-                                        <a href="laser-hair-removal.html" class="dz-card-more-btn">
-                                            <span>Read More</span>
-                                            <img src="nemonic1.png" class="btn-icon" alt="" />
-                                        </a>
-                                    </div>
+                                <div class="dz-card-footer">
+                                    <a href="contact" class="dz-card-book-btn">
+                                        <span>Book Now</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </a>
+                                    <a href="laser-hair-removal.html" class="dz-card-more-btn">
+                                        <span>Read More</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </a>
                                 </div>
-                            </article>
-                            <article class="dz-treatment-card" id="t-hifu">
-                                <div class="dz-card-media">
-                                    <img src="https://images.unsplash.com/photo-1519699047748-de8e457a634e?w=800&q=80"
-                                        alt="HIFU Face Lift" class="dz-card-img" loading="lazy" />
+                            </div>
+                        </article>
+                        </div>
+                        <div class="col-12 col-md-4 col-xl-3 d-flex">
+                        <article class="dz-treatment-card">
+                            <div class="dz-card-media">
+                                <img src="images/acne-scars/RF-Microneedling.webp"
+                                    alt="RF Microneedling (Metamorph)" class="dz-card-img" loading="lazy" />
+                            </div>
+                            <div class="dz-card-body">
+                                <div class="dz-card-main">
+                                    <h3 class="dz-card-title">RF Microneedling (Metamorph)</h3>
+                                    <p class="dz-card-text">
+                                        Gold-tipped insulated micro-needles delivering controlled radiofrequency energy into the dermis to remodel acne scars, enlarged pores, and lax skin.
+                                    </p>
                                 </div>
-                                <div class="dz-card-body">
-                                    <div class="dz-card-main">
-                                        <h3 class="dz-card-title">HIFU</h3>
-                                        <p class="dz-card-text">Non-invasive focused ultrasound delivers thermal
-                                            coagulation points directly into the deep SMAS layer (the surgical facelift
-                                            plane) to stimulate profound tissue retraction.</p>
-                                    </div>
-                                    <div class="dz-card-footer">
-                                        <a href="contact" class="dz-card-book-btn">
-                                            <span>Book Now</span>
-                                            <img src="nemonic1.png" class="btn-icon" alt="" />
-                                        </a>
-                                        <a href="#" class="dz-card-more-btn">
-                                            <span>Read More</span>
-                                            <img src="nemonic1.png" class="btn-icon" alt="" />
-                                        </a>
-                                    </div>
+                                <div class="dz-card-footer">
+                                    <a href="contact" class="dz-card-book-btn">
+                                        <span>Book Now</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </a>
+                                    <a href="#" class="dz-card-more-btn">
+                                        <span>Read More</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </a>
                                 </div>
-                            </article>
-                            <article class="dz-treatment-card" id="t-mnrf">
-                                <div class="dz-card-media">
-                                    <img src="https://images.unsplash.com/photo-1515377905703-c4788e51af15?w=800&q=80"
-                                        alt="MNRF Treatment" class="dz-card-img" loading="lazy" />
+                            </div>
+                        </article>
+                        </div>
+                        <div class="col-12 col-md-4 col-xl-3 d-flex">
+                        <article class="dz-treatment-card">
+                            <div class="dz-card-media">
+                                <img src="images/pigmentation/Skin-Resurfacing-Laser.webp"
+                                    alt="Skin Resurfacing Laser (RegenX)" class="dz-card-img" loading="lazy" />
+                            </div>
+                            <div class="dz-card-body">
+                                <div class="dz-card-main">
+                                    <h3 class="dz-card-title">Skin Resurfacing Laser (RegenX)</h3>
+                                    <p class="dz-card-text">
+                                        Fractional resurfacing technology creating controlled micro-thermal zones to smooth pitted scars, fine wrinkles, and uneven surface texture.
+                                    </p>
                                 </div>
-                                <div class="dz-card-body">
-                                    <div class="dz-card-main">
-                                        <h3 class="dz-card-title">MNRF</h3>
-                                        <p class="dz-card-text">Insulated gold micro-pins transmit targeted fractional
-                                            radiofrequency heat into dermic matrices, shrinking pores and smoothing deep
-                                            acne scars with minimal surface downtime.</p>
-                                    </div>
-                                    <div class="dz-card-footer">
-                                        <a href="contact" class="dz-card-book-btn">
-                                            <span>Book Now</span>
-                                            <img src="nemonic1.png" class="btn-icon" alt="" />
-                                        </a>
-                                        <a href="#" class="dz-card-more-btn">
-                                            <span>Read More</span>
-                                            <img src="nemonic1.png" class="btn-icon" alt="" />
-                                        </a>
-                                    </div>
+                                <div class="dz-card-footer">
+                                    <a href="contact" class="dz-card-book-btn">
+                                        <span>Book Now</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </a>
+                                    <a href="#" class="dz-card-more-btn">
+                                        <span>Read More</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </a>
                                 </div>
-                            </article>
-                            <article class="dz-treatment-card" id="t-non-invasive-face-lift">
-                                <div class="dz-card-media">
-                                    <img src="https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?w=800&q=80"
-                                        alt="Non-Invasive Face Lift" class="dz-card-img" loading="lazy" />
+                            </div>
+                        </article>
+                        </div>
+                        <div class="col-12 col-md-4 col-xl-3 d-flex">
+                        <article class="dz-treatment-card">
+                            <div class="dz-card-media">
+                                <img src="images/pigmentation/Advanced-Pigment-Laser.webp"
+                                    alt="Advanced Pigment Laser (Nanosecond technology)" class="dz-card-img" loading="lazy" />
+                            </div>
+                            <div class="dz-card-body">
+                                <div class="dz-card-main">
+                                    <h3 class="dz-card-title">Advanced Pigment Laser (Nanosecond technology)</h3>
+                                    <p class="dz-card-text">
+                                        High-precision nanosecond laser pulses shattering deep dermal melanin clusters, sun spots, freckles, and stubborn melasma with minimal heat spread.
+                                    </p>
                                 </div>
-                                <div class="dz-card-body">
-                                    <div class="dz-card-main">
-                                        <h3 class="dz-card-title">Non-Invasive Face Lift</h3>
-                                        <p class="dz-card-text">A proprietary multi-vector protocol uniting ultrasound
-                                            energy, focused RF tissue contraction, and bio-stimulatory collagen meshwork
-                                            to elevate descended cheeks and jowls.</p>
-                                    </div>
-                                    <div class="dz-card-footer">
-                                        <a href="contact" class="dz-card-book-btn">
-                                            <span>Book Now</span>
-                                            <img src="nemonic1.png" class="btn-icon" alt="" />
-                                        </a>
-                                        <a href="#" class="dz-card-more-btn">
-                                            <span>Read More</span>
-                                            <img src="nemonic1.png" class="btn-icon" alt="" />
-                                        </a>
-                                    </div>
+                                <div class="dz-card-footer">
+                                    <a href="contact" class="dz-card-book-btn">
+                                        <span>Book Now</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </a>
+                                    <a href="#" class="dz-card-more-btn">
+                                        <span>Read More</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </a>
                                 </div>
-                            </article>
+                            </div>
+                        </article>
+                        </div>
+                        <div class="col-12 col-md-4 col-xl-3 d-flex">
+                        <article class="dz-treatment-card">
+                            <div class="dz-card-media">
+                                <img src="images/acne-scars/Uneven-Skin-Texture.webp"
+                                    alt="Carbon Laser" class="dz-card-img" loading="lazy" />
+                            </div>
+                            <div class="dz-card-body">
+                                <div class="dz-card-main">
+                                    <h3 class="dz-card-title">Carbon Laser</h3>
+                                    <p class="dz-card-text">
+                                        Laser-activated medical carbon peel that deeply exfoliates clogged pores, balances excess sebum, and leaves facial skin noticeably clearer.
+                                    </p>
+                                </div>
+                                <div class="dz-card-footer">
+                                    <a href="contact" class="dz-card-book-btn">
+                                        <span>Book Now</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </a>
+                                    <a href="#" class="dz-card-more-btn">
+                                        <span>Read More</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </a>
+                                </div>
+                            </div>
+                        </article>
+                        </div>
+                        <div class="col-12 col-md-4 col-xl-3 d-flex">
+                        <article class="dz-treatment-card">
+                            <div class="dz-card-media">
+                                <img src="images/double-chin/Endo-Laser.webp"
+                                    alt="Endo-Laser" class="dz-card-img" loading="lazy" />
+                            </div>
+                            <div class="dz-card-body">
+                                <div class="dz-card-main">
+                                    <h3 class="dz-card-title">Endo-Laser</h3>
+                                    <p class="dz-card-text">
+                                        Minimally invasive subdermal laser fibre protocol that tightens deep fibrous septae and sculpts lax skin along the jawline and lower face.
+                                    </p>
+                                </div>
+                                <div class="dz-card-footer">
+                                    <a href="contact" class="dz-card-book-btn">
+                                        <span>Book Now</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </a>
+                                    <a href="#" class="dz-card-more-btn">
+                                        <span>Read More</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </a>
+                                </div>
+                            </div>
+                        </article>
+                        </div>
+                        <div class="col-12 col-md-4 col-xl-3 d-flex">
+                        <article class="dz-treatment-card">
+                            <div class="dz-card-media">
+                                <img src="images/double-chin/RF-Skin-Firming.webp"
+                                    alt="RF cautery" class="dz-card-img" loading="lazy" />
+                            </div>
+                            <div class="dz-card-body">
+                                <div class="dz-card-main">
+                                    <h3 class="dz-card-title">RF cautery</h3>
+                                    <p class="dz-card-text">
+                                        Clinical radiofrequency micro-cautery for clean, bloodless removal of benign skin tags, seborrheic keratoses, DPN lesions, and small warts.
+                                    </p>
+                                </div>
+                                <div class="dz-card-footer">
+                                    <a href="contact" class="dz-card-book-btn">
+                                        <span>Book Now</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </a>
+                                    <a href="#" class="dz-card-more-btn">
+                                        <span>Read More</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </a>
+                                </div>
+                            </div>
+                        </article>
+                        </div>
+                        <div class="col-12 col-md-4 col-xl-3 d-flex">
+                        <article class="dz-treatment-card">
+                            <div class="dz-card-media">
+                                <img src="images/pigmentation/uneven-skin-tone.webp"
+                                    alt="Laser Toning" class="dz-card-img" loading="lazy" />
+                            </div>
+                            <div class="dz-card-body">
+                                <div class="dz-card-main">
+                                    <h3 class="dz-card-title">Laser Toning</h3>
+                                    <p class="dz-card-text">
+                                        Zero-downtime Q-switched toning passes that gently break down diffuse tanning, dullness, and uneven tone while boosting dermal luminosity.
+                                    </p>
+                                </div>
+                                <div class="dz-card-footer">
+                                    <a href="contact" class="dz-card-book-btn">
+                                        <span>Book Now</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </a>
+                                    <a href="#" class="dz-card-more-btn">
+                                        <span>Read More</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </a>
+                                </div>
+                            </div>
+                        </article>
+                        </div>
+                        <div class="col-12 col-md-4 col-xl-3 d-flex">
+                        <article class="dz-treatment-card">
+                            <div class="dz-card-media">
+                                <img src="images/sagging-skin/RIFU.webp"
+                                    alt="RIFU (HIFU + RF)" class="dz-card-img" loading="lazy" />
+                            </div>
+                            <div class="dz-card-body">
+                                <div class="dz-card-main">
+                                    <h3 class="dz-card-title">RIFU (HIFU + RF)</h3>
+                                    <p class="dz-card-text">
+                                        Dual-modality lifting uniting High-Intensity Focused Ultrasound for deep SMAS tightening with superficial RF to contour and firm lax facial skin.
+                                    </p>
+                                </div>
+                                <div class="dz-card-footer">
+                                    <a href="contact" class="dz-card-book-btn">
+                                        <span>Book Now</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </a>
+                                    <a href="#" class="dz-card-more-btn">
+                                        <span>Read More</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </a>
+                                </div>
+                            </div>
+                        </article>
                         </div>
                     </div>
                 </div>
-                <div class="fc-bucket" id="type-facials-peels-resurfacing">
+                <div class="fc-bucket" id="type-peels-facials">
                     <div class="fc-bucket__head">
-                        <h3 class="fc-bucket__title">Facials, Peels &amp; Resurfacing</h3>
+                        <h3 class="fc-bucket__title">Peels &amp; Facials</h3>
+                        <span class="fc-bucket__line" aria-hidden="true"></span>
+                        <span class="fc-bucket__count">9 treatments</span>
+                    </div>
+                    <div class="row g-4 fc-grid" role="region" aria-label="Peels and Facials face treatments">
+                        <div class="col-12 col-md-4 col-xl-3 d-flex">
+                        <article class="dz-treatment-card">
+                            <div class="dz-card-media">
+                                <img src="images/pigmentation/Illumine-Skin-Infusion.webp"
+                                    alt="Illumé Skin Infusion (Aquagold)" class="dz-card-img" loading="lazy" />
+                            </div>
+                            <div class="dz-card-body">
+                                <div class="dz-card-main">
+                                    <h3 class="dz-card-title">Illum&eacute; Skin Infusion (Aquagold)</h3>
+                                    <p class="dz-card-text">
+                                        24K gold-plated micro-channel stamping that delivers bespoke cocktails of hyaluronic acid, peptides, and brighteners for refined poreless radiance.
+                                    </p>
+                                </div>
+                                <div class="dz-card-footer">
+                                    <a href="contact" class="dz-card-book-btn">
+                                        <span>Book Now</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </a>
+                                    <a href="#" class="dz-card-more-btn">
+                                        <span>Read More</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </a>
+                                </div>
+                            </div>
+                        </article>
+                        </div>
+                        <div class="col-12 col-md-4 col-xl-3 d-flex">
+                        <article class="dz-treatment-card">
+                            <div class="dz-card-media">
+                                <img src="images/home/Dull-Skin.webp"
+                                    alt="Oxy-Facial" class="dz-card-img" loading="lazy" />
+                            </div>
+                            <div class="dz-card-body">
+                                <div class="dz-card-main">
+                                    <h3 class="dz-card-title">Oxy-Facial</h3>
+                                    <p class="dz-card-text">
+                                        Pressurised hyperbaric oxygen and antioxidant serum infusion that revives fatigued skin cells, calms redness, and creates event-ready freshness.
+                                    </p>
+                                </div>
+                                <div class="dz-card-footer">
+                                    <a href="contact" class="dz-card-book-btn">
+                                        <span>Book Now</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </a>
+                                    <a href="#" class="dz-card-more-btn">
+                                        <span>Read More</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </a>
+                                </div>
+                            </div>
+                        </article>
+                        </div>
+                        <div class="col-12 col-md-4 col-xl-3 d-flex">
+                        <article class="dz-treatment-card">
+                            <div class="dz-card-media">
+                                <img src="images/pigmentation/chemical-peel.webp"
+                                    alt="Chemical Peels" class="dz-card-img" loading="lazy" />
+                            </div>
+                            <div class="dz-card-body">
+                                <div class="dz-card-main">
+                                    <h3 class="dz-card-title">Chemical Peels</h3>
+                                    <p class="dz-card-text">
+                                        Dermatologist-curated alpha and beta hydroxy medical peels that accelerate cellular turnover to clear pigmentation, acne marks, and dullness.
+                                    </p>
+                                </div>
+                                <div class="dz-card-footer">
+                                    <a href="contact" class="dz-card-book-btn">
+                                        <span>Book Now</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </a>
+                                    <a href="#" class="dz-card-more-btn">
+                                        <span>Read More</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </a>
+                                </div>
+                            </div>
+                        </article>
+                        </div>
+                        <div class="col-12 col-md-4 col-xl-3 d-flex">
+                        <article class="dz-treatment-card">
+                            <div class="dz-card-media">
+                                <img src="images/pigmentation/Medical-Grade-Skin-Brightening.webp"
+                                    alt="Zo Obagi Facial" class="dz-card-img" loading="lazy" />
+                            </div>
+                            <div class="dz-card-body">
+                                <div class="dz-card-main">
+                                    <h3 class="dz-card-title">Zo Obagi Facial</h3>
+                                    <p class="dz-card-text">
+                                        Clinical ZO Skin Health stimulator protocol designed to refine texture, calm barrier inflammation, and restore vibrant, resilient skin tone.
+                                    </p>
+                                </div>
+                                <div class="dz-card-footer">
+                                    <a href="contact" class="dz-card-book-btn">
+                                        <span>Book Now</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </a>
+                                    <a href="#" class="dz-card-more-btn">
+                                        <span>Read More</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </a>
+                                </div>
+                            </div>
+                        </article>
+                        </div>
+                        <div class="col-12 col-md-4 col-xl-3 d-flex">
+                        <article class="dz-treatment-card">
+                            <div class="dz-card-media">
+                                <img src="images/home/Skin-Re-Surface1.webp"
+                                    alt="Hydrafacial" class="dz-card-img" loading="lazy" />
+                            </div>
+                            <div class="dz-card-body">
+                                <div class="dz-card-main">
+                                    <h3 class="dz-card-title">Hydrafacial</h3>
+                                    <p class="dz-card-text">
+                                        Three-step patented Vortex-Fusion clinical facial pairing gentle lymphatic exfoliation, painless extraction, and intense antioxidant hydration.
+                                    </p>
+                                </div>
+                                <div class="dz-card-footer">
+                                    <a href="contact" class="dz-card-book-btn">
+                                        <span>Book Now</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </a>
+                                    <a href="hydrafacial-new.html" class="dz-card-more-btn">
+                                        <span>Read More</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </a>
+                                </div>
+                            </div>
+                        </article>
+                        </div>
+                        <div class="col-12 col-md-4 col-xl-3 d-flex">
+                        <article class="dz-treatment-card">
+                            <div class="dz-card-media">
+                                <img src="images/pigmentation/Tanned-Skin.webp"
+                                    alt="Photofacial" class="dz-card-img" loading="lazy" />
+                            </div>
+                            <div class="dz-card-body">
+                                <div class="dz-card-main">
+                                    <h3 class="dz-card-title">Photofacial</h3>
+                                    <p class="dz-card-text">
+                                        Light-based IPL and dermal rejuvenation facial that targets diffuse redness, sun damage, and blotchy pigmentation while refreshing overall clarity.
+                                    </p>
+                                </div>
+                                <div class="dz-card-footer">
+                                    <a href="contact" class="dz-card-book-btn">
+                                        <span>Book Now</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </a>
+                                    <a href="#" class="dz-card-more-btn">
+                                        <span>Read More</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </a>
+                                </div>
+                            </div>
+                        </article>
+                        </div>
+                        <div class="col-12 col-md-4 col-xl-3 d-flex">
+                        <article class="dz-treatment-card">
+                            <div class="dz-card-media">
+                                <img src="images/pigmentation/Medi-facials.webp"
+                                    alt="Medifacials" class="dz-card-img" loading="lazy" />
+                            </div>
+                            <div class="dz-card-body">
+                                <div class="dz-card-main">
+                                    <h3 class="dz-card-title">Medifacials</h3>
+                                    <p class="dz-card-text">
+                                        Doctor-designed corrective facials combining medical exfoliants, targeted serums, and LED phototherapy tailored to your skin&rsquo;s biology.
+                                    </p>
+                                </div>
+                                <div class="dz-card-footer">
+                                    <a href="contact" class="dz-card-book-btn">
+                                        <span>Book Now</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </a>
+                                    <a href="#" class="dz-card-more-btn">
+                                        <span>Read More</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </a>
+                                </div>
+                            </div>
+                        </article>
+                        </div>
+                        <div class="col-12 col-md-4 col-xl-3 d-flex">
+                        <article class="dz-treatment-card">
+                            <div class="dz-card-media">
+                                <img src="images/home/Aesthetics.webp"
+                                    alt="Glow Facial" class="dz-card-img" loading="lazy" />
+                            </div>
+                            <div class="dz-card-body">
+                                <div class="dz-card-main">
+                                    <h3 class="dz-card-title">Glow Facial</h3>
+                                    <p class="dz-card-text">
+                                        Restorative brightening treatment layering enzymatic resurfacing and hydrating peptides to impart instant, camera-ready luminosity with zero downtime.
+                                    </p>
+                                </div>
+                                <div class="dz-card-footer">
+                                    <a href="contact" class="dz-card-book-btn">
+                                        <span>Book Now</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </a>
+                                    <a href="#" class="dz-card-more-btn">
+                                        <span>Read More</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </a>
+                                </div>
+                            </div>
+                        </article>
+                        </div>
+                        <div class="col-12 col-md-4 col-xl-3 d-flex">
+                        <article class="dz-treatment-card">
+                            <div class="dz-card-media">
+                                <img src="images/home/Uneven-Texture.webp"
+                                    alt="Dermablading" class="dz-card-img" loading="lazy" />
+                            </div>
+                            <div class="dz-card-body">
+                                <div class="dz-card-main">
+                                    <h3 class="dz-card-title">Dermablading</h3>
+                                    <p class="dz-card-text">
+                                        Precision surgical-grade exfoliation removing accumulated dead stratum corneum cells and fine vellus hair for glass-smooth texture and deeper serum absorption.
+                                    </p>
+                                </div>
+                                <div class="dz-card-footer">
+                                    <a href="contact" class="dz-card-book-btn">
+                                        <span>Book Now</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </a>
+                                    <a href="#" class="dz-card-more-btn">
+                                        <span>Read More</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </a>
+                                </div>
+                            </div>
+                        </article>
+                        </div>
+                    </div>
+                </div>
+                <div class="fc-bucket" id="type-regenerative">
+                    <div class="fc-bucket__head">
+                        <h3 class="fc-bucket__title">Regenerative Treatments</h3>
                         <span class="fc-bucket__line" aria-hidden="true"></span>
                         <span class="fc-bucket__count">5 treatments</span>
                     </div>
-                    <div class="dz-carousel-track-wrapper">
-                        <div class="dz-carousel-track" role="region"
-                            aria-label="Facials, Peels & Resurfacing face treatments">
-                            <article class="dz-treatment-card" id="t-hydrafacial">
-                                <div class="dz-card-media">
-                                    <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=800&q=80"
-                                        alt="Hydrafacial Treatment at D'Zen Derma" class="dz-card-img" loading="lazy" />
+                    <div class="row g-4 fc-grid" role="region" aria-label="Regenerative face treatments">
+                        <div class="col-12 col-md-4 col-xl-3 d-flex">
+                        <article class="dz-treatment-card">
+                            <div class="dz-card-media">
+                                <img src="images/under-eye-darkness/PRP.webp"
+                                    alt="Regenerative Mesotherapy (PRP/GFC/Exosomes)" class="dz-card-img" loading="lazy" />
+                            </div>
+                            <div class="dz-card-body">
+                                <div class="dz-card-main">
+                                    <h3 class="dz-card-title">Regenerative Mesotherapy (PRP/GFC/Exosomes)</h3>
+                                    <p class="dz-card-text">
+                                        Cellular skin infusion pairing autologous growth factors or purified exosomes to accelerate tissue repair, fade scarring, and renew dermal quality.
+                                    </p>
                                 </div>
-                                <div class="dz-card-body">
-                                    <div class="dz-card-main">
-                                        <h3 class="dz-card-title">Hydrafacial</h3>
-                                        <p class="dz-card-text">Patented 3-step vortex-fusion technology that painlessly
-                                            suctions follicular impurities while saturating dermal layers with potent
-                                            antioxidants, peptides, and hyaluronic acid.</p>
-                                    </div>
-                                    <div class="dz-card-footer">
-                                        <a href="contact" class="dz-card-book-btn">
-                                            <span>Book Now</span>
-                                            <img src="nemonic1.png" class="btn-icon" alt="" />
-                                        </a>
-                                        <a href="hydrafacial-new.html" class="dz-card-more-btn">
-                                            <span>Read More</span>
-                                            <img src="nemonic1.png" class="btn-icon" alt="" />
-                                        </a>
-                                    </div>
+                                <div class="dz-card-footer">
+                                    <a href="contact" class="dz-card-book-btn">
+                                        <span>Book Now</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </a>
+                                    <a href="#" class="dz-card-more-btn">
+                                        <span>Read More</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </a>
                                 </div>
-                            </article>
-                            <article class="dz-treatment-card" id="t-oxy-facial">
-                                <div class="dz-card-media">
-                                    <img src="https://images.unsplash.com/photo-1594744803329-e58b31de8bf5?q=80&w=800&auto=format&fit=crop"
-                                        alt="Medical Oxy-Facial" class="dz-card-img" loading="lazy" />
+                            </div>
+                        </article>
+                        </div>
+                        <div class="col-12 col-md-4 col-xl-3 d-flex">
+                        <article class="dz-treatment-card">
+                            <div class="dz-card-media">
+                                <img src="images/pigmentation/BioRevive.webp"
+                                    alt="Biorevive" class="dz-card-img" loading="lazy" />
+                            </div>
+                            <div class="dz-card-body">
+                                <div class="dz-card-main">
+                                    <h3 class="dz-card-title">Biorevive</h3>
+                                    <p class="dz-card-text">
+                                        Biorevitalising dermal treatment engineered to awaken sluggish cellular turnover, strengthen compromised skin barriers, and boost radiance.
+                                    </p>
                                 </div>
-                                <div class="dz-card-body">
-                                    <div class="dz-card-main">
-                                        <h3 class="dz-card-title">Oxy-Facial</h3>
-                                        <p class="dz-card-text">Pressurized hyperbaric medical oxygen propels vital
-                                            peptides and botanical bio-serums deep into hypoxic dermal tissue, instantly
-                                            plumping dehydrated cells with luminous clarity.</p>
-                                    </div>
-                                    <div class="dz-card-footer">
-                                        <a href="contact" class="dz-card-book-btn">
-                                            <span>Book Now</span>
-                                            <img src="nemonic1.png" class="btn-icon" alt="" />
-                                        </a>
-                                        <a href="#" class="dz-card-more-btn">
-                                            <span>Read More</span>
-                                            <img src="nemonic1.png" class="btn-icon" alt="" />
-                                        </a>
-                                    </div>
+                                <div class="dz-card-footer">
+                                    <a href="contact" class="dz-card-book-btn">
+                                        <span>Book Now</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </a>
+                                    <a href="#" class="dz-card-more-btn">
+                                        <span>Read More</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </a>
                                 </div>
-                            </article>
-                            <article class="dz-treatment-card" id="t-medipeels-medifacials">
-                                <div class="dz-card-media">
-                                    <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=800&q=80"
-                                        alt="Clinical Medipeels and Medifacials" class="dz-card-img" loading="lazy" />
+                            </div>
+                        </article>
+                        </div>
+                        <div class="col-12 col-md-4 col-xl-3 d-flex">
+                        <article class="dz-treatment-card">
+                            <div class="dz-card-media">
+                                <img src="images/home/Skin-Longevity.webp"
+                                    alt="PDRN Skin renewal" class="dz-card-img" loading="lazy" />
+                            </div>
+                            <div class="dz-card-body">
+                                <div class="dz-card-main">
+                                    <h3 class="dz-card-title">PDRN Skin renewal</h3>
+                                    <p class="dz-card-text">
+                                        Polynucleotide DNA-fragment therapy that promotes deep cellular repair, calms chronic inflammation, and restores bounce to damaged or ageing skin.
+                                    </p>
                                 </div>
-                                <div class="dz-card-body">
-                                    <div class="dz-card-main">
-                                        <h3 class="dz-card-title">Medipeels / Medifacials</h3>
-                                        <p class="dz-card-text">Physician-calibrated biological acid formulations
-                                            tailored to break up persistent melanin clusters, regulate active acne
-                                            flare-ups, and accelerate cellular turnover.</p>
-                                    </div>
-                                    <div class="dz-card-footer">
-                                        <a href="contact" class="dz-card-book-btn">
-                                            <span>Book Now</span>
-                                            <img src="nemonic1.png" class="btn-icon" alt="" />
-                                        </a>
-                                        <a href="#" class="dz-card-more-btn">
-                                            <span>Read More</span>
-                                            <img src="nemonic1.png" class="btn-icon" alt="" />
-                                        </a>
-                                    </div>
+                                <div class="dz-card-footer">
+                                    <a href="contact" class="dz-card-book-btn">
+                                        <span>Book Now</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </a>
+                                    <a href="#" class="dz-card-more-btn">
+                                        <span>Read More</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </a>
                                 </div>
-                            </article>
-                            <article class="dz-treatment-card" id="t-microneedling">
-                                <div class="dz-card-media">
-                                    <img src="https://images.unsplash.com/photo-1576426863848-c21f53c60b19?w=800&q=80"
-                                        alt="Precision Microneedling" class="dz-card-img" loading="lazy" />
+                            </div>
+                        </article>
+                        </div>
+                        <div class="col-12 col-md-4 col-xl-3 d-flex">
+                        <article class="dz-treatment-card">
+                            <div class="dz-card-media">
+                                <img src="images/pigmentation/Advanced-Depigmentation-Peels.webp"
+                                    alt="Cosmelan Treatment" class="dz-card-img" loading="lazy" />
+                            </div>
+                            <div class="dz-card-body">
+                                <div class="dz-card-main">
+                                    <h3 class="dz-card-title">Cosmelan Treatment</h3>
+                                    <p class="dz-card-text">
+                                        Gold-standard medical depigmentation programme that interrupts excess melanin synthesis to clear recalcitrant melasma and stubborn hyperpigmentation.
+                                    </p>
                                 </div>
-                                <div class="dz-card-body">
-                                    <div class="dz-card-main">
-                                        <h3 class="dz-card-title">Microneedling</h3>
-                                        <p class="dz-card-text">Controlled vertical micro-perforations initiating
-                                            neocollagenesis and elastin remodeling, visibly tightening pores, smoothing
-                                            atrophic scars, and rebuilding epidermal resilience.</p>
-                                    </div>
-                                    <div class="dz-card-footer">
-                                        <a href="contact" class="dz-card-book-btn">
-                                            <span>Book Now</span>
-                                            <img src="nemonic1.png" class="btn-icon" alt="" />
-                                        </a>
-                                        <a href="#" class="dz-card-more-btn">
-                                            <span>Read More</span>
-                                            <img src="nemonic1.png" class="btn-icon" alt="" />
-                                        </a>
-                                    </div>
+                                <div class="dz-card-footer">
+                                    <a href="contact" class="dz-card-book-btn">
+                                        <span>Book Now</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </a>
+                                    <a href="#" class="dz-card-more-btn">
+                                        <span>Read More</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </a>
                                 </div>
-                            </article>
-                            <article class="dz-treatment-card" id="t-dermablading">
-                                <div class="dz-card-media">
-                                    <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=800&q=80"
-                                        alt="Medical Dermablading" class="dz-card-img" loading="lazy" />
+                            </div>
+                        </article>
+                        </div>
+                        <div class="col-12 col-md-4 col-xl-3 d-flex">
+                        <article class="dz-treatment-card">
+                            <div class="dz-card-media">
+                                <img src="images/pigmentation/Microneedling-with-Regenerative.webp"
+                                    alt="Microneedling (Dermapen)" class="dz-card-img" loading="lazy" />
+                            </div>
+                            <div class="dz-card-body">
+                                <div class="dz-card-main">
+                                    <h3 class="dz-card-title">Microneedling (Dermapen)</h3>
+                                    <p class="dz-card-text">
+                                        Motorised medical collagen induction therapy creating micro-channels to remodel acne scarring, refine pore size, and firm uneven skin texture.
+                                    </p>
                                 </div>
-                                <div class="dz-card-body">
-                                    <div class="dz-card-main">
-                                        <h3 class="dz-card-title">Dermablading</h3>
-                                        <p class="dz-card-text">A specialized surgical instrument removes accumulated
-                                            dead stratum corneum cells and peach fuzz (vellus hair), allowing skincare
-                                            formulations to penetrate 60% deeper.</p>
-                                    </div>
-                                    <div class="dz-card-footer">
-                                        <a href="contact" class="dz-card-book-btn">
-                                            <span>Book Now</span>
-                                            <img src="nemonic1.png" class="btn-icon" alt="" />
-                                        </a>
-                                        <a href="#" class="dz-card-more-btn">
-                                            <span>Read More</span>
-                                            <img src="nemonic1.png" class="btn-icon" alt="" />
-                                        </a>
-                                    </div>
+                                <div class="dz-card-footer">
+                                    <a href="contact" class="dz-card-book-btn">
+                                        <span>Book Now</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </a>
+                                    <a href="#" class="dz-card-more-btn">
+                                        <span>Read More</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </a>
                                 </div>
-                            </article>
+                            </div>
+                        </article>
                         </div>
                     </div>
                 </div>
