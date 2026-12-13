@@ -5573,10 +5573,18 @@
                     }
                 });
 
-                // Deep links: treatments.html#cat-hair, #cat-signature, or legacy #cat-anti-ageing
+                // Deep links: treatments.html#cat-hair, #cat-signature, legacy #cat-anti-ageing, or ?search=...
+                var searchParam = (typeof URLSearchParams === 'function')
+                    ? (new URLSearchParams(location.search).get('search') || '').trim()
+                    : '';
                 var hash = (location.hash || '').replace('#', '');
                 if (hash === 'cat-anti-ageing') hash = 'cat-aging';
                 if (hash && HEAD[hash]) applyFilter(hash, false);
+                if (searchParam && searchInput) {
+                    searchInput.value = searchParam;
+                    if (searchClear) searchClear.hidden = false;
+                    applyFilter(currentFilter, false);
+                }
 
                 window.addEventListener('scroll', onScroll, { passive: true });
                 window.addEventListener('resize', onScroll);

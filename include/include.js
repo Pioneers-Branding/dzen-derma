@@ -39,7 +39,66 @@
                     <li role="none"><a href="#" role="menuitem">Rahul Bhandari</a></li>
                 </ul>
             </li>
-            <li><a href="#">Aesthetics</a></li>
+            <li class="pnav__item--has-drop pnav__item--has-mega">
+                <a href="#" class="pnav__drop-toggle" aria-haspopup="true" aria-expanded="false">
+                    Aesthetics
+                    <svg class="pnav__caret" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.7"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M2.5 4.5L6 8l3.5-3.5" />
+                    </svg>
+                </a>
+                <div class="pnav__mega" role="region" aria-label="Aesthetics Menu">
+                    <div class="pnav__mega-grid">
+                        <!-- Column 1: By Concern -->
+                        <div class="pnav__mega-col">
+                            <span class="pnav__mega-eyebrow">EXPLORE</span>
+                            <h4 class="pnav__mega-title">By Concern</h4>
+                            <ul class="pnav__mega-list">
+                                <li><a href="acne-scars.html">Acne Scars</a></li>
+                                <li><a href="pigmentation.html">Pigmentation</a></li>
+                                <li><a href="under-eye-darkness.html">Under Eye Darkness</a></li>
+                                <li><a href="fine-lines-and-wrinkles.html">Fine Lines &amp; Wrinkles</a></li>
+                                <li><a href="sagging-skin.html">Sagging Skin</a></li>
+                                <li><a href="double-chin.html">Double Chin</a></li>
+                                <li><a href="bulky-face.html">Bulky Face</a></li>
+                                <li><a href="thin-lip-augmentation.html">Thin Lip Augmentation</a></li>
+                                <li><a href="uneven-skin-texture.html">Uneven Skin Texture</a></li>
+                            </ul>
+                            <a href="concerns.html" class="pnav__mega-all">View All Concerns <span>→</span></a>
+                        </div>
+
+                        <!-- Column 2: By Area -->
+                        <div class="pnav__mega-col">
+                            <span class="pnav__mega-eyebrow">EXPLORE</span>
+                            <h4 class="pnav__mega-title">By Area</h4>
+                            <ul class="pnav__mega-list pnav__mega-list--area">
+                                <li><a href="face.html">Face <span>→</span></a></li>
+                                <li><a href="body.html">Body <span>→</span></a></li>
+                                <li><a href="concerns.html#cat-hair">Hair <span>→</span></a></li>
+                                <li><a href="concerns.html#cat-ageing">Ageing &amp; Longevity <span>→</span></a></li>
+                            </ul>
+                        </div>
+
+                        <!-- Column 3: By Treatment -->
+                        <div class="pnav__mega-col">
+                            <span class="pnav__mega-eyebrow">EXPLORE</span>
+                            <h4 class="pnav__mega-title">By Treatment</h4>
+                            <ul class="pnav__mega-list">
+                                <li><a href="botox.html">Botox</a></li>
+                                <li><a href="treatments.html?search=Dermal%20Fillers">Dermal Fillers</a></li>
+                                <li><a href="treatments.html?search=Skin%20Boosters">Skin Boosters</a></li>
+                                <li><a href="hydrafacial-new.html">Hydrafacial</a></li>
+                                <li><a href="laser-hair-removal.html">Laser Hair Reduction</a></li>
+                                <li><a href="treatments.html?search=RF%20Microneedling">RF Microneedling (Metamorph)</a></li>
+                                <li><a href="treatments.html?search=RIFU">RIFU (HIFU + RF)</a></li>
+                                <li><a href="treatments.html?search=Chemical%20Peels">Chemical Peels</a></li>
+                                <li><a href="treatments.html?search=Regenerative%20Mesotherapy">Regenerative Mesotherapy</a></li>
+                            </ul>
+                            <a href="treatments.html" class="pnav__mega-all">View All Treatments <span>→</span></a>
+                        </div>
+                    </div>
+                </div>
+            </li>
             <li><a href="#">Functional</a></li>
         </ul>
     </div>
@@ -124,10 +183,10 @@
             </button>
             <p class="pnav-drawer__panel-title">Aesthetics</p>
             <ul class="pnav-drawer__list">
+                <li><a href="#">Explore by Concern <span>→</span></a></li>
                 <li><a href="#" class="pnav-drawer__step" data-step="area" aria-haspopup="true" aria-expanded="false"
                         aria-controls="pnav-panel-area">Explore by Area <span>→</span></a></li>
                 <li><a href="#">Explore by Treatment <span>→</span></a></li>
-                <li><a href="#">Explore by Concern <span>→</span></a></li>
             </ul>
         </div>
 
@@ -585,18 +644,22 @@
         window.addEventListener('scroll', onScroll, { passive: true });
         onScroll();
 
-        // Desktop top-bar dropdown toggle (hover + click/keyboard friendly)
+        // Desktop top-bar dropdown toggle (hover + grace timer + click/keyboard friendly)
         function closeDesktopDrops() {
             nav.querySelectorAll('.pnav__item--has-drop').forEach(function (item) {
+                if (item._hoverTimer) {
+                    clearTimeout(item._hoverTimer);
+                    item._hoverTimer = null;
+                }
                 item.classList.remove('is-open');
                 const t = item.querySelector('.pnav__drop-toggle');
                 if (t) t.setAttribute('aria-expanded', 'false');
             });
         }
         nav.querySelectorAll('.pnav__drop-toggle').forEach(function (toggle) {
+            const parent = toggle.closest('.pnav__item--has-drop');
             toggle.addEventListener('click', function (e) {
                 e.preventDefault();
-                const parent = toggle.closest('.pnav__item--has-drop');
                 const willOpen = !parent.classList.contains('is-open');
                 closeDesktopDrops();
                 if (willOpen) {
@@ -604,6 +667,30 @@
                     toggle.setAttribute('aria-expanded', 'true');
                 }
             });
+            if (parent) {
+                parent.addEventListener('mouseenter', function () {
+                    if (parent._hoverTimer) {
+                        clearTimeout(parent._hoverTimer);
+                        parent._hoverTimer = null;
+                    }
+                    nav.querySelectorAll('.pnav__item--has-drop.is-open').forEach(function (item) {
+                        if (item !== parent) {
+                            item.classList.remove('is-open');
+                            const t = item.querySelector('.pnav__drop-toggle');
+                            if (t) t.setAttribute('aria-expanded', 'false');
+                        }
+                    });
+                    parent.classList.add('is-open');
+                    toggle.setAttribute('aria-expanded', 'true');
+                });
+                parent.addEventListener('mouseleave', function () {
+                    if (parent._hoverTimer) clearTimeout(parent._hoverTimer);
+                    parent._hoverTimer = setTimeout(function () {
+                        parent.classList.remove('is-open');
+                        toggle.setAttribute('aria-expanded', 'false');
+                    }, 220);
+                });
+            }
         });
         document.addEventListener('click', function (e) {
             if (!nav.contains(e.target)) closeDesktopDrops();
