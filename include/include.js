@@ -24,7 +24,21 @@
             <img src="nemonic1.png" class="btn-icon" alt="icon" />
         </a>
         <ul class="pnav__links pnav__links--left" aria-label="Left navigation">
-            <li><a href="#">Who We are</a></li>
+            <li class="pnav__item--has-drop">
+                <a href="#" class="pnav__drop-toggle" aria-haspopup="true" aria-expanded="false">
+                    Who We are
+                    <svg class="pnav__caret" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.7"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M2.5 4.5L6 8l3.5-3.5" />
+                    </svg>
+                </a>
+                <ul class="pnav__dropdown" role="menu" aria-label="Who We are">
+                    <li role="none"><a href="#" role="menuitem">Brand Story &amp; Core Values</a></li>
+                    <li role="none"><a href="#" role="menuitem">About Clinic</a></li>
+                    <li role="none"><a href="#" role="menuitem">Dr. Aarushi Passi</a></li>
+                    <li role="none"><a href="#" role="menuitem">Rahul Bhandari</a></li>
+                </ul>
+            </li>
             <li><a href="#">Aesthetics</a></li>
             <li><a href="#">Functional</a></li>
         </ul>
@@ -70,7 +84,8 @@
     <div class="pnav-drawer__panels">
         <!-- Level 1 -->
         <ul class="pnav-drawer__list pnav-drawer__panel pnav-drawer__panel--root" data-panel="root">
-            <li class="pnav-drawer__item--mobile-only"><a href="#">D'Zen Story <span>→</span></a></li>
+            <li class="pnav-drawer__item--mobile-only"><a href="#" class="pnav-drawer__step" data-step="who" aria-haspopup="true"
+                    aria-expanded="false" aria-controls="pnav-panel-who">Who We are <span>→</span></a></li>
             <li class="pnav-drawer__item--mobile-only"><a href="#" class="pnav-drawer__step" data-step="aesthetics" aria-haspopup="true"
                     aria-expanded="false" aria-controls="pnav-panel-aesthetics">Aesthetics <span>→</span></a></li>
             <li class="pnav-drawer__item--mobile-only"><a href="#">Functional Medicine <span>→</span></a></li>
@@ -85,6 +100,21 @@
             <li><a href="#">Journal <span>→</span></a></li>
             <li class="pnav-drawer__item--mobile-only"><a href="#">Contact us <span>→</span></a></li>
         </ul>
+
+        <!-- Level 2: Who We are (step menu) -->
+        <div class="pnav-drawer__panel pnav-drawer__panel--sub" data-panel="who" data-parent="root" id="pnav-panel-who"
+            aria-hidden="true">
+            <button type="button" class="pnav-drawer__back" data-back>
+                <span aria-hidden="true">←</span> Back
+            </button>
+            <p class="pnav-drawer__panel-title">Who We are</p>
+            <ul class="pnav-drawer__list">
+                <li><a href="#">Brand Story &amp; Core Values <span>→</span></a></li>
+                <li><a href="#">About Clinic <span>→</span></a></li>
+                <li><a href="#">Dr. Aarushi Passi <span>→</span></a></li>
+                <li><a href="#">Rahul Bhandari <span>→</span></a></li>
+            </ul>
+        </div>
 
         <!-- Level 2: Aesthetics (step menu) -->
         <div class="pnav-drawer__panel pnav-drawer__panel--sub" data-panel="aesthetics" data-parent="root" id="pnav-panel-aesthetics"
@@ -554,6 +584,33 @@
 
         window.addEventListener('scroll', onScroll, { passive: true });
         onScroll();
+
+        // Desktop top-bar dropdown toggle (hover + click/keyboard friendly)
+        function closeDesktopDrops() {
+            nav.querySelectorAll('.pnav__item--has-drop').forEach(function (item) {
+                item.classList.remove('is-open');
+                const t = item.querySelector('.pnav__drop-toggle');
+                if (t) t.setAttribute('aria-expanded', 'false');
+            });
+        }
+        nav.querySelectorAll('.pnav__drop-toggle').forEach(function (toggle) {
+            toggle.addEventListener('click', function (e) {
+                e.preventDefault();
+                const parent = toggle.closest('.pnav__item--has-drop');
+                const willOpen = !parent.classList.contains('is-open');
+                closeDesktopDrops();
+                if (willOpen) {
+                    parent.classList.add('is-open');
+                    toggle.setAttribute('aria-expanded', 'true');
+                }
+            });
+        });
+        document.addEventListener('click', function (e) {
+            if (!nav.contains(e.target)) closeDesktopDrops();
+        });
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') closeDesktopDrops();
+        });
 
         // Highlight active page link in the drawer
         const currentFile = window.location.pathname.split('/').pop() || 'index.html';
