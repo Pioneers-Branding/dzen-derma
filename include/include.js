@@ -17,12 +17,17 @@
     // Fallback embedded markup for offline or direct file:/// access where CORS blocks fetch
     const EMBEDDED_HEADER = `<!-- ═══════ Floating Pill Navbar v3 ═══════ -->
 <nav id="pill-nav" class="pnav" aria-label="Main navigation">
-    <!-- Left: Book Now -->
+    <!-- Left: Book Now + Left Nav Links -->
     <div class="pnav__left">
         <a href="../newthree.html#book" class="pnav__cta">
             Book
             <img src="nemonic1.png" class="btn-icon" alt="icon" />
         </a>
+        <ul class="pnav__links pnav__links--left" aria-label="Left navigation">
+            <li><a href="#">Who We are</a></li>
+            <li><a href="#">Aesthetics</a></li>
+            <li><a href="#">Functional</a></li>
+        </ul>
     </div>
 
     <!-- Center: logo -->
@@ -30,8 +35,13 @@
         <img src="photos/logo1.png" alt="D'Zen Derma" />
     </a>
 
-    <!-- Right: hamburger -->
+    <!-- Right: Right Nav Links + hamburger -->
     <div class="pnav__right">
+        <ul class="pnav__links pnav__links--right" aria-label="Right navigation">
+            <li><a href="#">Wellness</a></li>
+            <li><a href="#">Regenerative</a></li>
+            <li><a href="#">Results Gallery</a></li>
+        </ul>
         <button class="pnav__burger" id="pnav-burger" aria-label="Open menu">
             <span></span><span></span><span></span>
         </button>
@@ -60,18 +70,20 @@
     <div class="pnav-drawer__panels">
         <!-- Level 1 -->
         <ul class="pnav-drawer__list pnav-drawer__panel pnav-drawer__panel--root" data-panel="root">
-            <li><a href="#">D'Zen Story <span>→</span></a></li>
-            <li><a href="#" class="pnav-drawer__step" data-step="aesthetics" aria-haspopup="true"
+            <li class="pnav-drawer__item--mobile-only"><a href="#">D'Zen Story <span>→</span></a></li>
+            <li class="pnav-drawer__item--mobile-only"><a href="#" class="pnav-drawer__step" data-step="aesthetics" aria-haspopup="true"
                     aria-expanded="false" aria-controls="pnav-panel-aesthetics">Aesthetics <span>→</span></a></li>
-            <li><a href="#">Functional Medicine <span>→</span></a></li>
-            <li><a href="#">Integrative wellness &amp; Longevity <span>→</span></a></li>
-            <li><a href="#">Regenerative Aesthetics <span>→</span></a></li>
-            <li><a href="#">Men's Aesthetics <span>→</span></a></li>
+            <li class="pnav-drawer__item--mobile-only"><a href="#">Functional Medicine <span>→</span></a></li>
+            <li class="pnav-drawer__item--mobile-only"><a href="#">Integrative wellness &amp; Longevity <span>→</span></a></li>
+            <li class="pnav-drawer__item--mobile-only"><a href="#">Regenerative Aesthetics <span>→</span></a></li>
             <li><a href="#">Signature Treatments <span>→</span></a></li>
-            <li><a href="#">Results Gallery <span>→</span></a></li>
-            <li><a href="#">Journal <span>→</span></a></li>
+            <li><a href="#">Men's Aesthetics <span>→</span></a></li>
+            <li><a href="#">Pre-Bridal <span>→</span></a></li>
+            <li class="pnav-drawer__item--mobile-only"><a href="#">Results Gallery <span>→</span></a></li>
             <li><a href="#">Testimonials <span>→</span></a></li>
-            <li><a href="#">Contact us <span>→</span></a></li>
+            <li><a href="#">In the Media <span>→</span></a></li>
+            <li><a href="#">Journal <span>→</span></a></li>
+            <li class="pnav-drawer__item--mobile-only"><a href="#">Contact us <span>→</span></a></li>
         </ul>
 
         <!-- Level 2: Aesthetics (step menu) -->

@@ -64,44 +64,48 @@ body {
 .pnav__left {
     display: flex;
     align-items: center;
-    gap: 2px;
-    flex: 1;
+    gap: clamp(4px, 0.9vw, 12px);
+    flex: 1 1 0;
+    min-width: 0;
     justify-content: flex-start;
+    padding-right: clamp(50px, 5vw, 76px);
 }
 
 .pnav__links {
     display: flex;
     align-items: center;
+    justify-content: space-evenly;
     gap: 2px;
     list-style: none;
     margin: 0;
     padding: 0;
-    flex: 1;
+    flex: 1 1 auto;
+    min-width: 0;
 }
 
 .pnav__links a {
     display: inline-flex;
     align-items: center;
     height: 36px;
-    padding: 0 16px;
+    padding: 0 14px;
     font-family: var(--sans, 'Inter', system-ui, sans-serif);
     font-size: 13.5px;
     font-weight: 500;
-    color: #FAF9F6;
+    color: #3A2418;
     text-decoration: none;
     letter-spacing: 0.01em;
     border-radius: 999px;
     transition: background 0.2s ease, color 0.2s ease;
     white-space: nowrap;
-    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.25);
+    text-shadow: none;
 }
 
 .pnav__links a:hover {
-    background: rgba(255, 255, 255, 0.14);
-    color: #FAF9F6;
+    background: rgba(75, 43, 32, 0.06);
+    color: #2B1A12;
 }
 
-/* Scrolled (opaque white) ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ dark text */
+/* Scrolled (opaque white) → dark text */
 .pnav.is-scrolled .pnav__links a {
     color: #3A2418;
     text-shadow: none;
@@ -140,9 +144,11 @@ body {
 .pnav__right {
     display: flex;
     align-items: center;
-    gap: 6px;
-    flex: 1;
+    gap: clamp(4px, 0.9vw, 12px);
+    flex: 1 1 0;
+    min-width: 0;
     justify-content: flex-end;
+    padding-left: clamp(50px, 5vw, 76px);
 }
 
 .pnav__icon {
@@ -277,12 +283,37 @@ body {
 }
 
 /* ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚ÂÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚ÂÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ Responsive ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚ÂÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚ÂÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ */
-@media (max-width: 1024px) {
+@media (min-width: 993px) and (max-width: 1240px) {
+    .pnav {
+        padding: 2px clamp(16px, 2.2vw, 32px);
+    }
+
+    .pnav__links a {
+        padding: 0 10px;
+        font-size: 12.5px;
+    }
+
+    .pnav__cta {
+        height: 38px;
+        padding: 0 16px;
+        font-size: 12px;
+    }
+}
+
+@media (max-width: 992px) {
     .pnav {
         top: 0;
         width: 100%;
         height: 62px;
         padding: 0 16px;
+    }
+
+    .pnav__left {
+        padding-right: 0;
+    }
+
+    .pnav__right {
+        padding-left: 0;
     }
 
     .pnav__links {
@@ -310,7 +341,9 @@ body {
     .pnav__burger {
         display: inline-flex;
     }
+}
 
+@media (max-width: 1024px) {
     .tm-card__imagewrap {
         right: -4% !important;
     }
@@ -342,8 +375,8 @@ body {
 .pnav-overlay {
     position: fixed;
     inset: 0;
-    /* Must sit above .pnav (9999) or the fixed navbar swallows drawer clicks */
-    z-index: 10000;
+    /* Must sit above .pnav (9999) and .bottom-action-bar (99999) */
+    z-index: 100000;
     background: rgba(0, 0, 0, 0.4);
     -webkit-backdrop-filter: blur(4px);
     backdrop-filter: blur(4px);
@@ -362,7 +395,7 @@ body {
     position: fixed;
     top: 0;
     right: 0;
-    z-index: 10001;
+    z-index: 100001;
     width: 100%;
     max-width: 400px;
     height: 100dvh;
@@ -479,12 +512,61 @@ body {
     min-height: 0;
     overflow-y: auto;
     overflow-x: hidden;
-    padding: 20px 36px 36px;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+    touch-action: pan-y;
+    padding: 14px 36px 28px;
+}
+
+.pnav-drawer__list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.pnav-drawer__list li {
+    border-bottom: 1px solid rgba(139, 69, 19, 0.08);
+}
+
+.pnav-drawer__list a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font-family: var(--serif, 'Playfair Display', Georgia, serif);
+    font-size: clamp(18px, 2vw, 22px);
+    line-height: 1.25;
+    color: #4b2b20 !important;
+    text-decoration: none;
+    padding: clamp(9px, 1.25vh, 13px) 0;
+    transition: color 0.25s ease, padding-left 0.25s ease;
+}
+
+@media (min-width: 993px) {
+    .pnav-drawer__item--mobile-only {
+        display: none;
+    }
+}
+
+@media (max-width: 992px) {
+    .pnav-drawer {
+        max-width: 100%;
+    }
+
+    .pnav-drawer__body {
+        padding: 10px 22px 24px;
+    }
+
+    .pnav-drawer__list a {
+        font-size: clamp(15px, 2.05vh, 18px);
+        padding: clamp(5px, 0.9vh, 9px) 0;
+        line-height: 1.25;
+    }
 }
 
 @media (max-width: 480px) {
     .pnav-drawer__header {
-        height: 66px;
+        height: 64px;
         padding: 0 16px;
     }
 
@@ -500,30 +582,8 @@ body {
     }
 
     .pnav-drawer__body {
-        padding: 18px 24px 32px;
+        padding: 8px 20px 22px;
     }
-}
-
-.pnav-drawer__list {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-}
-
-.pnav-drawer__list li {
-    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-}
-
-.pnav-drawer__list a {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    font-family: var(--serif, 'Playfair Display', Georgia, serif);
-    font-size: clamp(21px, 2.2vw, 24px);
-    color: #4b2b20 !important;
-    text-decoration: none;
-    padding: clamp(12px, 1.6vh, 16px) 0;
-    transition: color 0.25s ease, padding-left 0.25s ease;
 }
 
 .pnav-drawer__list a:hover {
@@ -7563,6 +7623,16 @@ body.hf-page .pnav .pnav__burger span {
     background: #3A2418 !important;
 }
 
+body.hf-page .pnav .pnav__links a {
+    color: #3A2418 !important;
+    text-shadow: none !important;
+}
+
+body.hf-page .pnav .pnav__links a:hover {
+    background: rgba(75, 43, 32, 0.06);
+    color: #2B1A12 !important;
+}
+
 /* ── Section Wrapper & Typography ── */
 .hf-section {
     position: relative;
@@ -9182,6 +9252,16 @@ body.hf-page:where(.dz-hf-layout) .container {
 
 :where(.dz-hf-layout) .pnav .pnav__burger span {
     background: #3A2418 !important;
+}
+
+:where(.dz-hf-layout) .pnav .pnav__links a {
+    color: #3A2418 !important;
+    text-shadow: none !important;
+}
+
+:where(.dz-hf-layout) .pnav .pnav__links a:hover {
+    background: rgba(75, 43, 32, 0.06);
+    color: #2B1A12 !important;
 }
 
 /* ── Section Wrapper & Typography ── */
@@ -15838,6 +15918,16 @@ html body:where(.dz-page-about-clinic) #clinic-commitment {
 
 :where(.dz-page-about-clinic) .pnav .pnav__burger span {
     background: #3A2418 !important;
+}
+
+:where(.dz-page-about-clinic) .pnav .pnav__links a {
+    color: #3A2418 !important;
+    text-shadow: none !important;
+}
+
+:where(.dz-page-about-clinic) .pnav .pnav__links a:hover {
+    background: rgba(75, 43, 32, 0.06);
+    color: #2B1A12 !important;
 }
 
 /* =====================================================================

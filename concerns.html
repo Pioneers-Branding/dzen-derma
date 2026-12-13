@@ -514,12 +514,12 @@
            header once the page scrolls past it ═══════ */
         .bx-toc-holder {
             position: relative;
-            height: 64px;
-            margin-bottom: 10px;
+            height: auto;
+            margin-bottom: 14px;
         }
 
         .bx-toc {
-            position: absolute;
+            position: relative;
             left: 0;
             right: 0;
             top: 0;
@@ -549,7 +549,8 @@
 
         @media (max-width: 767.98px) {
             .bx-toc-holder {
-                height: 58px;
+                height: auto;
+                margin-bottom: 10px;
             }
         }
 
@@ -708,21 +709,18 @@
         }
 
         /* Cards hidden by the filter */
-        .cn-grid .is-filtered-out {
+        .cn-grid .is-filtered-out,
+        #before-after .rg-item.is-filtered-out {
             display: none !important;
         }
 
-        /* ═══════ Concern hub: sticky search bar below filter + live dropdown list ═══════ */
+        /* ═══════ Concern hub: search bar below filter tabs + live dropdown list ═══════ */
         .cn-search-wrap {
-            display: none;
+            display: block;
             position: relative;
             max-width: 560px;
-            margin: 10px auto 2px;
+            margin: 12px auto 2px;
             z-index: 910;
-        }
-
-        .bx-toc.is-fixed .cn-search-wrap {
-            display: block;
         }
 
         .cn-search-box {
@@ -931,8 +929,8 @@
         }
 
         @media (max-width: 767.98px) {
-            .bx-toc.is-fixed .cn-search-wrap {
-                margin: 8px auto 2px;
+            .cn-search-wrap {
+                margin: 10px auto 2px;
             }
 
             .cn-search-box {
@@ -1217,6 +1215,17 @@
         #video-showcase .hf-vcard--short:hover .hf-vcard__play {
             transform: scale(1.08) !important;
         }
+
+        html body .pg-tagline {
+            margin: 0 auto 18px;
+            max-width: 780px;
+            font-family: 'Playfair Display', Georgia, serif !important;
+            font-style: italic;
+            font-size: clamp(18px, 1.7vw, 22px) !important;
+            line-height: 1.5 !important;
+            color: #8B4513 !important;
+            -webkit-text-fill-color: #8B4513 !important;
+        }
     </style>
 </head>
 
@@ -1262,7 +1271,7 @@
         <section class="dz-treatment-section" id="concerns-hub" aria-labelledby="hubTitle"
             style="padding-top: 35px !important;">
             <div class="container">
-                <div class="section-header text-center mb-3">
+                <div class="section-header text-center mb-3 d-none">
 
                     <h2 class="section-title" id="hubTitle">All <span class="scribble">Concerns</span></h2>
                     <div class="nemonic-separator">
@@ -1271,6 +1280,9 @@
                         <div class="nemonic-line"></div>
                     </div>
                 </div>
+
+                <p class="pg-tagline text-center">Every Concern Has a Story. Every Approach Begins with Understanding.
+                </p>
 
                 <!-- Area tabs (same pill as the home page); pin under the header while scrolling -->
                 <div class="bx-toc-holder" id="bxTocHolder">
@@ -1300,10 +1312,10 @@
                                 </svg>
                                 <input type="search" id="cnSearchInput" class="cn-search-input"
                                     placeholder="Search concerns (e.g. pigmentation, acne scars, hair)..."
-                                    aria-label="Search concerns on this page" autocomplete="off" aria-autocomplete="list"
-                                    aria-controls="cnSearchResults" aria-expanded="false" />
-                                <button type="button" id="cnSearchClear" class="cn-search-clear" aria-label="Clear search"
-                                    hidden>
+                                    aria-label="Search concerns on this page" autocomplete="off"
+                                    aria-autocomplete="list" aria-controls="cnSearchResults" aria-expanded="false" />
+                                <button type="button" id="cnSearchClear" class="cn-search-clear"
+                                    aria-label="Clear search" hidden>
                                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
                                         stroke-linecap="round" width="14" height="14" aria-hidden="true">
                                         <line x1="18" y1="6" x2="6" y2="18"></line>
@@ -1355,7 +1367,9 @@
                                 <div class="dz-card-main">
                                     <h3 class="dz-card-title">Pigmentation</h3>
                                     <p class="dz-card-text">
-                                        Melasma, freckles and sun-induced dark patches addressed through pigment-targeted lasers, medical peels and tyrosinase-regulating topical protocols.
+                                        Melasma, freckles and sun-induced dark patches addressed through
+                                        pigment-targeted lasers, medical peels and tyrosinase-regulating topical
+                                        protocols.
                                     </p>
                                 </div>
                                 <div class="dz-card-footer">
@@ -1398,7 +1412,8 @@
                             </div>
                         </article>
                     </div>
-                    <div class="col-12 col-md-4 col-xl-3 d-flex" data-order-cat-ageing="6" data-cat="cat-face cat-ageing">
+                    <div class="col-12 col-md-4 col-xl-3 d-flex" data-order-cat-ageing="6"
+                        data-cat="cat-face cat-ageing">
                         <article class="dz-treatment-card">
                             <div class="dz-card-media">
                                 <img src="https://images.unsplash.com/photo-1519699047748-de8e457a634e?w=800&q=80"
@@ -1425,7 +1440,8 @@
                             </div>
                         </article>
                     </div>
-                    <div class="col-12 col-md-4 col-xl-3 d-flex" data-order-cat-ageing="2" data-cat="cat-face cat-ageing">
+                    <div class="col-12 col-md-4 col-xl-3 d-flex" data-order-cat-ageing="2"
+                        data-cat="cat-face cat-ageing">
                         <article class="dz-treatment-card">
                             <div class="dz-card-media">
                                 <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=800&q=80"
@@ -1462,7 +1478,8 @@
                                 <div class="dz-card-main">
                                     <h3 class="dz-card-title">Unwanted Hair Growth</h3>
                                     <p class="dz-card-text">
-                                        Medical diode laser hair reduction targeting the follicle for lastingly smooth skin across the face and body.
+                                        Medical diode laser hair reduction targeting the follicle for lastingly smooth
+                                        skin across the face and body.
                                     </p>
                                 </div>
                                 <div class="dz-card-footer">
@@ -1569,7 +1586,8 @@
                                 <div class="dz-card-main">
                                     <h3 class="dz-card-title">Uneven / Tanned Skin</h3>
                                     <p class="dz-card-text">
-                                        Patchy tone and sun-induced tanning evened out through controlled exfoliation, pigment-regulating peels and laser toning.
+                                        Patchy tone and sun-induced tanning evened out through controlled exfoliation,
+                                        pigment-regulating peels and laser toning.
                                     </p>
                                 </div>
                                 <div class="dz-card-footer">
@@ -1595,7 +1613,8 @@
                                 <div class="dz-card-main">
                                     <h3 class="dz-card-title">Dull Skin</h3>
                                     <p class="dz-card-text">
-                                        Tired, lacklustre skin revived with deep hydration infusions, gentle resurfacing and antioxidant skin boosters that restore natural radiance.
+                                        Tired, lacklustre skin revived with deep hydration infusions, gentle resurfacing
+                                        and antioxidant skin boosters that restore natural radiance.
                                     </p>
                                 </div>
                                 <div class="dz-card-footer">
@@ -1648,7 +1667,8 @@
                                 <div class="dz-card-main">
                                     <h3 class="dz-card-title">Enlarged Pores</h3>
                                     <p class="dz-card-text">
-                                        Visible pore dilation refined through sebum regulation, fractional resurfacing and collagen-tightening micro-needling protocols.
+                                        Visible pore dilation refined through sebum regulation, fractional resurfacing
+                                        and collagen-tightening micro-needling protocols.
                                     </p>
                                 </div>
                                 <div class="dz-card-footer">
@@ -1664,7 +1684,8 @@
                             </div>
                         </article>
                     </div>
-                    <div class="col-12 col-md-4 col-xl-3 d-flex" data-order-cat-ageing="7" data-cat="cat-face cat-ageing">
+                    <div class="col-12 col-md-4 col-xl-3 d-flex" data-order-cat-ageing="7"
+                        data-cat="cat-face cat-ageing">
                         <article class="dz-treatment-card">
                             <div class="dz-card-media">
                                 <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=800&q=80"
@@ -1755,7 +1776,8 @@
                                 <div class="dz-card-main">
                                     <h3 class="dz-card-title">Chin Enhancement</h3>
                                     <p class="dz-card-text">
-                                        Non-surgical chin projection and profile balancing using structural hyaluronic acid fillers placed for natural facial proportion.
+                                        Non-surgical chin projection and profile balancing using structural hyaluronic
+                                        acid fillers placed for natural facial proportion.
                                     </p>
                                 </div>
                                 <div class="dz-card-footer">
@@ -1775,13 +1797,15 @@
                         <article class="dz-treatment-card">
                             <div class="dz-card-media">
                                 <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=800&q=80"
-                                    alt="Xanthelasma (Cholesterol Deposits Around Eyes)" class="dz-card-img" loading="lazy" />
+                                    alt="Xanthelasma (Cholesterol Deposits Around Eyes)" class="dz-card-img"
+                                    loading="lazy" />
                             </div>
                             <div class="dz-card-body">
                                 <div class="dz-card-main">
                                     <h3 class="dz-card-title">Xanthelasma (Cholesterol Deposits Around Eyes)</h3>
                                     <p class="dz-card-text">
-                                        Yellowish cholesterol deposits on the eyelids removed with precise radiofrequency or laser ablation, alongside lipid profile evaluation.
+                                        Yellowish cholesterol deposits on the eyelids removed with precise
+                                        radiofrequency or laser ablation, alongside lipid profile evaluation.
                                     </p>
                                 </div>
                                 <div class="dz-card-footer">
@@ -1807,7 +1831,8 @@
                                 <div class="dz-card-main">
                                     <h3 class="dz-card-title">Acne</h3>
                                     <p class="dz-card-text">
-                                        Active breakouts, blackheads and hormonal flare-ups managed with dermatologist-prescribed medication, medical peels and light-based therapies.
+                                        Active breakouts, blackheads and hormonal flare-ups managed with
+                                        dermatologist-prescribed medication, medical peels and light-based therapies.
                                     </p>
                                 </div>
                                 <div class="dz-card-footer">
@@ -1833,7 +1858,8 @@
                                 <div class="dz-card-main">
                                     <h3 class="dz-card-title">Non-Surgical Nose Definition</h3>
                                     <p class="dz-card-text">
-                                        Nasal bridge and tip refinement with precisely placed dermal fillers that improve contour and symmetry without surgery.
+                                        Nasal bridge and tip refinement with precisely placed dermal fillers that
+                                        improve contour and symmetry without surgery.
                                     </p>
                                 </div>
                                 <div class="dz-card-footer">
@@ -1859,7 +1885,8 @@
                                 <div class="dz-card-main">
                                     <h3 class="dz-card-title">Brow Lift</h3>
                                     <p class="dz-card-text">
-                                        Subtle elevation of heavy or descended brows using neuromodulators, threads and energy-based tightening for a more open eye area.
+                                        Subtle elevation of heavy or descended brows using neuromodulators, threads and
+                                        energy-based tightening for a more open eye area.
                                     </p>
                                 </div>
                                 <div class="dz-card-footer">
@@ -1885,7 +1912,8 @@
                                 <div class="dz-card-main">
                                     <h3 class="dz-card-title">Body Contouring</h3>
                                     <p class="dz-card-text">
-                                        Non-surgical sculpting of the abdomen, flanks, thighs and arms using energy-based fat reduction, muscle toning and skin-tightening technologies.
+                                        Non-surgical sculpting of the abdomen, flanks, thighs and arms using
+                                        energy-based fat reduction, muscle toning and skin-tightening technologies.
                                     </p>
                                 </div>
                                 <div class="dz-card-footer">
@@ -2040,8 +2068,7 @@
                         <article class="dz-treatment-card">
                             <div class="dz-card-media">
                                 <img src="https://images.unsplash.com/photo-1584515979956-d9f6e5d09982?w=800&q=80"
-                                    alt="Excessive Sweating" class="dz-card-img"
-                                    loading="lazy" />
+                                    alt="Excessive Sweating" class="dz-card-img" loading="lazy" />
                             </div>
                             <div class="dz-card-body">
                                 <div class="dz-card-main">
@@ -2068,13 +2095,15 @@
                         <article class="dz-treatment-card">
                             <div class="dz-card-media">
                                 <img src="https://images.unsplash.com/photo-1517838277536-f5f99be501cd?w=800&q=80"
-                                    alt="Breast &amp; Butt Lifting &amp; Augmentation" class="dz-card-img" loading="lazy" />
+                                    alt="Breast &amp; Butt Lifting &amp; Augmentation" class="dz-card-img"
+                                    loading="lazy" />
                             </div>
                             <div class="dz-card-body">
                                 <div class="dz-card-main">
                                     <h3 class="dz-card-title">Breast &amp; Butt Lifting &amp; Augmentation</h3>
                                     <p class="dz-card-text">
-                                        Non-surgical lifting, firming and volume enhancement of the bust and buttocks using collagen bio-stimulators, fillers and tightening devices.
+                                        Non-surgical lifting, firming and volume enhancement of the bust and buttocks
+                                        using collagen bio-stimulators, fillers and tightening devices.
                                     </p>
                                 </div>
                                 <div class="dz-card-footer">
@@ -2208,7 +2237,9 @@
                                 <div class="dz-card-main">
                                     <h3 class="dz-card-title">Alopecia (Areata &amp; Androgenetic)</h3>
                                     <p class="dz-card-text">
-                                        Patchy autoimmune hair loss and pattern baldness managed with trichoscopic diagnosis, intralesional therapy, growth factor concentrates and follicle-stimulating medical protocols.
+                                        Patchy autoimmune hair loss and pattern baldness managed with trichoscopic
+                                        diagnosis, intralesional therapy, growth factor concentrates and
+                                        follicle-stimulating medical protocols.
                                     </p>
                                 </div>
                                 <div class="dz-card-footer">
@@ -2234,7 +2265,8 @@
                                 <div class="dz-card-main">
                                     <h3 class="dz-card-title">Scalp Concerns</h3>
                                     <p class="dz-card-text">
-                                        Itchy, oily, flaky or sensitive scalp conditions assessed by trichoscopy and treated with medicated scalp therapies and barrier-restoring care.
+                                        Itchy, oily, flaky or sensitive scalp conditions assessed by trichoscopy and
+                                        treated with medicated scalp therapies and barrier-restoring care.
                                     </p>
                                 </div>
                                 <div class="dz-card-footer">
@@ -2341,7 +2373,8 @@
                                 <div class="dz-card-main">
                                     <h3 class="dz-card-title">Neck Laxity</h3>
                                     <p class="dz-card-text">
-                                        Loose, crepey neck skin firmed with focused ultrasound, radiofrequency tightening and collagen bio-stimulators for a smoother neck contour.
+                                        Loose, crepey neck skin firmed with focused ultrasound, radiofrequency
+                                        tightening and collagen bio-stimulators for a smoother neck contour.
                                     </p>
                                 </div>
                                 <div class="dz-card-footer">
@@ -2370,7 +2403,7 @@
              ═══════════════════════════════════════════════════════════ -->
         <section class="rg-gallery" id="before-after" aria-labelledby="concerns-results-title">
             <div class="container">
-                <div class="section-header text-center mb-4">
+                <div class="section-header text-center mb-1">
                     <span class="section-subtitle">CLINICAL RESULTS</span>
                     <div class="nemonic-separator">
                         <div class="nemonic-line"></div>
@@ -2386,84 +2419,89 @@
                 <!-- Before / After Results — horizontal scroller -->
                 <div class="rg-scroller">
                     <div class="rg-gallery-grid" data-grid tabindex="0" aria-label="Before and after clinical results">
-                        <div class="rg-item">
+                        <div class="rg-item" data-cat="cat-face cat-ageing">
                             <div class="rg-ba">
                                 <span class="rg-ba__badge">Botox</span>
                                 <img src="images/before-after/botox/botox-1.webp"
                                     alt="Botox treatment before and after clinical result" loading="lazy" />
                             </div>
                         </div>
-                        <div class="rg-item">
+                        <div class="rg-item" data-cat="cat-body cat-hair">
                             <div class="rg-ba">
                                 <span class="rg-ba__badge">Laser Hair Reduction</span>
                                 <img src="images/before-after/lhr/lhr-1.webp"
                                     alt="Laser Hair Reduction before and after clinical result" loading="lazy" />
                             </div>
                         </div>
-                        <div class="rg-item">
+                        <div class="rg-item" data-cat="cat-face">
                             <div class="rg-ba">
                                 <span class="rg-ba__badge">Pigmentation</span>
                                 <img src="images/before-after/pigmentation/pigmentation-4.webp"
                                     alt="Pigmentation treatment before and after clinical result" loading="lazy" />
                             </div>
                         </div>
-                        <div class="rg-item">
+                        <div class="rg-item" data-cat="cat-face cat-ageing">
                             <div class="rg-ba">
                                 <span class="rg-ba__badge">Sagging Skin</span>
                                 <img src="images/before-after/sagging-skin/sagging-skin-1.webp"
                                     alt="Sagging Skin tightening before and after clinical result" loading="lazy" />
                             </div>
                         </div>
-                        <div class="rg-item">
+                        <div class="rg-item" data-cat="cat-face">
                             <div class="rg-ba">
                                 <span class="rg-ba__badge">Acne Scars</span>
                                 <img src="images/before-after/acne-scars/acne-scars-1.webp"
                                     alt="Acne Scars treatment before and after clinical result" loading="lazy" />
                             </div>
                         </div>
-                        <div class="rg-item">
+                        <div class="rg-item" data-cat="cat-face cat-ageing">
                             <div class="rg-ba">
                                 <span class="rg-ba__badge">Under-Eye Care</span>
                                 <img src="images/before-after/under-eye-darkness/under-eyes-1.webp"
                                     alt="Under-Eye Darkness before and after clinical result" loading="lazy" />
                             </div>
                         </div>
-                        <div class="rg-item">
+                        <div class="rg-item" data-cat="cat-face cat-ageing">
                             <div class="rg-ba">
                                 <span class="rg-ba__badge">Botox</span>
                                 <img src="images/before-after/botox/botox-2.webp"
-                                    alt="Botox forehead and frown lines before and after clinical result" loading="lazy" />
+                                    alt="Botox forehead and frown lines before and after clinical result"
+                                    loading="lazy" />
                             </div>
                         </div>
-                        <div class="rg-item">
+                        <div class="rg-item" data-cat="cat-body cat-hair">
                             <div class="rg-ba">
                                 <span class="rg-ba__badge">Laser Hair Reduction</span>
                                 <img src="images/before-after/lhr/lhr-2.webp"
-                                    alt="Laser Hair Reduction underarm before and after clinical result" loading="lazy" />
+                                    alt="Laser Hair Reduction underarm before and after clinical result"
+                                    loading="lazy" />
                             </div>
                         </div>
-                        <div class="rg-item">
+                        <div class="rg-item" data-cat="cat-face cat-body">
                             <div class="rg-ba">
                                 <span class="rg-ba__badge">Pigmentation</span>
                                 <img src="images/before-after/pigmentation/pigmentation-1.webp"
-                                    alt="Pigmentation and uneven tone before and after clinical result" loading="lazy" />
+                                    alt="Pigmentation and uneven tone before and after clinical result"
+                                    loading="lazy" />
                             </div>
                         </div>
-                        <div class="rg-item">
+                        <div class="rg-item" data-cat="cat-face cat-ageing">
                             <div class="rg-ba">
                                 <span class="rg-ba__badge">Sagging Skin</span>
                                 <img src="images/before-after/sagging-skin/sagging-skin-2.webp"
-                                    alt="Sagging Skin jawline contour before and after clinical result" loading="lazy" />
+                                    alt="Sagging Skin jawline contour before and after clinical result"
+                                    loading="lazy" />
                             </div>
                         </div>
-                        <div class="rg-item">
+                        <div class="rg-item" data-cat="cat-face">
                             <div class="rg-ba">
                                 <span class="rg-ba__badge">Acne Scars</span>
                                 <img src="images/before-after/acne-scars/acne-scars-2.webp"
-                                    alt="Acne Scars texture refinement before and after clinical result" loading="lazy" />
+                                    alt="Acne Scars texture refinement before and after clinical result"
+                                    loading="lazy" />
                             </div>
                         </div>
-                        <div class="rg-item">
+                        <div class="rg-item" data-cat="cat-face cat-ageing">
                             <div class="rg-ba">
                                 <span class="rg-ba__badge">Under-Eye Care</span>
                                 <img src="images/before-after/under-eye-darkness/under-eyes-2.webp"
@@ -2471,10 +2509,26 @@
                                     loading="lazy" />
                             </div>
                         </div>
+                        <div class="rg-item" data-cat="cat-body cat-hair">
+                            <div class="rg-ba">
+                                <span class="rg-ba__badge">Laser Hair Reduction</span>
+                                <img src="images/before-after/lhr/lhr-3.webp"
+                                    alt="Laser Hair Reduction smooth skin before and after clinical result"
+                                    loading="lazy" />
+                            </div>
+                        </div>
+                        <div class="rg-item" data-cat="cat-body cat-hair">
+                            <div class="rg-ba">
+                                <span class="rg-ba__badge">Laser Hair Reduction</span>
+                                <img src="images/before-after/lhr/lhr-4.webp"
+                                    alt="Laser Hair Reduction session outcome before and after clinical result"
+                                    loading="lazy" />
+                            </div>
+                        </div>
                     </div>
                 </div>
 
-                <div class="text-center mt-2 mt-lg-4">
+                <div class="text-center mt-2">
                     <a href="results" class="dz-cta hf-results-cta-center">
                         <span>View More Results</span>
                         <img src="nemonic1.png" class="btn-icon" alt="icon" />
@@ -2488,7 +2542,7 @@
              ═══════════════════════════════════════════════════════════ -->
         <section class="hf-video-section" id="video-showcase" aria-labelledby="concerns-videos-title">
             <div class="container">
-                <div class="section-header text-center mb-4">
+                <div class="section-header text-center mb-2">
                     <span class="section-subtitle">CLINICAL VIDEOS</span>
                     <div class="nemonic-separator">
                         <div class="nemonic-line"></div>
@@ -2572,8 +2626,8 @@
                         data-title="Pigmentation at D&rsquo;Zen Derma"
                         data-video="https://www.youtube-nocookie.com/embed/2vbew720tLo"
                         data-external="https://www.youtube.com/shorts/2vbew720tLo">
-                        <img src="images/pigmentation/pigmentation-video-1.webp"
-                            alt="Pigmentation at D&rsquo;Zen Derma" class="hf-vcard__poster" loading="lazy" />
+                        <img src="images/pigmentation/pigmentation-video-1.webp" alt="Pigmentation at D&rsquo;Zen Derma"
+                            class="hf-vcard__poster" loading="lazy" />
                         <div class="hf-vcard__play-wrap">
                             <span class="hf-vcard__play" aria-hidden="true">
                                 <svg viewBox="0 0 24 24" fill="currentColor">
@@ -2740,6 +2794,29 @@
                     'cat-ageing': ['BIO-REGENERATION', 'Aging <span class="scribble">Concerns</span>',
                         'Advanced restorative and cellular longevity protocols designed to restore volumetric structure, firmness and skin quality.']
                 };
+                var RESULT_HEAD = {
+                    'all': 'Real Results, <span class="scribble">Unretouched</span>',
+                    'cat-face': 'Face <span class="scribble">Results</span>',
+                    'cat-body': 'Body <span class="scribble">Results</span>',
+                    'cat-hair': 'Hair <span class="scribble">Results</span>',
+                    'cat-ageing': 'Aging <span class="scribble">Results</span>'
+                };
+                var resultsTitle = document.getElementById('concerns-results-title');
+                var resultsGrid = document.querySelector('#before-after .rg-gallery-grid');
+                var resultItems = Array.prototype.slice.call(document.querySelectorAll('#before-after .rg-item[data-cat]'));
+
+                function filterResults(key) {
+                    if (!resultItems.length) return;
+                    resultItems.forEach(function (card) {
+                        var cats = (card.getAttribute('data-cat') || '').trim().split(/\s+/);
+                        var show = (key === 'all' || cats.indexOf(key) !== -1);
+                        card.classList.toggle('is-filtered-out', !show);
+                    });
+                    if (resultsTitle) resultsTitle.innerHTML = RESULT_HEAD[key] || RESULT_HEAD.all;
+                    if (resultsGrid) resultsGrid.scrollLeft = 0;
+                    window.dispatchEvent(new Event('resize'));
+                }
+
                 var ticking = false;
 
                 function headerH() {
@@ -2752,8 +2829,15 @@
                     var top = headerH();
                     toc.style.setProperty('--bx-toc-top', top + 'px');
                     var isFixed = holder.getBoundingClientRect().top <= top;
+                    if (isFixed && !toc.classList.contains('is-fixed')) {
+                        holder.style.height = toc.offsetHeight + 'px';
+                    } else if (!isFixed) {
+                        holder.style.height = '';
+                    }
                     toc.classList.toggle('is-fixed', isFixed);
-                    if (!isFixed) closeResults();
+                    if (isFixed) {
+                        holder.style.height = toc.offsetHeight + 'px';
+                    }
                 }
 
                 function onScroll() {
@@ -2877,6 +2961,7 @@
                     if (eyebrow) eyebrow.textContent = h[0];
                     if (title) title.innerHTML = h[1];
                     if (desc) desc.textContent = h[2];
+                    filterResults(key);
                     if (scroll && holder.getBoundingClientRect().top < headerH()) {
                         // the list is shorter now: come back up to the heading
                         var sec = document.getElementById('concerns-hub');
