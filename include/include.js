@@ -54,17 +54,17 @@
                             <span class="pnav__mega-eyebrow">EXPLORE</span>
                             <h4 class="pnav__mega-title">By Concern</h4>
                             <ul class="pnav__mega-list">
-                                <li><a href="acne-scars.html">Acne Scars</a></li>
-                                <li><a href="pigmentation.html">Pigmentation</a></li>
-                                <li><a href="under-eye-darkness.html">Under Eye Darkness</a></li>
-                                <li><a href="fine-lines-and-wrinkles.html">Fine Lines &amp; Wrinkles</a></li>
-                                <li><a href="sagging-skin.html">Sagging Skin</a></li>
-                                <li><a href="double-chin.html">Double Chin</a></li>
-                                <li><a href="bulky-face.html">Bulky Face</a></li>
-                                <li><a href="thin-lip-augmentation.html">Thin Lip Augmentation</a></li>
-                                <li><a href="uneven-skin-texture.html">Uneven Skin Texture</a></li>
+                                <li><a href="#">Acne Scars</a></li>
+                                <li><a href="#">Pigmentation</a></li>
+                                <li><a href="#">Under Eye Darkness</a></li>
+                                <li><a href="#">Fine Lines &amp; Wrinkles</a></li>
+                                <li><a href="#">Sagging Skin</a></li>
+                                <li><a href="#">Double Chin</a></li>
+                                <li><a href="#">Bulky Face</a></li>
+                                <li><a href="#">Thin Lip Augmentation</a></li>
+                                <li><a href="#">Uneven Skin Texture</a></li>
                             </ul>
-                            <a href="concerns.html" class="pnav__mega-all">View All Concerns <span>→</span></a>
+                            <a href="#" class="pnav__mega-all">View All Concerns <span>→</span></a>
                         </div>
 
                         <!-- Column 2: By Area -->
@@ -72,10 +72,10 @@
                             <span class="pnav__mega-eyebrow">EXPLORE</span>
                             <h4 class="pnav__mega-title">By Area</h4>
                             <ul class="pnav__mega-list pnav__mega-list--area">
-                                <li><a href="face.html">Face <span>→</span></a></li>
-                                <li><a href="body.html">Body <span>→</span></a></li>
-                                <li><a href="concerns.html#cat-hair">Hair <span>→</span></a></li>
-                                <li><a href="concerns.html#cat-ageing">Ageing &amp; Longevity <span>→</span></a></li>
+                                <li><a href="#">Face <span>→</span></a></li>
+                                <li><a href="#">Body <span>→</span></a></li>
+                                <li><a href="#">Hair <span>→</span></a></li>
+                                <li><a href="#">Ageing &amp; Longevity <span>→</span></a></li>
                             </ul>
                         </div>
 
@@ -84,17 +84,17 @@
                             <span class="pnav__mega-eyebrow">EXPLORE</span>
                             <h4 class="pnav__mega-title">By Treatment</h4>
                             <ul class="pnav__mega-list">
-                                <li><a href="botox.html">Botox</a></li>
-                                <li><a href="treatments.html?search=Dermal%20Fillers">Dermal Fillers</a></li>
-                                <li><a href="treatments.html?search=Skin%20Boosters">Skin Boosters</a></li>
-                                <li><a href="hydrafacial-new.html">Hydrafacial</a></li>
-                                <li><a href="laser-hair-removal.html">Laser Hair Reduction</a></li>
-                                <li><a href="treatments.html?search=RF%20Microneedling">RF Microneedling (Metamorph)</a></li>
-                                <li><a href="treatments.html?search=RIFU">RIFU (HIFU + RF)</a></li>
-                                <li><a href="treatments.html?search=Chemical%20Peels">Chemical Peels</a></li>
-                                <li><a href="treatments.html?search=Regenerative%20Mesotherapy">Regenerative Mesotherapy</a></li>
+                                <li><a href="#">Botox</a></li>
+                                <li><a href="#">Dermal Fillers</a></li>
+                                <li><a href="#">Skin Boosters</a></li>
+                                <li><a href="#">Hydrafacial</a></li>
+                                <li><a href="#">Laser Hair Reduction</a></li>
+                                <li><a href="#">RF Microneedling (Metamorph)</a></li>
+                                <li><a href="#">RIFU (HIFU + RF)</a></li>
+                                <li><a href="#">Chemical Peels</a></li>
+                                <li><a href="#">Regenerative Mesotherapy</a></li>
                             </ul>
-                            <a href="treatments.html" class="pnav__mega-all">View All Treatments <span>→</span></a>
+                            <a href="#" class="pnav__mega-all">View All Treatments <span>→</span></a>
                         </div>
                     </div>
                 </div>
@@ -422,18 +422,18 @@
                 <!-- Nav columns -->
                 <div class="footer-nav-col">
                     <ul class="footer-nav-list">
-                        <li><a href="treatments.html">AESTHETICS</a></li>
-                        <li><a href="treatments.html#cat-wellness">FUNCTIONAL MEDICINE</a></li>
-                        <li><a href="treatments.html#cat-wellness">INTEGRATIVE WELLNESS &amp; LONGEVITY</a></li>
-                        <li><a href="treatments.html#cat-anti-ageing">REGENERATIVE AESTHETICS</a></li>
-                        <li><a href="workshops-training.html">DOCTOR EDUCATION &amp; WORKSHOPS</a></li>
+                        <li><a href="#">AESTHETICS</a></li>
+                        <li><a href="#">FUNCTIONAL MEDICINE</a></li>
+                        <li><a href="#">INTEGRATIVE WELLNESS &amp; LONGEVITY</a></li>
+                        <li><a href="#">REGENERATIVE AESTHETICS</a></li>
+                        <li><a href="#">DOCTOR EDUCATION &amp; WORKSHOPS</a></li>
                     </ul>
                 </div>
                 <div class="footer-nav-col">
                     <ul class="footer-nav-list">
-                        <li><a href="our-philosophy.html">WHO WE ARE</a></li>
-                        <li><a href="treatments.html">TREATMENTS</a></li>
-                        <li><a href="concerns.html">CONCERNS</a></li>
+                        <li><a href="#">WHO WE ARE</a></li>
+                        <li><a href="#">TREATMENTS</a></li>
+                        <li><a href="#">CONCERNS</a></li>
                         <li><a href="#">TESTIMONIALS</a></li>
                         <li><a href="contact.html">CONTACT US</a></li>
                     </ul>

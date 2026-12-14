@@ -42,17 +42,17 @@
     <div class="pnav-drawer__panels">
         <!-- Level 1 -->
         <ul class="pnav-drawer__list pnav-drawer__panel pnav-drawer__panel--root" data-panel="root">
-            <li><a href="our-philosophy.html">Who we are <span>→</span></a></li>
+            <li><a href="#">Who we are <span>→</span></a></li>
             <li><a href="#" class="pnav-drawer__step" data-step="aesthetics" aria-haspopup="true"
                     aria-expanded="false" aria-controls="pnav-panel-aesthetics">Aesthetics <span>→</span></a></li>
-            <li><a href="treatments.html">Treatments <span>→</span></a></li>
-            <li><a href="concerns.html">Concerns <span>→</span></a></li>
-            <li><a href="treatments.html#cat-wellness">Medicine &amp; Wellness Programmes <span>→</span></a></li>
-            <li><a href="dzen-signatures.html">Signature Treatments <span>→</span></a></li>
-            <li><a href="pre-bridal.html">Bridal Programs <span>→</span></a></li>
-            <li><a href="men.html">Men's Aesthetics <span>→</span></a></li>
-            <li><a href="workshops-training.html">Workshops &amp; Training <span>→</span></a></li>
-            <li><a href="media.html">Press &amp; Media <span>→</span></a></li>
+            <li><a href="#">Treatments <span>→</span></a></li>
+            <li><a href="#">Concerns <span>→</span></a></li>
+            <li><a href="#">Medicine &amp; Wellness Programmes <span>→</span></a></li>
+            <li><a href="#">Signature Treatments <span>→</span></a></li>
+            <li><a href="#">Bridal Programs <span>→</span></a></li>
+            <li><a href="#">Men's Aesthetics <span>→</span></a></li>
+            <li><a href="#">Workshops &amp; Training <span>→</span></a></li>
+            <li><a href="#">Press &amp; Media <span>→</span></a></li>
         </ul>
 
         <!-- Level 2: Aesthetics (step menu) -->
@@ -148,18 +148,18 @@
                 <!-- Nav columns -->
                 <div class="footer-nav-col">
                     <ul class="footer-nav-list">
-                        <li><a href="treatments.html">AESTHETICS</a></li>
-                        <li><a href="treatments.html#cat-wellness">FUNCTIONAL MEDICINE</a></li>
-                        <li><a href="treatments.html#cat-wellness">INTEGRATIVE WELLNESS &amp; LONGEVITY</a></li>
-                        <li><a href="treatments.html#cat-anti-ageing">REGENERATIVE AESTHETICS</a></li>
-                        <li><a href="workshops-training.html">DOCTOR EDUCATION &amp; WORKSHOPS</a></li>
+                        <li><a href="#">AESTHETICS</a></li>
+                        <li><a href="#">FUNCTIONAL MEDICINE</a></li>
+                        <li><a href="#">INTEGRATIVE WELLNESS &amp; LONGEVITY</a></li>
+                        <li><a href="#">REGENERATIVE AESTHETICS</a></li>
+                        <li><a href="#">DOCTOR EDUCATION &amp; WORKSHOPS</a></li>
                     </ul>
                 </div>
                 <div class="footer-nav-col">
                     <ul class="footer-nav-list">
-                        <li><a href="our-philosophy.html">WHO WE ARE</a></li>
-                        <li><a href="treatments.html">TREATMENTS</a></li>
-                        <li><a href="concerns.html">CONCERNS</a></li>
+                        <li><a href="#">WHO WE ARE</a></li>
+                        <li><a href="#">TREATMENTS</a></li>
+                        <li><a href="#">CONCERNS</a></li>
                         <li><a href="#">TESTIMONIALS</a></li>
                         <li><a href="contact.html">CONTACT US</a></li>
                     </ul>
