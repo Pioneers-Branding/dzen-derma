@@ -797,6 +797,12 @@ html body .pnav .pnav__mega-all:hover span {
     .pnav-drawer__item--mobile-only {
         display: none;
     }
+
+    /* Only six items show here, so give each more room (scales with the viewport
+       height) instead of leaving the lower half of the drawer empty */
+    .pnav-drawer__list a {
+        padding: clamp(14px, 2.6vh, 28px) 0;
+    }
 }
 
 @media (max-width: 992px) {
@@ -810,7 +816,7 @@ html body .pnav .pnav__mega-all:hover span {
 
     .pnav-drawer__list a {
         font-size: clamp(15px, 2.05vh, 18px);
-        padding: clamp(5px, 0.9vh, 9px) 0;
+        padding: clamp(7px, 1.6vh, 14px) 0;
         line-height: 1.25;
     }
 }

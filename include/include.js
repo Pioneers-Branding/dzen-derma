@@ -26,13 +26,13 @@
         <ul class="pnav__links pnav__links--left" aria-label="Left navigation">
             <li class="pnav__item--has-drop">
                 <a href="#" class="pnav__drop-toggle" aria-haspopup="true" aria-expanded="false">
-                    Who We are
+                    Who We Are
                     <svg class="pnav__caret" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.7"
                         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <path d="M2.5 4.5L6 8l3.5-3.5" />
                     </svg>
                 </a>
-                <ul class="pnav__dropdown" role="menu" aria-label="Who We are">
+                <ul class="pnav__dropdown" role="menu" aria-label="Who We Are">
                     <li role="none"><a href="#" role="menuitem">Brand Story &amp; Core Values</a></li>
                     <li role="none"><a href="#" role="menuitem">About Clinic</a></li>
                     <li role="none"><a href="#" role="menuitem">Dr. Aarushi Passi</a></li>
@@ -144,11 +144,11 @@
         <!-- Level 1 -->
         <ul class="pnav-drawer__list pnav-drawer__panel pnav-drawer__panel--root" data-panel="root">
             <li class="pnav-drawer__item--mobile-only"><a href="#" class="pnav-drawer__step" data-step="who" aria-haspopup="true"
-                    aria-expanded="false" aria-controls="pnav-panel-who">Who We are <span>→</span></a></li>
+                    aria-expanded="false" aria-controls="pnav-panel-who">Who We Are <span>→</span></a></li>
             <li class="pnav-drawer__item--mobile-only"><a href="#" class="pnav-drawer__step" data-step="aesthetics" aria-haspopup="true"
                     aria-expanded="false" aria-controls="pnav-panel-aesthetics">Aesthetics <span>→</span></a></li>
             <li class="pnav-drawer__item--mobile-only"><a href="#">Functional Medicine <span>→</span></a></li>
-            <li class="pnav-drawer__item--mobile-only"><a href="#">Integrative wellness &amp; Longevity <span>→</span></a></li>
+            <li class="pnav-drawer__item--mobile-only"><a href="#">Integrative Wellness &amp; Longevity <span>→</span></a></li>
             <li class="pnav-drawer__item--mobile-only"><a href="#">Regenerative Aesthetics <span>→</span></a></li>
             <li><a href="#">Signature Treatments <span>→</span></a></li>
             <li><a href="#">Men's Aesthetics <span>→</span></a></li>
@@ -157,16 +157,16 @@
             <li><a href="#">Testimonials <span>→</span></a></li>
             <li><a href="#">In the Media <span>→</span></a></li>
             <li><a href="#">Journal <span>→</span></a></li>
-            <li class="pnav-drawer__item--mobile-only"><a href="#">Contact us <span>→</span></a></li>
+            <li class="pnav-drawer__item--mobile-only"><a href="#">Contact Us <span>→</span></a></li>
         </ul>
 
-        <!-- Level 2: Who We are (step menu) -->
+        <!-- Level 2: Who We Are (step menu) -->
         <div class="pnav-drawer__panel pnav-drawer__panel--sub" data-panel="who" data-parent="root" id="pnav-panel-who"
             aria-hidden="true">
             <button type="button" class="pnav-drawer__back" data-back>
                 <span aria-hidden="true">←</span> Back
             </button>
-            <p class="pnav-drawer__panel-title">Who We are</p>
+            <p class="pnav-drawer__panel-title">Who We Are</p>
             <ul class="pnav-drawer__list">
                 <li><a href="#">Brand Story &amp; Core Values <span>→</span></a></li>
                 <li><a href="#">About Clinic <span>→</span></a></li>
