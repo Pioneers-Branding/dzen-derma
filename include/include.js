@@ -156,7 +156,7 @@
             <li class="pnav-drawer__item--mobile-only"><a href="#">Results Gallery <span>→</span></a></li>
             <li><a href="#">Testimonials <span>→</span></a></li>
             <li><a href="#">In the Media <span>→</span></a></li>
-            <li><a href="#">Journal <span>→</span></a></li>
+            <li><a href="blog">Journal <span>→</span></a></li>
             <li class="pnav-drawer__item--mobile-only"><a href="#">Contact Us <span>→</span></a></li>
         </ul>
 
