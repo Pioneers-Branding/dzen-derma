@@ -526,7 +526,7 @@
         /* The shared arch rule sizes cards for a slider (fixed 300px); in the grid each
            card fills its column and stretches to the row height. Selector carries
            #face-concerns so it outranks the shared :is(#treatments …) rule. */
-        html body :is(#face-concerns, #face-treatments) .fc-grid .dz-treatment-card {
+        html body #face-concerns .fc-grid .dz-treatment-card {
             flex: 1 1 auto !important;
             width: 100% !important;
             max-width: none !important;
@@ -647,27 +647,6 @@
             }
         }
 
-        /* Phones, treatments grid: keep the arch card (one per row), compact image height */
-        @media (max-width: 767.98px) {
-            html body #face-treatments .fc-grid .dz-treatment-card {
-                max-width: none !important;
-                margin: 0;
-                border-radius: 170px 170px 18px 18px;
-            }
-
-            html body #face-treatments .fc-grid .dz-treatment-card .dz-card-media {
-                flex-basis: 190px !important;
-                height: 190px !important;
-            }
-
-            html body #face-treatments .fc-grid .dz-treatment-card .dz-card-img {
-                object-position: center 22%;
-            }
-
-            html body #face-treatments .fc-grid .dz-treatment-card .dz-card-body {
-                padding: 18px 18px 20px !important;
-            }
-        }
 
         /* ═══════ Face page: treatments bucketed by type ═══════ */
         #face-treatments {
@@ -1664,8 +1643,8 @@
                         <span class="fc-bucket__line" aria-hidden="true"></span>
                         <span class="fc-bucket__count">9 treatments</span>
                     </div>
-                    <div class="row g-4 fc-grid" role="region" aria-label="Injectables and Contouring face treatments">
-                        <div class="col-12 col-md-4 col-xl-3 d-flex">
+                    <div class="dz-carousel-track-wrapper">
+                        <div class="dz-carousel-track" role="region" aria-label="Injectables and Contouring face treatments">
                             <article class="dz-treatment-card">
                                 <div class="dz-card-media">
                                     <img src="images/home/Facial-Sculpt.webp" alt="D&rsquo;Zen Facial Sculpt"
@@ -1691,8 +1670,6 @@
                                     </div>
                                 </div>
                             </article>
-                        </div>
-                        <div class="col-12 col-md-4 col-xl-3 d-flex">
                             <article class="dz-treatment-card">
                                 <div class="dz-card-media">
                                     <img src="images/home/Volume-Loss.webp" alt="Dermal Fillers" class="dz-card-img"
@@ -1719,8 +1696,6 @@
                                     </div>
                                 </div>
                             </article>
-                        </div>
-                        <div class="col-12 col-md-4 col-xl-3 d-flex">
                             <article class="dz-treatment-card">
                                 <div class="dz-card-media">
                                     <img src="images/botox/benefit-of-botox.webp" alt="Botulinum Toxin (Botox)"
@@ -1747,8 +1722,6 @@
                                     </div>
                                 </div>
                             </article>
-                        </div>
-                        <div class="col-12 col-md-4 col-xl-3 d-flex">
                             <article class="dz-treatment-card">
                                 <div class="dz-card-media">
                                     <img src="images/sagging-skin/Thread-Lifts.webp" alt="Thread Lift"
@@ -1774,8 +1747,6 @@
                                     </div>
                                 </div>
                             </article>
-                        </div>
-                        <div class="col-12 col-md-4 col-xl-3 d-flex">
                             <article class="dz-treatment-card">
                                 <div class="dz-card-media">
                                     <img src="images/sagging-skin/Skin-Boosters.webp" alt="Skin Boosters"
@@ -1801,8 +1772,6 @@
                                     </div>
                                 </div>
                             </article>
-                        </div>
-                        <div class="col-12 col-md-4 col-xl-3 d-flex">
                             <article class="dz-treatment-card">
                                 <div class="dz-card-media">
                                     <img src="images/under-eye-darkness/Tear-Trough-restoration.webp" alt="LumiEyes"
@@ -1829,8 +1798,6 @@
                                     </div>
                                 </div>
                             </article>
-                        </div>
-                        <div class="col-12 col-md-4 col-xl-3 d-flex">
                             <article class="dz-treatment-card">
                                 <div class="dz-card-media">
                                     <img src="images/under-eye-darkness/Eyecon-Protocol.webp" alt="Eyecon"
@@ -1856,8 +1823,6 @@
                                     </div>
                                 </div>
                             </article>
-                        </div>
-                        <div class="col-12 col-md-4 col-xl-3 d-flex">
                             <article class="dz-treatment-card">
                                 <div class="dz-card-media">
                                     <img src="images/home/Korean-Skin.webp" alt="NCTF (Filorga)" class="dz-card-img"
@@ -1884,8 +1849,6 @@
                                     </div>
                                 </div>
                             </article>
-                        </div>
-                        <div class="col-12 col-md-4 col-xl-3 d-flex">
                             <article class="dz-treatment-card">
                                 <div class="dz-card-media">
                                     <img src="images/sagging-skin/Collagen-Biostimulators.webp"
@@ -1912,8 +1875,6 @@
                                     </div>
                                 </div>
                             </article>
-                        </div>
-                        <div class="col-12 col-md-4 col-xl-3 d-flex">
                             <article class="dz-treatment-card">
                                 <div class="dz-card-media">
                                     <img src="images/double-chin/Fat-Dissolving-Injections.webp"
@@ -1939,7 +1900,7 @@
                                     </div>
                                 </div>
                             </article>
-                        </div>
+                    </div>
                     </div>
                 </div>
                 <div class="fc-bucket" id="type-laser-energy-based">
@@ -1948,8 +1909,8 @@
                         <span class="fc-bucket__line" aria-hidden="true"></span>
                         <span class="fc-bucket__count">9 treatments</span>
                     </div>
-                    <div class="row g-4 fc-grid" role="region" aria-label="Laser and Energy Based face treatments">
-                        <div class="col-12 col-md-4 col-xl-3 d-flex">
+                    <div class="dz-carousel-track-wrapper">
+                        <div class="dz-carousel-track" role="region" aria-label="Laser and Energy Based face treatments">
                             <article class="dz-treatment-card">
                                 <div class="dz-card-media">
                                     <img src="images/pigmentation/Skin-Resurfacing-Laser.webp"
@@ -1975,8 +1936,6 @@
                                     </div>
                                 </div>
                             </article>
-                        </div>
-                        <div class="col-12 col-md-4 col-xl-3 d-flex">
                             <article class="dz-treatment-card">
                                 <div class="dz-card-media">
                                     <img src="images/lhr-machine-angle.webp" alt="Laser Hair Reduction"
@@ -2003,8 +1962,6 @@
                                     </div>
                                 </div>
                             </article>
-                        </div>
-                        <div class="col-12 col-md-4 col-xl-3 d-flex">
                             <article class="dz-treatment-card">
                                 <div class="dz-card-media">
                                     <img src="images/acne-scars/RF-Microneedling.webp"
@@ -2030,8 +1987,6 @@
                                     </div>
                                 </div>
                             </article>
-                        </div>
-                        <div class="col-12 col-md-4 col-xl-3 d-flex">
                             <article class="dz-treatment-card">
                                 <div class="dz-card-media">
                                     <img src="images/pigmentation/Advanced-Pigment-Laser.webp"
@@ -2057,8 +2012,6 @@
                                     </div>
                                 </div>
                             </article>
-                        </div>
-                        <div class="col-12 col-md-4 col-xl-3 d-flex">
                             <article class="dz-treatment-card">
                                 <div class="dz-card-media">
                                     <img src="images/acne-scars/Uneven-Skin-Texture.webp" alt="Carbon Laser"
@@ -2085,8 +2038,6 @@
                                     </div>
                                 </div>
                             </article>
-                        </div>
-                        <div class="col-12 col-md-4 col-xl-3 d-flex">
                             <article class="dz-treatment-card">
                                 <div class="dz-card-media">
                                     <img src="images/double-chin/Endo-Laser.webp" alt="Endo-Laser" class="dz-card-img"
@@ -2113,8 +2064,6 @@
                                     </div>
                                 </div>
                             </article>
-                        </div>
-                        <div class="col-12 col-md-4 col-xl-3 d-flex">
                             <article class="dz-treatment-card">
                                 <div class="dz-card-media">
                                     <img src="images/pigmentation/uneven-skin-tone.webp" alt="Laser Toning"
@@ -2140,8 +2089,6 @@
                                     </div>
                                 </div>
                             </article>
-                        </div>
-                        <div class="col-12 col-md-4 col-xl-3 d-flex">
                             <article class="dz-treatment-card">
                                 <div class="dz-card-media">
                                     <img src="images/sagging-skin/RIFU.webp" alt="RIFU (HIFU + RF)" class="dz-card-img"
@@ -2169,7 +2116,7 @@
                                     </div>
                                 </div>
                             </article>
-                        </div>
+                    </div>
                     </div>
                 </div>
                 <div class="fc-bucket" id="type-peels-facials">
@@ -2178,8 +2125,8 @@
                         <span class="fc-bucket__line" aria-hidden="true"></span>
                         <span class="fc-bucket__count">9 treatments</span>
                     </div>
-                    <div class="row g-4 fc-grid" role="region" aria-label="Peels and Facials face treatments">
-                        <div class="col-12 col-md-4 col-xl-3 d-flex">
+                    <div class="dz-carousel-track-wrapper">
+                        <div class="dz-carousel-track" role="region" aria-label="Peels and Facials face treatments">
                             <article class="dz-treatment-card">
                                 <div class="dz-card-media">
                                     <img src="images/home/Korean-Skin.webp" alt="D&rsquo;Zen Korean Skin"
@@ -2205,8 +2152,6 @@
                                     </div>
                                 </div>
                             </article>
-                        </div>
-                        <div class="col-12 col-md-4 col-xl-3 d-flex">
                             <article class="dz-treatment-card">
                                 <div class="dz-card-media">
                                     <img src="images/pigmentation/Illumine-Skin-Infusion.webp"
@@ -2235,8 +2180,6 @@
                                     </div>
                                 </div>
                             </article>
-                        </div>
-                        <div class="col-12 col-md-4 col-xl-3 d-flex">
                             <article class="dz-treatment-card">
                                 <div class="dz-card-media">
                                     <img src="images/home/Dull-Skin.webp" alt="Lumi O2 Ritual" class="dz-card-img"
@@ -2262,8 +2205,6 @@
                                     </div>
                                 </div>
                             </article>
-                        </div>
-                        <div class="col-12 col-md-4 col-xl-3 d-flex">
                             <article class="dz-treatment-card">
                                 <div class="dz-card-media">
                                     <img src="images/home/Dull-Skin.webp" alt="Oxy-Facial" class="dz-card-img"
@@ -2290,8 +2231,6 @@
                                     </div>
                                 </div>
                             </article>
-                        </div>
-                        <div class="col-12 col-md-4 col-xl-3 d-flex">
                             <article class="dz-treatment-card">
                                 <div class="dz-card-media">
                                     <img src="images/pigmentation/chemical-peel.webp" alt="Chemical Peels"
@@ -2318,8 +2257,6 @@
                                     </div>
                                 </div>
                             </article>
-                        </div>
-                        <div class="col-12 col-md-4 col-xl-3 d-flex">
                             <article class="dz-treatment-card">
                                 <div class="dz-card-media">
                                     <img src="images/pigmentation/Medical-Grade-Skin-Brightening.webp"
@@ -2346,8 +2283,6 @@
                                     </div>
                                 </div>
                             </article>
-                        </div>
-                        <div class="col-12 col-md-4 col-xl-3 d-flex">
                             <article class="dz-treatment-card">
                                 <div class="dz-card-media">
                                     <img src="images/home/Skin-Re-Surface1.webp" alt="HydraFacial" class="dz-card-img"
@@ -2373,8 +2308,6 @@
                                     </div>
                                 </div>
                             </article>
-                        </div>
-                        <div class="col-12 col-md-4 col-xl-3 d-flex">
                             <article class="dz-treatment-card">
                                 <div class="dz-card-media">
                                     <img src="images/pigmentation/Tanned-Skin.webp" alt="Photofacial"
@@ -2400,8 +2333,6 @@
                                     </div>
                                 </div>
                             </article>
-                        </div>
-                        <div class="col-12 col-md-4 col-xl-3 d-flex">
                             <article class="dz-treatment-card">
                                 <div class="dz-card-media">
                                     <img src="images/pigmentation/Medi-facials.webp" alt="Medifacials"
@@ -2427,8 +2358,6 @@
                                     </div>
                                 </div>
                             </article>
-                        </div>
-                        <div class="col-12 col-md-4 col-xl-3 d-flex">
                             <article class="dz-treatment-card">
                                 <div class="dz-card-media">
                                     <img src="images/home/Aesthetics.webp" alt="Glow Facial" class="dz-card-img"
@@ -2454,8 +2383,6 @@
                                     </div>
                                 </div>
                             </article>
-                        </div>
-                        <div class="col-12 col-md-4 col-xl-3 d-flex">
                             <article class="dz-treatment-card">
                                 <div class="dz-card-media">
                                     <img src="images/home/Uneven-Texture.webp" alt="Dermaplaning" class="dz-card-img"
@@ -2481,7 +2408,7 @@
                                     </div>
                                 </div>
                             </article>
-                        </div>
+                    </div>
                     </div>
                 </div>
                 <div class="fc-bucket" id="type-regenerative">
@@ -2490,8 +2417,8 @@
                         <span class="fc-bucket__line" aria-hidden="true"></span>
                         <span class="fc-bucket__count">5 treatments</span>
                     </div>
-                    <div class="row g-4 fc-grid" role="region" aria-label="Regenerative face treatments">
-                        <div class="col-12 col-md-4 col-xl-3 d-flex">
+                    <div class="dz-carousel-track-wrapper">
+                        <div class="dz-carousel-track" role="region" aria-label="Regenerative face treatments">
                             <article class="dz-treatment-card">
                                 <div class="dz-card-media">
                                     <img src="images/home/Skin-Longevity.webp" alt="K-Rejuve Treatment"
@@ -2517,8 +2444,6 @@
                                     </div>
                                 </div>
                             </article>
-                        </div>
-                        <div class="col-12 col-md-4 col-xl-3 d-flex">
                             <article class="dz-treatment-card">
                                 <div class="dz-card-media">
                                     <img src="images/under-eye-darkness/PRP.webp"
@@ -2546,8 +2471,6 @@
                                     </div>
                                 </div>
                             </article>
-                        </div>
-                        <div class="col-12 col-md-4 col-xl-3 d-flex">
                             <article class="dz-treatment-card">
                                 <div class="dz-card-media">
                                     <img src="images/pigmentation/BioRevive.webp" alt="Biorevive" class="dz-card-img"
@@ -2573,8 +2496,6 @@
                                     </div>
                                 </div>
                             </article>
-                        </div>
-                        <div class="col-12 col-md-4 col-xl-3 d-flex">
                             <article class="dz-treatment-card">
                                 <div class="dz-card-media">
                                     <img src="images/pigmentation/Advanced-Depigmentation-Peels.webp"
@@ -2601,8 +2522,6 @@
                                     </div>
                                 </div>
                             </article>
-                        </div>
-                        <div class="col-12 col-md-4 col-xl-3 d-flex">
                             <article class="dz-treatment-card">
                                 <div class="dz-card-media">
                                     <img src="images/pigmentation/Microneedling-with-Regenerative.webp"
@@ -2629,7 +2548,7 @@
                                     </div>
                                 </div>
                             </article>
-                        </div>
+                    </div>
                     </div>
                 </div>
             </div>
