@@ -137,7 +137,7 @@
 
     <!-- Base styles and variable sheets -->
     <link rel="stylesheet" href="main.css" />
-    <link rel="stylesheet" href="styles.css?v=11.9" />
+    <link rel="stylesheet" href="styles.css?v=13.0" />
 
     <!-- Tailwind CSS (without preflight resets) -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js"></script>
@@ -303,6 +303,84 @@
         }
 
         /* ── Recommended treatments: 4 Clinical Buckets (Editorial, No Boxes, No Numbers, Compact) ── */
+        /* Clinical Overview: 3-column desktop layout */
+        html body.dz-page-pigmentation #overview .pg-overview-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 28px;
+            max-width: none;
+        }
+
+        html body.dz-page-pigmentation #overview .pg-overview-img-col {
+            display: none;
+        }
+
+        @media (max-width: 991.98px) {
+            html body.dz-page-pigmentation #overview .pg-overview-video-col {
+                width: 100%;
+                max-width: 340px;
+                margin: 0 auto;
+            }
+        }
+
+        @media (min-width: 992px) {
+            html body.dz-page-pigmentation #overview .pg-overview-grid {
+                display: grid;
+                grid-template-columns: clamp(235px, 22vw, 290px) minmax(0, 1fr) clamp(235px, 22vw, 290px);
+                gap: clamp(24px, 3vw, 44px);
+                align-items: stretch;
+            }
+
+            html body.dz-page-pigmentation #overview .pg-overview-video-col,
+            html body.dz-page-pigmentation #overview .pg-overview-img-col {
+                display: flex;
+                align-items: stretch;
+                min-width: 0;
+            }
+
+            html body.dz-page-pigmentation #overview .sig-arch-wrap {
+                width: 100%;
+                height: 100%;
+                padding: 0;
+                align-items: stretch;
+            }
+
+            html body.dz-page-pigmentation #overview .sig-oval-frame.sig-oval-frame--video {
+                width: 100% !important;
+                max-width: none !important;
+                height: 100% !important;
+                min-height: clamp(440px, 37vw, 515px);
+                aspect-ratio: auto !important;
+            }
+
+            html body.dz-page-pigmentation #overview .hf-understanding-body {
+                align-self: center;
+                padding-left: 0 !important;
+            }
+
+            html body.dz-page-pigmentation #overview .pg-intro-split__img {
+                width: 100%;
+                height: 100%;
+                min-height: clamp(440px, 37vw, 515px);
+                margin: 0;
+                padding: 0;
+                background: transparent;
+                border: none;
+                border-radius: 500px 500px 10px 10px;
+                overflow: hidden;
+                box-shadow: none;
+            }
+
+            html body.dz-page-pigmentation #overview .pg-intro-split__img img {
+                display: block;
+                width: 100%;
+                height: 100%;
+                aspect-ratio: auto;
+                object-fit: cover;
+                border-radius: 0;
+            }
+        }
+
         #recommended {
             padding: 50px 0 0;
         }
@@ -312,7 +390,7 @@
             grid-template-columns: repeat(2, minmax(0, 1fr));
             column-gap: clamp(36px, 5vw, 68px);
             row-gap: clamp(28px, 3.5vw, 40px);
-            max-width: 1080px;
+            max-width: none;
             margin: 0 auto;
         }
 
@@ -957,9 +1035,9 @@
         }
 
         .pg-reviews .review-widget {
-            max-width: 1180px;
+            max-width: none;
             margin: 0 auto;
-            padding: 0 clamp(20px, 4vw, 40px) 30px;
+            padding: 0 0 30px;
             min-height: 200px;
             margin-top: -35px !important;
         }
@@ -1714,10 +1792,10 @@
             display: flex;
             align-items: center;
             gap: 8px;
-            max-width: 1200px;
+            max-width: none;
             height: 62px;
             margin: 0 auto;
-            padding: 0 clamp(16px, 3vw, 24px);
+            padding: 0 var(--dz-header-px);
             overflow-x: auto;
             overflow-y: hidden;
             scrollbar-width: none;
@@ -2108,6 +2186,7 @@
 
         :where(.dz-hf-layout) .hf-why-minimal-grid {
             grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
         }
 
         /* Related cards: centre-align content */
@@ -2142,7 +2221,7 @@
                 display: grid;
                 grid-template-columns: repeat(4, minmax(0, 1fr));
                 gap: 20px;
-                max-width: 1140px;
+                max-width: none;
                 margin: 0 auto;
                 overflow: visible;
                 cursor: default;
@@ -2166,6 +2245,79 @@
 
         html body.dz-page-pigmentation #related-services .bx-related-track .hf-related-card__action {
             justify-content: center;
+        }
+
+        /* Why D'Zen pillars: glass box + 3-line clamp + Read More toggle */
+        html body.dz-page-pigmentation #why-dzen .hf-why-minimal-item {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(232, 201, 154, 0.35);
+            border-radius: 20px;
+            -webkit-backdrop-filter: blur(14px);
+            backdrop-filter: blur(14px);
+            padding: 26px 22px 24px;
+            align-items: center;
+            transition: background 0.3s ease, border-color 0.3s ease;
+        }
+
+        html body.dz-page-pigmentation #why-dzen .hf-why-minimal-item:hover {
+            background: rgba(255, 255, 255, 0.12);
+            border-color: rgba(232, 201, 154, 0.6);
+        }
+
+        html body.dz-page-pigmentation #why-dzen .hf-why-minimal-desc {
+            display: -webkit-box;
+            -webkit-box-orient: vertical;
+            -webkit-line-clamp: 3;
+            overflow: hidden;
+            margin-bottom: 12px;
+        }
+
+        html body.dz-page-pigmentation #why-dzen .hf-why-minimal-item.is-expanded .hf-why-minimal-desc {
+            display: block;
+            -webkit-line-clamp: unset;
+            overflow: visible;
+        }
+
+        html body.dz-page-pigmentation #why-dzen .hf-why-more {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: auto;
+            padding: 0;
+            background: none;
+            border: 0;
+            font-family: var(--sans, 'Inter', system-ui, sans-serif);
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.02em;
+            color: #FAF9F6 !important;
+            -webkit-text-fill-color: #FAF9F6 !important;
+            cursor: pointer;
+            transition: gap 0.25s ease;
+        }
+
+        html body.dz-page-pigmentation #why-dzen .hf-why-more:hover {
+            gap: 10px;
+        }
+
+        html body.dz-page-pigmentation #why-dzen .hf-why-more:hover span {
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        /* Hidden when the text already fits in three lines */
+        html body.dz-page-pigmentation #why-dzen .hf-why-minimal-item.no-overflow .hf-why-more {
+            display: none;
+        }
+
+        @media (max-width: 991.98px) {
+            html body.dz-page-pigmentation #why-dzen .hf-why-minimal-grid {
+                gap: 18px;
+            }
+
+            html body.dz-page-pigmentation #why-dzen .hf-why-minimal-item {
+                padding: 22px 18px 20px;
+            }
         }
     </style>
 
@@ -2218,8 +2370,8 @@
                         confidence.</p>
                 </div>
 
-                <div class="row align-items-center g-4 g-lg-5 justify-content-center hf-understanding-row">
-                    <div class="col-lg-5">
+                <div class="pg-overview-grid hf-understanding-row">
+                    <div class="pg-overview-video-col">
                         <!-- YouTube Short in the signature frame (same as laser-hair-removal.html) -->
                         <div class="sig-arch-wrap">
                             <div class="sig-arch-glow"></div>
@@ -2241,7 +2393,7 @@
                         </div>
                     </div>
 
-                    <div class="col-lg-7 hf-understanding-body">
+                    <div class="hf-understanding-body">
                         <p class="hf-lead hf-understanding-lead mb-3">
                             For most patients, the breakouts are only half the problem &mdash; the marks and scars left
                             behind once the skin has healed can be even harder to live with, and are usually what
@@ -2263,6 +2415,12 @@
                             <span>Book Consultation</span>
                             <img src="nemonic1.png" class="btn-icon" alt="icon" />
                         </a>
+                    </div>
+
+                    <div class="pg-overview-img-col">
+                        <figure class="pg-intro-split__img">
+                            <img src="images/home/Acne-Scars.webp" alt="Clinical acne scar assessment and treatment" loading="lazy" decoding="async" />
+                        </figure>
                     </div>
                 </div>
             </div>
@@ -2812,7 +2970,7 @@
         <!-- ═══════════════════════════════════════════════════════════
              THE D'ZEN APPROACH / WHY D'ZEN
              ═══════════════════════════════════════════════════════════ -->
-        <section class="hf-why-section" id="why-dzen" aria-labelledby="why-title">
+        <section class="hf-why-section" id="why-dzen" aria-labelledby="why-title" style="background: linear-gradient(35deg, #4b2b20 0%, #783b10 100%), url('photos/contour-texture.webp') repeat !important;">
             <div class="container">
                 <div class="text-center max-w-3xl mx-auto mb-4">
                     <span class="hf-eyebrow mb-2">THE D’ZEN APPROACH</span>
@@ -2839,6 +2997,9 @@
                             considered combination of technologies and techniques, chosen for the scar type, skin
                             condition and desired outcome &mdash; without unnecessary intervention.
                         </p>
+                        <button type="button" class="hf-why-more" aria-expanded="false">
+                            <span>Read More</span>
+                        </button>
                     </div>
                     <div class="hf-why-minimal-item">
                         <span class="pg-rec__tag mb-2 d-inline-block"
@@ -2851,6 +3012,9 @@
                             recognise the role of skin barrier health, inflammation and relevant internal factors in the
                             wider journey towards healthier-looking skin.
                         </p>
+                        <button type="button" class="hf-why-more" aria-expanded="false">
+                            <span>Read More</span>
+                        </button>
                     </div>
                     <div class="hf-why-minimal-item">
                         <span class="pg-rec__tag mb-2 d-inline-block"
@@ -2863,10 +3027,13 @@
                             appearance of scars, improve skin quality and restore confidence while respecting the skin's
                             natural character.
                         </p>
+                        <button type="button" class="hf-why-more" aria-expanded="false">
+                            <span>Read More</span>
+                        </button>
                     </div>
                 </div>
 
-                <div class="text-center mt-3">
+                <div class="text-center mt-4">
                     <p
                         style="font-family: 'Playfair Display', Georgia, serif; font-style: italic; font-size: 1.25rem; color: #DFC09C; max-width: 650px; margin: 0 auto; line-height: 1.6;">
                         &ldquo;Because better skin is not about correcting everything. It is about finding the right
@@ -3423,7 +3590,7 @@
 
     <!-- Scripts -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="include/include.js?v=7"></script>
+    <script src="include/include.js?v=9"></script>
     <script src="script.js?v=3.3"></script>
     <script>
         // ── Global Video Filtering Function ──
@@ -4217,6 +4384,41 @@
             } else {
                 initAll();
             }
+        })();
+    </script>
+    <script>
+        // Why D'Zen pillars: description is clamped to three lines; "Read More" expands it
+        // (and reads "Read Less" when open). The button hides when the text already fits.
+        (function () {
+            var groups = [
+                { item: '#why-dzen .hf-why-minimal-item', desc: '.hf-why-minimal-desc' },
+                { item: '#causes .service-arch-card', desc: '.service-arch-card__body p' }
+            ];
+            var entries = [];
+            groups.forEach(function (g) {
+                document.querySelectorAll(g.item).forEach(function (item) {
+                    var d = item.querySelector(g.desc);
+                    var b = item.querySelector('.hf-why-more');
+                    if (d && b) entries.push({ item: item, desc: d, btn: b });
+                });
+            });
+            function measure() {
+                entries.forEach(function (e) {
+                    if (e.item.classList.contains('is-expanded')) return;
+                    e.item.classList.toggle('no-overflow', e.desc.scrollHeight <= e.desc.clientHeight + 1);
+                });
+            }
+            entries.forEach(function (e) {
+                e.btn.addEventListener('click', function (ev) {
+                    ev.stopPropagation();
+                    var open = e.item.classList.toggle('is-expanded');
+                    e.btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+                    e.btn.querySelector('span').textContent = open ? 'Read Less' : 'Read More';
+                });
+            });
+            measure();
+            window.addEventListener('load', measure);
+            window.addEventListener('resize', measure);
         })();
     </script>
 </body>

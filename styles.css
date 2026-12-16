@@ -3,6 +3,10 @@
    Contains styling for Navbar and Hero Slider sections
    ========================================================= */
 
+:root {
+    --dz-header-px: clamp(20px, 4vw, 56px);
+}
+
 html,
 body {
     overflow-x: hidden;
@@ -33,7 +37,7 @@ body {
     width: 100%;
     max-width: none;
     height: 80px;
-    padding: 2px clamp(20px, 4vw, 56px);
+    padding: 2px var(--dz-header-px);
     border-radius: 0;
     box-sizing: border-box;
 
@@ -68,7 +72,7 @@ body {
     flex: 1 1 0;
     min-width: 0;
     justify-content: flex-start;
-    padding-right: clamp(50px, 5vw, 76px);
+    padding-right: clamp(38px, 3.8vw, 68px);
 }
 
 .pnav__links {
@@ -87,17 +91,22 @@ body {
     display: inline-flex;
     align-items: center;
     height: 36px;
-    padding: 0 14px;
+    padding: 0 clamp(6px, 0.65vw, 12px);
     font-family: var(--sans, 'Inter', system-ui, sans-serif);
-    font-size: 13.5px;
+    font-size: 14px;
     font-weight: 500;
     color: #3A2418;
     text-decoration: none;
-    letter-spacing: 0.01em;
+    letter-spacing: 0.02em;
     border-radius: 999px;
     transition: background 0.2s ease, color 0.2s ease;
     white-space: nowrap;
     text-shadow: none;
+}
+
+.pnav__links > li > a {
+    text-transform: uppercase;
+    font-size: 14px;
 }
 
 .pnav__links a:hover {
@@ -159,7 +168,6 @@ body {
 }
 
 .pnav__item--has-drop:hover .pnav__dropdown,
-.pnav__item--has-drop:focus-within .pnav__dropdown,
 .pnav__item--has-drop.is-open .pnav__dropdown {
     opacity: 1;
     visibility: visible;
@@ -202,8 +210,8 @@ html body .pnav .pnav__dropdown a:hover {
     position: absolute;
     top: calc(100% - 4px);
     left: 50%;
-    width: min(920px, calc(100vw - 48px));
-    padding: 26px 30px;
+    width: min(800px, calc(100vw - 48px));
+    padding: 24px 28px;
     background: #FDF8F3;
     border: 1px solid rgba(139, 69, 19, 0.18);
     border-radius: 22px;
@@ -227,7 +235,6 @@ html body .pnav .pnav__dropdown a:hover {
 }
 
 .pnav__item--has-mega:hover .pnav__mega,
-.pnav__item--has-mega:focus-within .pnav__mega,
 .pnav__item--has-mega.is-open .pnav__mega {
     opacity: 1;
     visibility: visible;
@@ -236,15 +243,92 @@ html body .pnav .pnav__dropdown a:hover {
     transition: opacity 0.18s ease 0s, transform 0.18s ease 0s, visibility 0s 0s;
 }
 
-.pnav__mega-grid {
+.pnav__mega-layout {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: 240px minmax(0, 1fr);
     gap: 28px;
+    align-items: start;
 }
 
-.pnav__mega-col + .pnav__mega-col {
-    border-left: 1px solid rgba(139, 69, 19, 0.14);
-    padding-left: 28px;
+.pnav__mega-sidebar {
+    display: flex;
+    flex-direction: column;
+    border-right: 1px solid rgba(139, 69, 19, 0.14);
+    padding-right: 20px;
+}
+
+html body .pnav .pnav__links .pnav__mega .pnav__mega-tab {
+    appearance: none;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid rgba(139, 69, 19, 0.12);
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: auto;
+    padding: 12px 10px;
+    border-radius: 8px;
+    font-family: var(--serif, 'Playfair Display', Georgia, serif);
+    font-size: 16.5px;
+    font-weight: 400;
+    line-height: 1.3;
+    letter-spacing: 0;
+    text-transform: none;
+    color: #4B2B20 !important;
+    text-shadow: none !important;
+    text-align: left;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease, padding-left 0.2s ease;
+}
+
+.pnav__mega-tab:last-child {
+    border-bottom: none;
+}
+
+html body .pnav .pnav__links .pnav__mega .pnav__mega-tab:hover,
+html body .pnav .pnav__links .pnav__mega .pnav__mega-tab.is-active {
+    background: rgba(139, 69, 19, 0.08) !important;
+    color: #8B4513 !important;
+    padding-left: 14px;
+}
+
+.pnav__mega-arrow {
+    font-family: var(--sans, 'Inter', system-ui, sans-serif);
+    font-size: 14px;
+    opacity: 0.45;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.pnav__mega-tab:hover .pnav__mega-arrow,
+.pnav__mega-tab.is-active .pnav__mega-arrow {
+    opacity: 1;
+    transform: translateX(3px);
+}
+
+.pnav__mega-content {
+    min-width: 0;
+}
+
+.pnav__mega-panel[hidden] {
+    display: none;
+}
+
+.pnav__mega-panel.is-active {
+    display: block;
+}
+
+.pnav__mega-list--cols {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 18px;
+    row-gap: 2px;
+}
+
+.pnav__mega-list--cols li + li {
+    margin-top: 0;
 }
 
 .pnav__mega-eyebrow {
@@ -399,7 +483,7 @@ html body .pnav .pnav__mega-all:hover span {
     flex: 1 1 0;
     min-width: 0;
     justify-content: flex-end;
-    padding-left: clamp(50px, 5vw, 76px);
+    padding-left: clamp(38px, 3.8vw, 68px);
 }
 
 .pnav__icon {
@@ -534,14 +618,41 @@ html body .pnav .pnav__mega-all:hover span {
 }
 
 /* ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚ÂÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚ÂÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ Responsive ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚ÂÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚ÂÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ */
-@media (min-width: 993px) and (max-width: 1240px) {
-    .pnav {
-        padding: 2px clamp(16px, 2.2vw, 32px);
+@media (min-width: 1241px) and (max-width: 1365px) {
+    .pnav__links > li > a {
+        padding: 0 7px;
+        font-size: 12.5px;
     }
 
-    .pnav__links a {
-        padding: 0 10px;
-        font-size: 12.5px;
+    .pnav__left {
+        padding-right: clamp(36px, 3.6vw, 56px);
+    }
+
+    .pnav__right {
+        padding-left: clamp(36px, 3.6vw, 56px);
+    }
+}
+
+@media (min-width: 993px) and (max-width: 1240px) {
+    :root {
+        --dz-header-px: clamp(16px, 2.2vw, 32px);
+    }
+
+    .pnav {
+        padding: 2px var(--dz-header-px);
+    }
+
+    .pnav__links > li > a {
+        padding: 0 4px;
+        font-size: 10.5px;
+    }
+
+    .pnav__left {
+        padding-right: clamp(36px, 4vw, 54px);
+    }
+
+    .pnav__right {
+        padding-left: clamp(36px, 4vw, 54px);
     }
 
     .pnav__cta {
@@ -552,11 +663,15 @@ html body .pnav .pnav__mega-all:hover span {
 }
 
 @media (max-width: 992px) {
+    :root {
+        --dz-header-px: 16px;
+    }
+
     .pnav {
         top: 0;
         width: 100%;
         height: 62px;
-        padding: 0 16px;
+        padding: 0 var(--dz-header-px);
     }
 
     .pnav__left {
@@ -776,7 +891,12 @@ html body .pnav .pnav__mega-all:hover span {
 }
 
 .pnav-drawer__list li {
-    border-bottom: 1px solid rgba(139, 69, 19, 0.08);
+    border-bottom: 1px solid rgba(139, 69, 19, 0.24);
+    transition: border-color 0.25s ease;
+}
+
+.pnav-drawer__list li:hover {
+    border-bottom-color: rgba(139, 69, 19, 0.55);
 }
 
 .pnav-drawer__list a {
@@ -785,7 +905,9 @@ html body .pnav .pnav__mega-all:hover span {
     justify-content: space-between;
     gap: 12px;
     font-family: var(--serif, 'Playfair Display', Georgia, serif);
-    font-size: clamp(18px, 2vw, 22px);
+    font-size: clamp(16px, 1.75vw, 20px);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
     line-height: 1.25;
     color: #4b2b20 !important;
     text-decoration: none;
@@ -793,15 +915,116 @@ html body .pnav .pnav__mega-all:hover span {
     transition: color 0.25s ease, padding-left 0.25s ease;
 }
 
+.pnav-drawer__quick {
+    display: none;
+}
+
 @media (min-width: 993px) {
     .pnav-drawer__item--mobile-only {
         display: none;
     }
 
-    /* Only six items show here, so give each more room (scales with the viewport
-       height) instead of leaving the lower half of the drawer empty */
+    .pnav-drawer__body {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 20px 32px 28px;
+    }
+
+    /* Six links at the top, clinic locations + Book Online filling the lower drawer */
     .pnav-drawer__list a {
-        padding: clamp(14px, 2.6vh, 28px) 0;
+        font-size: 17px;
+        padding: clamp(13px, 1.8vh, 22px) 4px;
+    }
+
+    .pnav-drawer__quick {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        margin-top: 22px;
+    }
+
+    .pnav-drawer.is-stepped .pnav-drawer__quick {
+        display: none;
+    }
+
+    .pnav-drawer__quick-card {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        padding: 15px 18px;
+        border-radius: 14px;
+        border: 1px solid rgba(139, 69, 19, 0.28);
+        background: rgba(255, 255, 255, 0.52);
+        text-decoration: none !important;
+        transition: border-color 0.25s ease, background 0.25s ease, transform 0.25s ease;
+    }
+
+    a.pnav-drawer__quick-card--book:hover {
+        border-color: rgba(139, 69, 19, 0.58);
+        background: rgba(255, 255, 255, 0.85);
+    }
+
+    .pnav-drawer__quick-info {
+        min-width: 0;
+        flex: 1 1 auto;
+    }
+
+    .pnav-drawer__quick-city {
+        display: block;
+        font-family: var(--sans, 'Inter', system-ui, sans-serif);
+        font-size: 11.5px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: #4b2b20;
+        margin-bottom: 4px;
+    }
+
+    html body .pnav-drawer__quick-addr {
+        margin: 0 !important;
+        font-family: var(--sans, 'Inter', system-ui, sans-serif) !important;
+        font-size: 12.5px !important;
+        line-height: 1.45 !important;
+        color: #5C4A3A !important;
+    }
+
+    .pnav-drawer__quick-book-label {
+        font-family: var(--sans, 'Inter', system-ui, sans-serif);
+        font-size: 13.5px;
+        font-weight: 500;
+        color: #4b2b20;
+        letter-spacing: 0.01em;
+    }
+
+    .pnav-drawer__quick-actions {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-shrink: 0;
+    }
+
+    .pnav-drawer__quick-icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        border: 1px solid rgba(139, 69, 19, 0.42);
+        color: #8B4513 !important;
+        background: transparent;
+        text-decoration: none !important;
+        flex-shrink: 0;
+        transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .pnav-drawer__quick-icon:hover,
+    a.pnav-drawer__quick-card--book:hover .pnav-drawer__quick-icon {
+        background: #8B4513;
+        border-color: #8B4513;
+        color: #FAF9F6 !important;
     }
 }
 
@@ -16918,5 +17141,207 @@ html body :is(#treatments, .dz-treatments-page .dz-treatment-section) .dz-treatm
     html body :is(#treatments, .dz-treatments-page .dz-treatment-section) .dz-treatment-card .dz-card-media {
         flex-basis: 220px;
         height: 220px;
+    }
+}
+
+/* =========================================================
+   GLOBAL SECTION HORIZONTAL ALIGNMENT (Match Header Padding)
+   ========================================================= */
+html body :is(
+    .container,
+    .container-sm,
+    .container-md,
+    .container-lg,
+    .container-xl,
+    .container-xxl,
+    .container-fluid
+),
+html body.hf-page :is(.container, .container-sm, .container-md, .container-lg, .container-xl, .container-xxl),
+html body:where(.dz-hf-layout) :is(.container, .container-sm, .container-md, .container-lg, .container-xl, .container-xxl),
+html body .service-arch-section .container,
+html body .clinic-locations-section > .container,
+html body .clinic-locations-section .container,
+html body .contact-section > .container,
+html body .contact-section .container,
+html body .ct-locations > .container,
+html body .instagram-section .container,
+html body .breadcrumb-header .container,
+html body .media-coverage .container,
+html body .concerns-section .container,
+html body .hf-why-section .container,
+html body .hf-hero .container,
+html body .hf-protocol-section .container,
+html body .lhr-protocol-section .container,
+html body #related-services .container,
+html body .ds-combined > .container,
+html body .md-features > .container,
+html body .adz .container,
+html body:where(.dz-page-about-clinic) #clinic-commitment .container,
+html body:where(.dz-page-philosophy) #locations > .container,
+html body :is(
+    .about-v2__container,
+    .philosophy-strip-inner,
+    .doctors-v2__container,
+    .trainer-v3-container,
+    .tst-panel,
+    .instagram-section .insta-panel,
+    .ab-wrap
+),
+html body #testimonials .review-widget,
+html body #social .social-feed-widget,
+html body .testimonials-content-box {
+    width: 100% !important;
+    max-width: none !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    padding-left: var(--dz-header-px) !important;
+    padding-right: var(--dz-header-px) !important;
+    box-sizing: border-box !important;
+}
+
+html body .hero-content,
+html body .sig-panel,
+html body .embossed-section,
+html body .footer-cta-card {
+    padding-left: var(--dz-header-px) !important;
+    padding-right: var(--dz-header-px) !important;
+}
+
+html body .sig-panel:not(.sig-panel--intro) .sig-panel-inner,
+html body.hf-page[class*="dz-page-"] #related-services :is(.bx-related-track, .hf-related-track),
+html body.hf-page.dz-hf-layout :is(
+    .hf-why-minimal-grid,
+    .hf-concerns-minimal-grid,
+    .hf-understanding-row,
+    .hf-minimal-steps-grid,
+    .hf-results-editorial-grid
+),
+html body :is(
+    .tm-slider,
+    .opt12-slider-viewport,
+    .hf-understanding-row,
+    .hf-minimal-steps-grid,
+    .hf-journey-grid,
+    .hf-why-minimal-grid,
+    .hf-concerns-minimal-grid,
+    .hf-results-editorial-grid,
+    .outdated-grid,
+    .ox-benefits-row,
+    .bx-benefits-row,
+    .bx-address-grid,
+    .bx-why-grid,
+    .bx-overview-list,
+    .bx-risk-list,
+    .ox-checks,
+    .bx-checks,
+    .pg-buckets-grid,
+    .lhr-why-row,
+    .lhr-results-wrap,
+    .lhr-areas-scroll-wrapper,
+    .lhr-waves-scroll-track,
+    #protocol .hf-why-minimal-grid,
+    #related-services .hf-related-scroll-container,
+    #related-services .bx-related-track,
+    .tst-video-grid,
+    .tst-reviews-grid,
+    .tst-reviews-summary,
+    .tst-tabs,
+    .partners-marquee-container,
+    .wt-edu-row,
+    .wt-courses,
+    .wt-gallery,
+    .wt-schedule-banner,
+    .wt-reg,
+    .jr-featured,
+    .jr-grid,
+    .jr-news,
+    .pb-plans,
+    #pillars .hf-concerns-minimal-grid,
+    .pb-quotes,
+    .cn-causes-grid,
+    .cn-treat-grid,
+    .cn-treat-grid--3,
+    .cn-care-grid,
+    .cn-doctor,
+    .ds-pair,
+    .ac-vows,
+    .azb-panel,
+    .azb-quote,
+    .azc,
+    .adz-split,
+    .adz-values,
+    .adz-story,
+    .adz-story .adz-copy,
+    .adz-story .adz-lead,
+    .adz-story .adz-body,
+    .bx-toc.is-fixed .concerns-tabs-wrapper
+) {
+    max-width: none !important;
+}
+
+html body .bx-toc__track {
+    max-width: none !important;
+    padding-left: var(--dz-header-px) !important;
+    padding-right: var(--dz-header-px) !important;
+}
+
+html body .pg-reviews .review-widget,
+html body.hf-page.dz-hf-layout .container .hf-why-minimal-grid {
+    max-width: none !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+}
+
+@media (max-width: 767.98px) {
+    html body.dz-concern-page .dz-carousel-track-wrapper {
+        margin-left: calc(-1 * var(--dz-header-px));
+        margin-right: calc(-1 * var(--dz-header-px));
+    }
+
+    html body.dz-concern-page .dz-carousel-track {
+        padding-left: var(--dz-header-px);
+        padding-right: var(--dz-header-px);
+        scroll-padding-left: var(--dz-header-px);
+    }
+}
+
+html body .headlines-section .container .blog-cards-grid {
+    max-width: none !important;
+    width: 100% !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+}
+
+html body :is(.footer-top, .footer-disclaimer, .footer-bottom) {
+    max-width: none !important;
+    width: 100% !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    padding-left: var(--dz-header-px) !important;
+    padding-right: var(--dz-header-px) !important;
+    box-sizing: border-box !important;
+}
+
+html body .footer-divider {
+    max-width: none !important;
+    width: calc(100% - (2 * var(--dz-header-px))) !important;
+}
+
+/* Related Concerns / Services: centre-align row on desktop when fewer than 4 cards (not in a slider) */
+@media (min-width: 992px) {
+    html body.hf-page[class*="dz-page-"] #related-services :is(.bx-related-track, .hf-related-track):not(:has(.hf-related-card:nth-child(4))) {
+        display: flex !important;
+        flex-wrap: nowrap !important;
+        justify-content: center !important;
+        gap: 20px !important;
+        overflow: visible !important;
+        cursor: default !important;
+    }
+
+    html body.hf-page[class*="dz-page-"] #related-services :is(.bx-related-track, .hf-related-track):not(:has(.hf-related-card:nth-child(4))) .hf-related-card {
+        flex: 0 1 clamp(260px, 24%, 340px) !important;
+        width: 100% !important;
+        max-width: 340px !important;
+        cursor: default !important;
     }
 }

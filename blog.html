@@ -62,17 +62,17 @@
 
     <!-- Base styles and variable sheets -->
     <link rel="stylesheet" href="main.css" />
-    <link rel="stylesheet" href="styles.css?v=11.9" />
+    <link rel="stylesheet" href="styles.css?v=13.0" />
 
     <style>
-        /* Container standard width matching index.html */
+        /* Container width & horizontal padding aligned with site header */
         .container {
-            max-width: 1280px !important;
+            max-width: none !important;
             width: 100% !important;
             margin-left: auto !important;
             margin-right: auto !important;
-            padding-left: 24px !important;
-            padding-right: 24px !important;
+            padding-left: var(--dz-header-px) !important;
+            padding-right: var(--dz-header-px) !important;
         }
 
         /* Clean opaque navbar */
@@ -574,7 +574,7 @@
                 <div class="blog-card-grid-custom" id="blogGridContainer">
 
                     <!-- Article 1 -->
-                    <article class="blog-card-item" data-category="wellness">
+                    <article class="blog-card-item" data-category="brand">
                         <a href="post/beauty-beyond-the-surface" class="blog-card-inner">
                             <div class="blog-card-img-holder">
                                 <img src="images/home/Beauty-Beyond-the-Surface.webp" alt="Beauty Beyond the Surface"
@@ -616,7 +616,7 @@
                     </article>
 
                     <!-- Article 3 -->
-                    <article class="blog-card-item" data-category="wellness">
+                    <article class="blog-card-item" data-category="brand">
                         <a href="post/the-art-of-balance" class="blog-card-inner">
                             <div class="blog-card-img-holder">
                                 <img src="images/home/The-Art-of-Balance.webp" alt="The Art of Balance"
@@ -646,7 +646,7 @@
 
     <!-- Scripts -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="include/include.js?v=7"></script>
+    <script src="include/include.js?v=9"></script>
     <script src="script.js?v=3.3"></script>
 
     <!-- Blog category tabs -->
@@ -663,7 +663,8 @@
                         t.setAttribute('aria-selected', active ? 'true' : 'false');
                     });
                     cards.forEach(function (card) {
-                        var show = filter === 'latest' || card.getAttribute('data-category') === filter;
+                        var cats = (card.getAttribute('data-category') || '').split(/\s+/);
+                        var show = filter === 'latest' || cats.indexOf(filter) !== -1;
                         card.classList.toggle('is-hidden', !show);
                     });
                 });

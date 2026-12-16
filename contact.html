@@ -43,18 +43,18 @@
     <!-- Base styles and variable sheets -->
     <link rel="stylesheet" href="main.css" />
     <!-- Section Specific styles -->
-    <link rel="stylesheet" href="styles.css?v=11.9" />
+    <link rel="stylesheet" href="styles.css?v=13.0" />
 
     <style>
-        /* Match index.html section container max-width & padding */
+        /* Match header left/right padding across all section containers */
         .contact-section .container,
         .clinic-locations-section .container {
-            max-width: 1280px !important;
+            max-width: none !important;
             width: 100% !important;
             margin-left: auto !important;
             margin-right: auto !important;
-            padding-left: 24px !important;
-            padding-right: 24px !important;
+            padding-left: var(--dz-header-px) !important;
+            padding-right: var(--dz-header-px) !important;
         }
 
         /* Force opaque navbar to sit cleanly above the dark textured section */
@@ -462,7 +462,7 @@
         <div id="site-footer"></div>
 
         <!-- Project script controller -->
-        <script src="include/include.js?v=7"></script>
+        <script src="include/include.js?v=9"></script>
         <script src="script.js?v=3.3"></script>
 
         <!-- Contact Form Interactive Validation -->

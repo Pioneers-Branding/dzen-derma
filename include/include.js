@@ -48,58 +48,86 @@
                     </svg>
                 </a>
                 <div class="pnav__mega" role="region" aria-label="Aesthetics Menu">
-                    <div class="pnav__mega-grid">
-                        <!-- Column 1: By Concern -->
-                        <div class="pnav__mega-col">
-                            <span class="pnav__mega-eyebrow">EXPLORE</span>
-                            <h4 class="pnav__mega-title">By Concern</h4>
-                            <ul class="pnav__mega-list">
-                                <li><a href="#">Acne Scars</a></li>
-                                <li><a href="#">Pigmentation</a></li>
-                                <li><a href="#">Under Eye Darkness</a></li>
-                                <li><a href="#">Fine Lines &amp; Wrinkles</a></li>
-                                <li><a href="#">Sagging Skin</a></li>
-                                <li><a href="#">Double Chin</a></li>
-                                <li><a href="#">Bulky Face</a></li>
-                                <li><a href="#">Thin Lip Augmentation</a></li>
-                                <li><a href="#">Uneven Skin Texture</a></li>
-                            </ul>
-                            <a href="#" class="pnav__mega-all">View All Concerns <span>→</span></a>
+                    <div class="pnav__mega-layout">
+                        <!-- Left: Vertical Category Stack -->
+                        <div class="pnav__mega-sidebar" role="tablist" aria-label="Aesthetics Categories">
+                            <button type="button" class="pnav__mega-tab is-active" data-mega-target="area"
+                                role="tab" aria-selected="true" aria-controls="pnav-mega-panel-area">
+                                <span>By Area</span>
+                                <span class="pnav__mega-arrow" aria-hidden="true">→</span>
+                            </button>
+                            <button type="button" class="pnav__mega-tab" data-mega-target="treatment"
+                                role="tab" aria-selected="false" aria-controls="pnav-mega-panel-treatment">
+                                <span>By Treatment</span>
+                                <span class="pnav__mega-arrow" aria-hidden="true">→</span>
+                            </button>
+                            <button type="button" class="pnav__mega-tab" data-mega-target="concern"
+                                role="tab" aria-selected="false" aria-controls="pnav-mega-panel-concern">
+                                <span>By Concern</span>
+                                <span class="pnav__mega-arrow" aria-hidden="true">→</span>
+                            </button>
+                            <a href="#" class="pnav__mega-tab pnav__mega-tab--link">
+                                <span>Men's Aesthetics</span>
+                            </a>
+                            <a href="#" class="pnav__mega-tab pnav__mega-tab--link">
+                                <span>Pre-Bridal</span>
+                            </a>
+                            <a href="#" class="pnav__mega-tab pnav__mega-tab--link">
+                                <span>Signature Treatments</span>
+                            </a>
                         </div>
 
-                        <!-- Column 2: By Area -->
-                        <div class="pnav__mega-col">
-                            <span class="pnav__mega-eyebrow">EXPLORE</span>
-                            <h4 class="pnav__mega-title">By Area</h4>
-                            <ul class="pnav__mega-list pnav__mega-list--area">
-                                <li><a href="#">Face <span>→</span></a></li>
-                                <li><a href="#">Body <span>→</span></a></li>
-                                <li><a href="#">Hair <span>→</span></a></li>
-                                <li><a href="#">Ageing &amp; Longevity <span>→</span></a></li>
-                            </ul>
-                        </div>
+                        <!-- Right: Content Panels (By Area active by default) -->
+                        <div class="pnav__mega-content">
+                            <div class="pnav__mega-panel is-active" data-mega-panel="area" id="pnav-mega-panel-area" role="tabpanel">
+                                <span class="pnav__mega-eyebrow">EXPLORE</span>
+                                <h4 class="pnav__mega-title">By Area</h4>
+                                <ul class="pnav__mega-list pnav__mega-list--area">
+                                    <li><a href="#">Face <span>→</span></a></li>
+                                    <li><a href="#">Body <span>→</span></a></li>
+                                    <li><a href="#">Hair <span>→</span></a></li>
+                                    <li><a href="#">Ageing &amp; Longevity <span>→</span></a></li>
+                                </ul>
+                            </div>
 
-                        <!-- Column 3: By Treatment -->
-                        <div class="pnav__mega-col">
-                            <span class="pnav__mega-eyebrow">EXPLORE</span>
-                            <h4 class="pnav__mega-title">By Treatment</h4>
-                            <ul class="pnav__mega-list">
-                                <li><a href="#">Botox</a></li>
-                                <li><a href="#">Dermal Fillers</a></li>
-                                <li><a href="#">Skin Boosters</a></li>
-                                <li><a href="#">Hydrafacial</a></li>
-                                <li><a href="#">Laser Hair Reduction</a></li>
-                                <li><a href="#">RF Microneedling (Metamorph)</a></li>
-                                <li><a href="#">RIFU (HIFU + RF)</a></li>
-                                <li><a href="#">Chemical Peels</a></li>
-                                <li><a href="#">Regenerative Mesotherapy</a></li>
-                            </ul>
-                            <a href="#" class="pnav__mega-all">View All Treatments <span>→</span></a>
+                            <div class="pnav__mega-panel" data-mega-panel="treatment" id="pnav-mega-panel-treatment" role="tabpanel" hidden>
+                                <span class="pnav__mega-eyebrow">EXPLORE</span>
+                                <h4 class="pnav__mega-title">By Treatment</h4>
+                                <ul class="pnav__mega-list pnav__mega-list--cols">
+                                    <li><a href="#">Botox</a></li>
+                                    <li><a href="#">Dermal Fillers</a></li>
+                                    <li><a href="#">Skin Boosters</a></li>
+                                    <li><a href="#">Hydrafacial</a></li>
+                                    <li><a href="#">Laser Hair Reduction</a></li>
+                                    <li><a href="#">RF Microneedling (Metamorph)</a></li>
+                                    <li><a href="#">RIFU (HIFU + RF)</a></li>
+                                    <li><a href="#">Chemical Peels</a></li>
+                                    <li><a href="#">Regenerative Mesotherapy</a></li>
+                                </ul>
+                                <a href="#" class="pnav__mega-all">View All Treatments <span>→</span></a>
+                            </div>
+
+                            <div class="pnav__mega-panel" data-mega-panel="concern" id="pnav-mega-panel-concern" role="tabpanel" hidden>
+                                <span class="pnav__mega-eyebrow">EXPLORE</span>
+                                <h4 class="pnav__mega-title">By Concern</h4>
+                                <ul class="pnav__mega-list pnav__mega-list--cols">
+                                    <li><a href="#">Acne Scars</a></li>
+                                    <li><a href="#">Pigmentation</a></li>
+                                    <li><a href="#">Under Eye Darkness</a></li>
+                                    <li><a href="#">Fine Lines &amp; Wrinkles</a></li>
+                                    <li><a href="#">Sagging Skin</a></li>
+                                    <li><a href="#">Double Chin</a></li>
+                                    <li><a href="#">Bulky Face</a></li>
+                                    <li><a href="#">Thin Lip Augmentation</a></li>
+                                    <li><a href="#">Uneven Skin Texture</a></li>
+                                </ul>
+                                <a href="#" class="pnav__mega-all">View All Concerns <span>→</span></a>
+                            </div>
                         </div>
                     </div>
                 </div>
             </li>
-            <li><a href="#">Functional</a></li>
+            <li><a href="#">Functional Medicine</a></li>
         </ul>
     </div>
 
@@ -111,8 +139,8 @@
     <!-- Right: Right Nav Links + hamburger -->
     <div class="pnav__right">
         <ul class="pnav__links pnav__links--right" aria-label="Right navigation">
-            <li><a href="#">Wellness</a></li>
-            <li><a href="#">Regenerative</a></li>
+            <li><a href="#">Wellness &amp; Longevity</a></li>
+            <li><a href="#">Regenerative Aesthetics</a></li>
             <li><a href="#">Results Gallery</a></li>
         </ul>
         <button class="pnav__burger" id="pnav-burger" aria-label="Open menu">
@@ -148,7 +176,7 @@
             <li class="pnav-drawer__item--mobile-only"><a href="#" class="pnav-drawer__step" data-step="aesthetics" aria-haspopup="true"
                     aria-expanded="false" aria-controls="pnav-panel-aesthetics">Aesthetics <span>→</span></a></li>
             <li class="pnav-drawer__item--mobile-only"><a href="#">Functional Medicine <span>→</span></a></li>
-            <li class="pnav-drawer__item--mobile-only"><a href="#">Integrative Wellness &amp; Longevity <span>→</span></a></li>
+            <li class="pnav-drawer__item--mobile-only"><a href="#">Wellness &amp; Longevity <span>→</span></a></li>
             <li class="pnav-drawer__item--mobile-only"><a href="#">Regenerative Aesthetics <span>→</span></a></li>
             <li><a href="#">Signature Treatments <span>→</span></a></li>
             <li><a href="#">Men's Aesthetics <span>→</span></a></li>
@@ -203,6 +231,60 @@
                 <li><a href="#">Hair <span>→</span></a></li>
                 <li><a href="#">Ageing &amp; Longevity <span>→</span></a></li>
             </ul>
+        </div>
+    </div>
+
+    <!-- Desktop drawer footer cards: clinic locations & online booking -->
+    <div class="pnav-drawer__quick" aria-label="Clinic locations and quick booking">
+        <div class="pnav-drawer__quick-card">
+            <div class="pnav-drawer__quick-info">
+                <span class="pnav-drawer__quick-city">GURUGRAM</span>
+                <p class="pnav-drawer__quick-addr">Golf Course Road, Near DLF Phase 1, Sector 28, Gurugram.</p>
+            </div>
+            <div class="pnav-drawer__quick-actions">
+                <a href="https://wa.me/919773771610?text=Hi%20D%27Zen%20Derma%2C%20I%27d%20like%20to%20book%20a%20consultation%20at%20your%20Gurugram%20clinic."
+                    target="_blank" rel="noopener" class="pnav-drawer__quick-icon" aria-label="WhatsApp Gurugram clinic">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+                        <path d="M9.5 9.2c.2-.3.5-.3.7-.2l1.1.7c.2.1.3.4.2.6l-.4.7c.5.9 1.2 1.6 2.1 2.1l.7-.4c.2-.1.5 0 .6.2l.7 1.1c.1.2.1.5-.2.7-.6.5-1.4.6-2.2.3-2-.7-3.8-2.5-4.5-4.5-.3-.8-.2-1.6.2-2.3z" fill="currentColor" stroke="none"/>
+                    </svg>
+                </a>
+                <a href="tel:+919773771610" class="pnav-drawer__quick-icon" aria-label="Call Gurugram clinic">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+                        <path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2z"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+
+        <a href="contact.html" class="pnav-drawer__quick-card pnav-drawer__quick-card--book">
+            <span class="pnav-drawer__quick-book-label">Book Online</span>
+            <span class="pnav-drawer__quick-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="9 18 15 12 9 6" />
+                </svg>
+            </span>
+        </a>
+
+        <div class="pnav-drawer__quick-card">
+            <div class="pnav-drawer__quick-info">
+                <span class="pnav-drawer__quick-city">DELHI</span>
+                <p class="pnav-drawer__quick-addr">18A, Ring Rd, Near Havells, Lajpat Nagar 4, New Delhi.</p>
+            </div>
+            <div class="pnav-drawer__quick-actions">
+                <a href="https://wa.me/919773771610?text=Hi%20D%27Zen%20Derma%2C%20I%27d%20like%20to%20book%20a%20consultation%20at%20your%20Delhi%20clinic."
+                    target="_blank" rel="noopener" class="pnav-drawer__quick-icon" aria-label="WhatsApp Delhi clinic">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+                        <path d="M9.5 9.2c.2-.3.5-.3.7-.2l1.1.7c.2.1.3.4.2.6l-.4.7c.5.9 1.2 1.6 2.1 2.1l.7-.4c.2-.1.5 0 .6.2l.7 1.1c.1.2.1.5-.2.7-.6.5-1.4.6-2.2.3-2-.7-3.8-2.5-4.5-4.5-.3-.8-.2-1.6.2-2.3z" fill="currentColor" stroke="none"/>
+                    </svg>
+                </a>
+                <a href="tel:+919773771610" class="pnav-drawer__quick-icon" aria-label="Call Delhi clinic">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+                        <path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2z"/>
+                    </svg>
+                </a>
+            </div>
         </div>
     </div>
     </div>
@@ -644,7 +726,36 @@
         window.addEventListener('scroll', onScroll, { passive: true });
         onScroll();
 
-        // Desktop top-bar dropdown toggle (hover + grace timer + click/keyboard friendly)
+        // Aesthetics mega-menu vertical tabs (By Area shown by default)
+        const megaMenu = nav.querySelector('.pnav__mega');
+        function activateMegaPanel(target) {
+            if (!megaMenu) return;
+            megaMenu.querySelectorAll('.pnav__mega-tab[data-mega-target]').forEach(function (tab) {
+                const match = tab.getAttribute('data-mega-target') === target;
+                tab.classList.toggle('is-active', match);
+                tab.setAttribute('aria-selected', match ? 'true' : 'false');
+            });
+            megaMenu.querySelectorAll('.pnav__mega-panel[data-mega-panel]').forEach(function (panel) {
+                const match = panel.getAttribute('data-mega-panel') === target;
+                panel.classList.toggle('is-active', match);
+                panel.hidden = !match;
+            });
+        }
+        if (megaMenu) {
+            megaMenu.querySelectorAll('.pnav__mega-tab[data-mega-target]').forEach(function (tab) {
+                const target = tab.getAttribute('data-mega-target');
+                tab.addEventListener('mouseenter', function () {
+                    activateMegaPanel(target);
+                });
+                tab.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    activateMegaPanel(target);
+                    tab.blur();
+                });
+            });
+        }
+
+        // Desktop top-bar dropdown toggle (hover + grace timer)
         function closeDesktopDrops() {
             nav.querySelectorAll('.pnav__item--has-drop').forEach(function (item) {
                 if (item._hoverTimer) {
@@ -655,17 +766,13 @@
                 const t = item.querySelector('.pnav__drop-toggle');
                 if (t) t.setAttribute('aria-expanded', 'false');
             });
+            activateMegaPanel('area');
         }
         nav.querySelectorAll('.pnav__drop-toggle').forEach(function (toggle) {
             const parent = toggle.closest('.pnav__item--has-drop');
             toggle.addEventListener('click', function (e) {
                 e.preventDefault();
-                const willOpen = !parent.classList.contains('is-open');
-                closeDesktopDrops();
-                if (willOpen) {
-                    parent.classList.add('is-open');
-                    toggle.setAttribute('aria-expanded', 'true');
-                }
+                toggle.blur();
             });
             if (parent) {
                 parent.addEventListener('mouseenter', function () {
@@ -688,6 +795,9 @@
                     parent._hoverTimer = setTimeout(function () {
                         parent.classList.remove('is-open');
                         toggle.setAttribute('aria-expanded', 'false');
+                        if (parent.classList.contains('pnav__item--has-mega')) {
+                            activateMegaPanel('area');
+                        }
                     }, 220);
                 });
             }

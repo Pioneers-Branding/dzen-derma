@@ -115,7 +115,7 @@
     <!-- Base styles and variable sheets -->
     <link rel="stylesheet" href="main.css" />
     <!-- Section Specific styles -->
-    <link rel="stylesheet" href="styles.css?v=11.9" />
+    <link rel="stylesheet" href="styles.css?v=13.0" />
 
     <!-- Page-specific styles -->
     <style>
@@ -136,8 +136,8 @@
         /* Wellness Tailored to You: a draggable row sized to match the Advanced Care &
            Wellness arches — 4 full cards plus 15% of the next, so the row reads as a slider */
         .concerns-section .container {
-            max-width: 1280px;
-            padding: 0 24px;
+            max-width: none;
+            padding: 0 var(--dz-header-px);
         }
 
         .concerns-section .concerns-grid {
@@ -268,15 +268,16 @@
         }
 
         #testimonials .review-widget {
-            max-width: 1180px;
+            max-width: none;
             margin: 0 auto;
-            padding: 0 clamp(20px, 4vw, 40px) 30px;
+            padding: 0 var(--dz-header-px) 30px;
             min-height: 200px;
         }
 
         #social .social-feed-widget {
-            max-width: 1180px;
+            max-width: none;
             margin: 0 auto;
+            padding: 0 var(--dz-header-px);
             min-height: 200px;
         }
 
@@ -2092,7 +2093,7 @@
         </div>
 
         <!-- Project script controller -->
-        <script src="include/include.js?v=7"></script>
+        <script src="include/include.js?v=9"></script>
         <script src="script.js?v=3.3"></script>
 
         <!-- Floating Bottom Action Bar -->
