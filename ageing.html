@@ -545,7 +545,8 @@
                 width: 100% !important;
                 max-width: none !important;
                 height: auto !important;
-                min-height: 146px !important;
+                min-height: 116px !important;
+                max-height: none !important;
                 margin: 0 !important;
                 background: #ffffff !important;
                 border: 1px solid rgba(196, 146, 74, 0.16) !important;
@@ -560,15 +561,19 @@
             }
 
             html body #ageing-concerns .fc-grid .dz-treatment-card .dz-card-media {
-                flex: 0 0 35% !important;
-                width: 35% !important;
-                max-width: 35% !important;
+                position: relative !important;
+                flex: 0 0 33% !important;
+                width: 33% !important;
+                max-width: 33% !important;
                 height: auto !important;
                 min-height: 100% !important;
                 background: #FAF8F5 !important;
+                border-radius: 0 !important;
             }
 
             html body #ageing-concerns .fc-grid .dz-treatment-card .dz-card-img {
+                position: absolute !important;
+                inset: 0 !important;
                 width: 100% !important;
                 height: 100% !important;
                 object-fit: cover !important;
@@ -579,19 +584,19 @@
             html body #ageing-concerns .fc-grid .dz-treatment-card .dz-card-body {
                 flex: 1 1 auto !important;
                 min-width: 0 !important;
-                padding: 13px 13px 13px 14px !important;
+                padding: 11px 12px !important;
                 background: transparent !important;
                 text-align: left !important;
                 display: flex !important;
                 flex-direction: column !important;
-                justify-content: space-between !important;
+                justify-content: center !important;
             }
 
             html body #ageing-concerns .fc-grid .dz-treatment-card .dz-card-title {
-                font-size: 16px !important;
+                font-size: 15.5px !important;
                 font-weight: 600 !important;
-                line-height: 1.28 !important;
-                margin: 0 0 5px 0 !important;
+                line-height: 1.25 !important;
+                margin: 0 0 4px 0 !important;
                 display: -webkit-box;
                 -webkit-line-clamp: 2;
                 line-clamp: 2;
@@ -601,9 +606,9 @@
 
             html body #ageing-concerns .fc-grid .dz-treatment-card:not(.is-expanded) .dz-card-text {
                 font-size: 12px !important;
-                line-height: 1.45 !important;
+                line-height: 1.4 !important;
                 color: rgba(43, 26, 18, 0.72) !important;
-                margin: 0 0 10px 0 !important;
+                margin: 0 0 8px 0 !important;
                 display: -webkit-box !important;
                 -webkit-line-clamp: 2 !important;
                 line-clamp: 2 !important;
@@ -613,9 +618,9 @@
 
             html body #ageing-concerns .fc-grid .dz-treatment-card.is-expanded .dz-card-text {
                 font-size: 12px !important;
-                line-height: 1.45 !important;
+                line-height: 1.4 !important;
                 color: rgba(43, 26, 18, 0.72) !important;
-                margin: 0 0 10px 0 !important;
+                margin: 0 0 8px 0 !important;
             }
 
             html body #ageing-concerns .fc-grid .dz-treatment-card .dz-card-footer {
@@ -624,7 +629,7 @@
                 align-items: center !important;
                 justify-content: flex-start !important;
                 gap: 6px !important;
-                margin-top: auto !important;
+                margin-top: 0 !important;
                 padding: 0 !important;
                 border-top: none !important;
             }
@@ -1042,7 +1047,7 @@
             </div>
 
             <!-- Curvy Bottom Separator -->
-            <div class="hf-hero-curve">
+            <div class="hf-hero-curve  mt-4 mt-md-0">
                 <svg viewBox="0 0 1440 120" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none"
                     class="hf-hero-curve-svg">
                     <path fill="#FDF8F3" d="M0,60 C380,150 1060,-30 1440,60 L1440,120 L0,120 Z"></path>
@@ -1068,195 +1073,195 @@
                 </div>
 
                 <div class="row g-4 fc-grid">
-                        <div class="col-12 col-md-4 col-xl-3 d-flex">
-                            <article class="dz-treatment-card" id="c-sagging-skin">
-                                <div class="dz-card-media">
-                                    <img src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=800&q=80"
-                                        alt="Sagging Skin" class="dz-card-img" loading="lazy" />
+                    <div class="col-12 col-md-4 col-xl-3 d-flex">
+                        <article class="dz-treatment-card" id="c-sagging-skin">
+                            <div class="dz-card-media">
+                                <img src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=800&q=80"
+                                    alt="Sagging Skin" class="dz-card-img" loading="lazy" />
+                            </div>
+                            <div class="dz-card-body">
+                                <div class="dz-card-main">
+                                    <h3 class="dz-card-title">Sagging Skin</h3>
+                                    <p class="dz-card-text">
+                                        Deep SMAS fascial layer contraction and neo-collagenesis using focused
+                                        ultrasound and biocompatible structural vectors.
+                                    </p>
                                 </div>
-                                <div class="dz-card-body">
-                                    <div class="dz-card-main">
-                                        <h3 class="dz-card-title">Sagging Skin</h3>
-                                        <p class="dz-card-text">
-                                            Deep SMAS fascial layer contraction and neo-collagenesis using focused
-                                            ultrasound and biocompatible structural vectors.
-                                        </p>
-                                    </div>
-                                    <div class="dz-card-footer">
-                                        <a href="contact" class="dz-card-book-btn">
-                                            <span>Book Now</span>
-                                            <img src="nemonic1.png" class="btn-icon" alt="" />
-                                        </a>
-                                        <a href="#" class="dz-card-more-btn">
-                                            <span>Read More</span>
-                                            <img src="nemonic1.png" class="btn-icon" alt="" />
-                                        </a>
-                                    </div>
+                                <div class="dz-card-footer">
+                                    <a href="contact" class="dz-card-book-btn">
+                                        <span>Book Now</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </a>
+                                    <a href="#" class="dz-card-more-btn">
+                                        <span>Read More</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </a>
                                 </div>
-                            </article>
-                        </div>
-                        <div class="col-12 col-md-4 col-xl-3 d-flex">
-                            <article class="dz-treatment-card" id="c-fine-lines-wrinkles">
-                                <div class="dz-card-media">
-                                    <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=800&q=80"
-                                        alt="Fine Lines & Wrinkles" class="dz-card-img" loading="lazy" />
+                            </div>
+                        </article>
+                    </div>
+                    <div class="col-12 col-md-4 col-xl-3 d-flex">
+                        <article class="dz-treatment-card" id="c-fine-lines-wrinkles">
+                            <div class="dz-card-media">
+                                <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=800&q=80"
+                                    alt="Fine Lines & Wrinkles" class="dz-card-img" loading="lazy" />
+                            </div>
+                            <div class="dz-card-body">
+                                <div class="dz-card-main">
+                                    <h3 class="dz-card-title">Fine Lines & Wrinkles</h3>
+                                    <p class="dz-card-text">
+                                        Multi-plane skin redensification through micro-botulinum smoothing and
+                                        non-crosslinked hyaluronic acid boosters.
+                                    </p>
                                 </div>
-                                <div class="dz-card-body">
-                                    <div class="dz-card-main">
-                                        <h3 class="dz-card-title">Fine Lines & Wrinkles</h3>
-                                        <p class="dz-card-text">
-                                            Multi-plane skin redensification through micro-botulinum smoothing and
-                                            non-crosslinked hyaluronic acid boosters.
-                                        </p>
-                                    </div>
-                                    <div class="dz-card-footer">
-                                        <a href="contact" class="dz-card-book-btn">
-                                            <span>Book Now</span>
-                                            <img src="nemonic1.png" class="btn-icon" alt="" />
-                                        </a>
-                                        <a href="#" class="dz-card-more-btn">
-                                            <span>Read More</span>
-                                            <img src="nemonic1.png" class="btn-icon" alt="" />
-                                        </a>
-                                    </div>
+                                <div class="dz-card-footer">
+                                    <a href="contact" class="dz-card-book-btn">
+                                        <span>Book Now</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </a>
+                                    <a href="#" class="dz-card-more-btn">
+                                        <span>Read More</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </a>
                                 </div>
-                            </article>
-                        </div>
-                        <div class="col-12 col-md-4 col-xl-3 d-flex">
-                            <article class="dz-treatment-card" id="c-loss-of-volume-thin-face">
-                                <div class="dz-card-media">
-                                    <img src="https://images.unsplash.com/photo-1588516903720-8ceb67f9ef84?w=800&q=80"
-                                        alt="Loss of Volume (Thin Face)" class="dz-card-img" loading="lazy" />
+                            </div>
+                        </article>
+                    </div>
+                    <div class="col-12 col-md-4 col-xl-3 d-flex">
+                        <article class="dz-treatment-card" id="c-loss-of-volume-thin-face">
+                            <div class="dz-card-media">
+                                <img src="https://images.unsplash.com/photo-1588516903720-8ceb67f9ef84?w=800&q=80"
+                                    alt="Loss of Volume (Thin Face)" class="dz-card-img" loading="lazy" />
+                            </div>
+                            <div class="dz-card-body">
+                                <div class="dz-card-main">
+                                    <h3 class="dz-card-title">Loss of Volume (Thin Face)</h3>
+                                    <p class="dz-card-text">
+                                        Deep medial and lateral fat compartment replenishment restoring youthful
+                                        mid-face projection and natural structural curvature.
+                                    </p>
                                 </div>
-                                <div class="dz-card-body">
-                                    <div class="dz-card-main">
-                                        <h3 class="dz-card-title">Loss of Volume (Thin Face)</h3>
-                                        <p class="dz-card-text">
-                                            Deep medial and lateral fat compartment replenishment restoring youthful
-                                            mid-face projection and natural structural curvature.
-                                        </p>
-                                    </div>
-                                    <div class="dz-card-footer">
-                                        <a href="contact" class="dz-card-book-btn">
-                                            <span>Book Now</span>
-                                            <img src="nemonic1.png" class="btn-icon" alt="" />
-                                        </a>
-                                        <a href="#" class="dz-card-more-btn">
-                                            <span>Read More</span>
-                                            <img src="nemonic1.png" class="btn-icon" alt="" />
-                                        </a>
-                                    </div>
+                                <div class="dz-card-footer">
+                                    <a href="contact" class="dz-card-book-btn">
+                                        <span>Book Now</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </a>
+                                    <a href="#" class="dz-card-more-btn">
+                                        <span>Read More</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </a>
                                 </div>
-                            </article>
-                        </div>
-                        <div class="col-12 col-md-4 col-xl-3 d-flex">
-                            <article class="dz-treatment-card" id="c-ageing-hands">
-                                <div class="dz-card-media">
-                                    <img src="https://images.unsplash.com/photo-1515688594390-b649af70d282?w=800&q=80"
-                                        alt="Ageing Hands" class="dz-card-img" loading="lazy" />
+                            </div>
+                        </article>
+                    </div>
+                    <div class="col-12 col-md-4 col-xl-3 d-flex">
+                        <article class="dz-treatment-card" id="c-ageing-hands">
+                            <div class="dz-card-media">
+                                <img src="https://images.unsplash.com/photo-1515688594390-b649af70d282?w=800&q=80"
+                                    alt="Ageing Hands" class="dz-card-img" loading="lazy" />
+                            </div>
+                            <div class="dz-card-body">
+                                <div class="dz-card-main">
+                                    <h3 class="dz-card-title">Ageing Hands</h3>
+                                    <p class="dz-card-text">
+                                        Dorsal hand volume restoration and photo-aged solar lentigines clearance using
+                                        calcium hydroxylapatite and laser toning.
+                                    </p>
                                 </div>
-                                <div class="dz-card-body">
-                                    <div class="dz-card-main">
-                                        <h3 class="dz-card-title">Ageing Hands</h3>
-                                        <p class="dz-card-text">
-                                            Dorsal hand volume restoration and photo-aged solar lentigines clearance using
-                                            calcium hydroxylapatite and laser toning.
-                                        </p>
-                                    </div>
-                                    <div class="dz-card-footer">
-                                        <a href="contact" class="dz-card-book-btn">
-                                            <span>Book Now</span>
-                                            <img src="nemonic1.png" class="btn-icon" alt="" />
-                                        </a>
-                                        <a href="#" class="dz-card-more-btn">
-                                            <span>Read More</span>
-                                            <img src="nemonic1.png" class="btn-icon" alt="" />
-                                        </a>
-                                    </div>
+                                <div class="dz-card-footer">
+                                    <a href="contact" class="dz-card-book-btn">
+                                        <span>Book Now</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </a>
+                                    <a href="#" class="dz-card-more-btn">
+                                        <span>Read More</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </a>
                                 </div>
-                            </article>
-                        </div>
-                        <div class="col-12 col-md-4 col-xl-3 d-flex">
-                            <article class="dz-treatment-card" id="c-neck-laxity">
-                                <div class="dz-card-media">
-                                    <img src="https://images.unsplash.com/photo-1515377905703-c4788e51af15?w=800&q=80"
-                                        alt="Neck Laxity" class="dz-card-img" loading="lazy" />
+                            </div>
+                        </article>
+                    </div>
+                    <div class="col-12 col-md-4 col-xl-3 d-flex">
+                        <article class="dz-treatment-card" id="c-neck-laxity">
+                            <div class="dz-card-media">
+                                <img src="https://images.unsplash.com/photo-1515377905703-c4788e51af15?w=800&q=80"
+                                    alt="Neck Laxity" class="dz-card-img" loading="lazy" />
+                            </div>
+                            <div class="dz-card-body">
+                                <div class="dz-card-main">
+                                    <h3 class="dz-card-title">Neck Laxity</h3>
+                                    <p class="dz-card-text">
+                                        Loose, crepey neck skin firmed with focused ultrasound, radiofrequency
+                                        tightening and collagen bio-stimulators for a smoother neck contour.
+                                    </p>
                                 </div>
-                                <div class="dz-card-body">
-                                    <div class="dz-card-main">
-                                        <h3 class="dz-card-title">Neck Laxity</h3>
-                                        <p class="dz-card-text">
-                                            Loose, crepey neck skin firmed with focused ultrasound, radiofrequency
-                                            tightening and collagen bio-stimulators for a smoother neck contour.
-                                        </p>
-                                    </div>
-                                    <div class="dz-card-footer">
-                                        <a href="contact" class="dz-card-book-btn">
-                                            <span>Book Now</span>
-                                            <img src="nemonic1.png" class="btn-icon" alt="" />
-                                        </a>
-                                        <a href="#" class="dz-card-more-btn">
-                                            <span>Read More</span>
-                                            <img src="nemonic1.png" class="btn-icon" alt="" />
-                                        </a>
-                                    </div>
+                                <div class="dz-card-footer">
+                                    <a href="contact" class="dz-card-book-btn">
+                                        <span>Book Now</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </a>
+                                    <a href="#" class="dz-card-more-btn">
+                                        <span>Read More</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </a>
                                 </div>
-                            </article>
-                        </div>
-                        <div class="col-12 col-md-4 col-xl-3 d-flex">
-                            <article class="dz-treatment-card" id="c-double-chin">
-                                <div class="dz-card-media">
-                                    <img src="https://images.unsplash.com/photo-1519699047748-de8e457a634e?w=800&q=80"
-                                        alt="Double Chin" class="dz-card-img" loading="lazy" />
+                            </div>
+                        </article>
+                    </div>
+                    <div class="col-12 col-md-4 col-xl-3 d-flex">
+                        <article class="dz-treatment-card" id="c-double-chin">
+                            <div class="dz-card-media">
+                                <img src="https://images.unsplash.com/photo-1519699047748-de8e457a634e?w=800&q=80"
+                                    alt="Double Chin" class="dz-card-img" loading="lazy" />
+                            </div>
+                            <div class="dz-card-body">
+                                <div class="dz-card-main">
+                                    <h3 class="dz-card-title">Double Chin</h3>
+                                    <p class="dz-card-text">
+                                        Targeted submental adipocyte cytolysis and tissue retraction utilizing
+                                        deoxycholic micro-infusions combined with focal ultrasound.
+                                    </p>
                                 </div>
-                                <div class="dz-card-body">
-                                    <div class="dz-card-main">
-                                        <h3 class="dz-card-title">Double Chin</h3>
-                                        <p class="dz-card-text">
-                                            Targeted submental adipocyte cytolysis and tissue retraction utilizing
-                                            deoxycholic micro-infusions combined with focal ultrasound.
-                                        </p>
-                                    </div>
-                                    <div class="dz-card-footer">
-                                        <a href="contact" class="dz-card-book-btn">
-                                            <span>Book Now</span>
-                                            <img src="nemonic1.png" class="btn-icon" alt="" />
-                                        </a>
-                                        <a href="#" class="dz-card-more-btn">
-                                            <span>Read More</span>
-                                            <img src="nemonic1.png" class="btn-icon" alt="" />
-                                        </a>
-                                    </div>
+                                <div class="dz-card-footer">
+                                    <a href="contact" class="dz-card-book-btn">
+                                        <span>Book Now</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </a>
+                                    <a href="#" class="dz-card-more-btn">
+                                        <span>Read More</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </a>
                                 </div>
-                            </article>
-                        </div>
-                        <div class="col-12 col-md-4 col-xl-3 d-flex">
-                            <article class="dz-treatment-card" id="c-un-defined-jawline">
-                                <div class="dz-card-media">
-                                    <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=800&q=80"
-                                        alt="Un-defined Jawline" class="dz-card-img" loading="lazy" />
+                            </div>
+                        </article>
+                    </div>
+                    <div class="col-12 col-md-4 col-xl-3 d-flex">
+                        <article class="dz-treatment-card" id="c-un-defined-jawline">
+                            <div class="dz-card-media">
+                                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=800&q=80"
+                                    alt="Un-defined Jawline" class="dz-card-img" loading="lazy" />
+                            </div>
+                            <div class="dz-card-body">
+                                <div class="dz-card-main">
+                                    <h3 class="dz-card-title">Un-defined Jawline</h3>
+                                    <p class="dz-card-text">
+                                        Mandibular angle augmentation and pre-jowl sulcus contouring with
+                                        high-elasticity structural dermal fillers.
+                                    </p>
                                 </div>
-                                <div class="dz-card-body">
-                                    <div class="dz-card-main">
-                                        <h3 class="dz-card-title">Un-defined Jawline</h3>
-                                        <p class="dz-card-text">
-                                            Mandibular angle augmentation and pre-jowl sulcus contouring with
-                                            high-elasticity structural dermal fillers.
-                                        </p>
-                                    </div>
-                                    <div class="dz-card-footer">
-                                        <a href="contact" class="dz-card-book-btn">
-                                            <span>Book Now</span>
-                                            <img src="nemonic1.png" class="btn-icon" alt="" />
-                                        </a>
-                                        <a href="#" class="dz-card-more-btn">
-                                            <span>Read More</span>
-                                            <img src="nemonic1.png" class="btn-icon" alt="" />
-                                        </a>
-                                    </div>
+                                <div class="dz-card-footer">
+                                    <a href="contact" class="dz-card-book-btn">
+                                        <span>Book Now</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </a>
+                                    <a href="#" class="dz-card-more-btn">
+                                        <span>Read More</span>
+                                        <img src="nemonic1.png" class="btn-icon" alt="" />
+                                    </a>
                                 </div>
-                            </article>
-                        </div>
+                            </div>
+                        </article>
+                    </div>
                 </div>
             </div>
         </section>
@@ -1283,12 +1288,13 @@
                         <span class="fc-bucket__line" aria-hidden="true"></span>
                         <span class="fc-bucket__count">9 treatments</span>
                     </div>
-                    <div class="row g-4 fc-grid" role="region" aria-label="Injectables and Contouring ageing treatments">
+                    <div class="row g-4 fc-grid" role="region"
+                        aria-label="Injectables and Contouring ageing treatments">
                         <div class="col-12 col-md-4 col-xl-3 d-flex">
                             <article class="dz-treatment-card">
                                 <div class="dz-card-media">
-                                    <img src="images/home/Volume-Loss.webp" alt="Dermal Fillers"
-                                        class="dz-card-img" loading="lazy" />
+                                    <img src="images/home/Volume-Loss.webp" alt="Dermal Fillers" class="dz-card-img"
+                                        loading="lazy" />
                                 </div>
                                 <div class="dz-card-body">
                                     <div class="dz-card-main">
@@ -1315,8 +1321,8 @@
                         <div class="col-12 col-md-4 col-xl-3 d-flex">
                             <article class="dz-treatment-card">
                                 <div class="dz-card-media">
-                                    <img src="images/botox/benefit-of-botox.webp" alt="Botox"
-                                        class="dz-card-img" loading="lazy" />
+                                    <img src="images/botox/benefit-of-botox.webp" alt="Botox" class="dz-card-img"
+                                        loading="lazy" />
                                 </div>
                                 <div class="dz-card-body">
                                     <div class="dz-card-main">
@@ -1399,8 +1405,8 @@
                         <div class="col-12 col-md-4 col-xl-3 d-flex">
                             <article class="dz-treatment-card">
                                 <div class="dz-card-media">
-                                    <img src="images/under-eye-darkness/Tear-Trough-restoration.webp"
-                                        alt="Lumieyes" class="dz-card-img" loading="lazy" />
+                                    <img src="images/under-eye-darkness/Tear-Trough-restoration.webp" alt="Lumieyes"
+                                        class="dz-card-img" loading="lazy" />
                                 </div>
                                 <div class="dz-card-body">
                                     <div class="dz-card-main">
@@ -1607,8 +1613,7 @@
                             <article class="dz-treatment-card">
                                 <div class="dz-card-media">
                                     <img src="images/pigmentation/Skin-Resurfacing-Laser.webp"
-                                        alt="Skin Resurfacing Laser (RegenX)" class="dz-card-img"
-                                        loading="lazy" />
+                                        alt="Skin Resurfacing Laser (RegenX)" class="dz-card-img" loading="lazy" />
                                 </div>
                                 <div class="dz-card-body">
                                     <div class="dz-card-main">
@@ -1635,8 +1640,8 @@
                         <div class="col-12 col-md-4 col-xl-3 d-flex">
                             <article class="dz-treatment-card">
                                 <div class="dz-card-media">
-                                    <img src="images/double-chin/Endo-Laser.webp" alt="Endo-Laser"
-                                        class="dz-card-img" loading="lazy" />
+                                    <img src="images/double-chin/Endo-Laser.webp" alt="Endo-Laser" class="dz-card-img"
+                                        loading="lazy" />
                                 </div>
                                 <div class="dz-card-body">
                                     <div class="dz-card-main">
