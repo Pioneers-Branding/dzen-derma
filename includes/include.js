@@ -46,7 +46,7 @@
             <li><a href="#" class="pnav-drawer__step" data-step="aesthetics" aria-haspopup="true"
                     aria-expanded="false" aria-controls="pnav-panel-aesthetics">Aesthetics <span>→</span></a></li>
             <li><a href="#">Treatments <span>→</span></a></li>
-            <li><a href="#">Concerns <span>→</span></a></li>
+            <li><a href="concerns">Concerns <span>→</span></a></li>
             <li><a href="#">Medicine &amp; Wellness Programmes <span>→</span></a></li>
             <li><a href="#">Signature Treatments <span>→</span></a></li>
             <li><a href="#">Bridal Programs <span>→</span></a></li>
@@ -66,7 +66,7 @@
                 <li><a href="#" class="pnav-drawer__step" data-step="area" aria-haspopup="true" aria-expanded="false"
                         aria-controls="pnav-panel-area">Explore by Area <span>→</span></a></li>
                 <li><a href="#">Explore by Treatment <span>→</span></a></li>
-                <li><a href="#">Explore by Concern <span>→</span></a></li>
+                <li><a href="concerns">Explore by Concern <span>→</span></a></li>
             </ul>
         </div>
 
@@ -159,7 +159,7 @@
                     <ul class="footer-nav-list">
                         <li><a href="#">WHO WE ARE</a></li>
                         <li><a href="#">TREATMENTS</a></li>
-                        <li><a href="#">CONCERNS</a></li>
+                        <li><a href="concerns">CONCERNS</a></li>
                         <li><a href="#">TESTIMONIALS</a></li>
                         <li><a href="contact">CONTACT US</a></li>
                     </ul>

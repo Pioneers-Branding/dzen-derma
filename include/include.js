@@ -99,7 +99,7 @@
                                     <li><a href="#">Skin Boosters</a></li>
                                     <li><a href="#">Hydrafacial</a></li>
                                     <li><a href="#">Laser Hair Reduction</a></li>
-                                    <li><a href="#">RF Microneedling (Metamorph)</a></li>
+                                    <li><a href="#">RF Microneedling</a></li>
                                     <li><a href="#">RIFU (HIFU + RF)</a></li>
                                     <li><a href="#">Chemical Peels</a></li>
                                     <li><a href="#">Regenerative Mesotherapy</a></li>
@@ -112,7 +112,7 @@
                                 <h4 class="pnav__mega-title">By Concern</h4>
                                 <ul class="pnav__mega-list pnav__mega-list--cols">
                                     <li><a href="#">Acne Scars</a></li>
-                                    <li><a href="#">Pigmentation</a></li>
+                                    <li><a href="pigmentation">Pigmentation</a></li>
                                     <li><a href="#">Under Eye Darkness</a></li>
                                     <li><a href="#">Fine Lines &amp; Wrinkles</a></li>
                                     <li><a href="#">Sagging Skin</a></li>
@@ -121,7 +121,7 @@
                                     <li><a href="#">Thin Lip Augmentation</a></li>
                                     <li><a href="#">Uneven Skin Texture</a></li>
                                 </ul>
-                                <a href="#" class="pnav__mega-all">View All Concerns <span>→</span></a>
+                                <a href="concerns" class="pnav__mega-all">View All Concerns <span>→</span></a>
                             </div>
                         </div>
                     </div>
@@ -185,7 +185,7 @@
             <li><a href="#">Testimonials <span>→</span></a></li>
             <li><a href="#">In the Media <span>→</span></a></li>
             <li><a href="blog">Journal <span>→</span></a></li>
-            <li class="pnav-drawer__item--mobile-only"><a href="#">Contact Us <span>→</span></a></li>
+            <li class="pnav-drawer__item--mobile-only"><a href="contact">Contact Us <span>→</span></a></li>
         </ul>
 
         <!-- Level 2: Who We Are (step menu) -->
@@ -211,7 +211,7 @@
             </button>
             <p class="pnav-drawer__panel-title">Aesthetics</p>
             <ul class="pnav-drawer__list">
-                <li><a href="#">Explore by Concern <span>→</span></a></li>
+                <li><a href="concerns">Explore by Concern <span>→</span></a></li>
                 <li><a href="#" class="pnav-drawer__step" data-step="area" aria-haspopup="true" aria-expanded="false"
                         aria-controls="pnav-panel-area">Explore by Area <span>→</span></a></li>
                 <li><a href="#">Explore by Treatment <span>→</span></a></li>
@@ -515,7 +515,7 @@
                     <ul class="footer-nav-list">
                         <li><a href="#">WHO WE ARE</a></li>
                         <li><a href="#">TREATMENTS</a></li>
-                        <li><a href="#">CONCERNS</a></li>
+                        <li><a href="concerns">CONCERNS</a></li>
                         <li><a href="#">TESTIMONIALS</a></li>
                         <li><a href="contact">CONTACT US</a></li>
                     </ul>
