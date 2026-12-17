@@ -11,14 +11,14 @@
 <nav id="pill-nav" class="pnav" aria-label="Main navigation">
     <!-- Left: Book Now -->
     <div class="pnav__left">
-        <a href="../newthree.html#book" class="pnav__cta">
+        <a href="contact" class="pnav__cta">
             Book
             <img src="nemonic1.png" class="btn-icon" alt="icon" />
         </a>
     </div>
 
     <!-- Center: logo -->
-    <a href="index.html" class="pnav__logo" aria-label="Home">
+    <a href="index" class="pnav__logo" aria-label="Home">
         <img src="photos/logo1.png" alt="D'Zen Derma" />
     </a>
 
@@ -104,7 +104,7 @@
             </div>
             <h2 class="footer-cta-heading">Ready to reveal your most radiant self?</h2>
             <p class="footer-cta-sub">Join thousands who've discovered the art of effortless confidence — crafted for your skin, your story.</p>
-            <a href="../newthree.html#book" class="dz-cta footer-cta-btn">
+            <a href="contact" class="dz-cta footer-cta-btn">
                 <span>Book a Consultation</span>
                 <img src="nemonic1.png" class="btn-icon" alt="icon" />
             </a>
@@ -117,7 +117,7 @@
             <div class="footer-top">
                 <!-- Brand column -->
                 <div class="footer-brand">
-                    <a href="index.html" class="footer-logo" aria-label="D'Zen Derma home">
+                    <a href="index" class="footer-logo" aria-label="D'Zen Derma home">
                         <img src="photos/logo1.png" alt="D'Zen Derma" style="display: block; height: 64px; width: auto; margin: 0 0 18px;" />
                     </a>
                     <p class="footer-tagline">
@@ -161,7 +161,7 @@
                         <li><a href="#">TREATMENTS</a></li>
                         <li><a href="#">CONCERNS</a></li>
                         <li><a href="#">TESTIMONIALS</a></li>
-                        <li><a href="contact.html">CONTACT US</a></li>
+                        <li><a href="contact">CONTACT US</a></li>
                     </ul>
                 </div>
 
@@ -215,7 +215,7 @@
     <div class="embossed-lighting"></div>
 
     <!-- Book Now Pill Button -->
-    <a href="../newthree.html#book" class="book-pill-btn" aria-label="Book appointment">
+    <a href="contact" class="book-pill-btn" aria-label="Book appointment">
         BOOK NOW
         <img src="nemonic1.png" alt="icon" class="btn-icon">
     </a>
@@ -369,10 +369,10 @@
         onScroll();
 
         // Highlight active page link in the drawer
-        const currentFile = window.location.pathname.split('/').pop() || 'index.html';
+        const currentFile = (window.location.pathname.split('/').pop() || 'index').replace(/\.html$/i, '') || 'index';
         const drawerLinks = drawer.querySelectorAll('.pnav-drawer__list a');
         drawerLinks.forEach(function (link) {
-            const href = link.getAttribute('href');
+            const href = (link.getAttribute('href') || '').replace(/\.html$/i, '');
             if (href && (href === currentFile || href.endsWith('/' + currentFile))) {
                 link.classList.add('active');
             }
