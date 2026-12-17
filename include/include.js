@@ -293,12 +293,12 @@
     const EMBEDDED_FOOTER = `<style>
     /* Shared clinic locations section (loaded on every page via footer include) */
     .clinic-locations-section .container {
-        max-width: 1280px !important;
+        max-width: 1550px !important;
         width: 100% !important;
         margin-left: auto !important;
         margin-right: auto !important;
-        padding-left: 24px !important;
-        padding-right: 24px !important;
+        padding-left: var(--dz-header-px) !important;
+        padding-right: var(--dz-header-px) !important;
     }
 </style>
 
