@@ -568,9 +568,14 @@
             margin: 0;
         }
 
-        /* Phones: one card per row, filling the column width, with a compact image height
-           to keep vertical scroll comfortable */
+        /* Phones: one arch card per row with left & right breathing padding and compact image height */
         @media (max-width: 767.98px) {
+            html body.dz-treatments-page #concerns-hub .cn-grid {
+                --bs-gutter-y: 22px;
+                padding-left: 16px;
+                padding-right: 16px;
+            }
+
             html body.dz-treatments-page .dz-treatment-section .cn-grid .dz-treatment-card {
                 max-width: none !important;
                 margin: 0;
@@ -578,136 +583,16 @@
             }
 
             html body.dz-treatments-page .dz-treatment-section .cn-grid .dz-treatment-card .dz-card-media {
-                flex-basis: 190px !important;
-                height: 190px !important;
+                flex-basis: 220px !important;
+                height: 220px !important;
             }
 
             html body.dz-treatments-page .dz-treatment-section .cn-grid .dz-treatment-card .dz-card-img {
-                object-position: center 22%;
+                object-position: center;
             }
 
             html body.dz-treatments-page .dz-treatment-section .cn-grid .dz-treatment-card .dz-card-body {
                 padding: 18px 18px 20px !important;
-            }
-        }
-
-        /* "All" filter tab only, on phones: horizontal compact card (image left, text and
-           buttons right), same as the All tab on treatments.html */
-        @media (max-width: 767.98px) {
-            html body.dz-treatments-page #concerns-hub #hubGrid.cn-is-all {
-                --bs-gutter-y: 16px;
-            }
-
-            html body.dz-treatments-page #concerns-hub #hubGrid.cn-is-all .dz-treatment-card {
-                flex-direction: row !important;
-                align-items: stretch !important;
-                width: 100% !important;
-                max-width: none !important;
-                height: auto !important;
-                min-height: 116px !important;
-                max-height: none !important;
-                margin: 0 !important;
-                background: #ffffff !important;
-                border: 1px solid rgba(196, 146, 74, 0.16) !important;
-                border-radius: 16px !important;
-                box-shadow: 0 8px 24px rgba(43, 26, 18, 0.06) !important;
-                overflow: hidden !important;
-                transform: none !important;
-            }
-
-            html body.dz-treatments-page #concerns-hub #hubGrid.cn-is-all .dz-treatment-card::before {
-                display: none !important;
-            }
-
-            html body.dz-treatments-page #concerns-hub #hubGrid.cn-is-all .dz-treatment-card .dz-card-media {
-                position: relative !important;
-                flex: 0 0 33% !important;
-                width: 33% !important;
-                max-width: 33% !important;
-                height: auto !important;
-                min-height: 100% !important;
-                background: #FAF8F5 !important;
-                border-radius: 0 !important;
-            }
-
-            html body.dz-treatments-page #concerns-hub #hubGrid.cn-is-all .dz-treatment-card .dz-card-img {
-                position: absolute !important;
-                inset: 0 !important;
-                width: 100% !important;
-                height: 100% !important;
-                object-fit: cover !important;
-                object-position: center 20% !important;
-                transform: none !important;
-            }
-
-            html body.dz-treatments-page #concerns-hub #hubGrid.cn-is-all .dz-treatment-card .dz-card-body {
-                flex: 1 1 auto !important;
-                min-width: 0 !important;
-                padding: 11px 12px !important;
-                background: transparent !important;
-                text-align: left !important;
-                display: flex !important;
-                flex-direction: column !important;
-                justify-content: center !important;
-            }
-
-            html body.dz-treatments-page #concerns-hub #hubGrid.cn-is-all .dz-treatment-card .dz-card-title {
-                font-size: 15.5px !important;
-                font-weight: 600 !important;
-                line-height: 1.25 !important;
-                margin: 0 0 4px 0 !important;
-                display: -webkit-box;
-                -webkit-line-clamp: 2;
-                line-clamp: 2;
-                -webkit-box-orient: vertical;
-                overflow: hidden;
-            }
-
-            html body.dz-treatments-page #concerns-hub #hubGrid.cn-is-all .dz-treatment-card:not(.is-expanded) .dz-card-text {
-                font-size: 12px !important;
-                line-height: 1.4 !important;
-                color: rgba(43, 26, 18, 0.72) !important;
-                margin: 0 0 8px 0 !important;
-                display: -webkit-box !important;
-                -webkit-line-clamp: 2 !important;
-                line-clamp: 2 !important;
-                -webkit-box-orient: vertical;
-                overflow: hidden;
-            }
-
-            html body.dz-treatments-page #concerns-hub #hubGrid.cn-is-all .dz-treatment-card.is-expanded .dz-card-text {
-                font-size: 12px !important;
-                line-height: 1.4 !important;
-                color: rgba(43, 26, 18, 0.72) !important;
-                margin: 0 0 8px 0 !important;
-            }
-
-            html body.dz-treatments-page #concerns-hub #hubGrid.cn-is-all .dz-treatment-card .dz-card-footer {
-                display: flex !important;
-                flex-direction: row !important;
-                align-items: center !important;
-                justify-content: flex-start !important;
-                gap: 6px !important;
-                margin-top: 0 !important;
-                padding: 0 !important;
-                border-top: none !important;
-            }
-
-            html body.dz-treatments-page #concerns-hub #hubGrid.cn-is-all .dz-treatment-card .dz-card-book-btn,
-            html body.dz-treatments-page #concerns-hub #hubGrid.cn-is-all .dz-treatment-card .dz-card-more-btn {
-                flex: 1 1 0 !important;
-                min-width: 0 !important;
-                height: 32px !important;
-                padding: 0 8px !important;
-                gap: 5px !important;
-                font-size: 11px !important;
-                white-space: nowrap !important;
-            }
-
-            html body.dz-treatments-page #concerns-hub #hubGrid.cn-is-all .dz-treatment-card .dz-card-book-btn .btn-icon,
-            html body.dz-treatments-page #concerns-hub #hubGrid.cn-is-all .dz-treatment-card .dz-card-more-btn .btn-icon {
-                width: 10px !important;
-                height: 10px !important;
             }
         }
 
@@ -1336,8 +1221,8 @@
                     <div class="col-12 col-md-4 col-xl-3 d-flex" data-cat="cat-face">
                         <article class="dz-treatment-card">
                             <div class="dz-card-media">
-                                <img src="images/concerns/acne-scars.jpg"
-                                    alt="Acne Scars" class="dz-card-img" loading="lazy" />
+                                <img src="images/concerns/acne-scars.jpg" alt="Acne Scars" class="dz-card-img"
+                                    loading="lazy" />
                             </div>
                             <div class="dz-card-body">
                                 <div class="dz-card-main">
@@ -1363,8 +1248,8 @@
                     <div class="col-12 col-md-4 col-xl-3 d-flex" data-cat="cat-face">
                         <article class="dz-treatment-card">
                             <div class="dz-card-media">
-                                <img src="images/concerns/pigmentation.jpg"
-                                    alt="Pigmentation" class="dz-card-img" loading="lazy" />
+                                <img src="images/concerns/pigmentation.jpg" alt="Pigmentation" class="dz-card-img"
+                                    loading="lazy" />
                             </div>
                             <div class="dz-card-body">
                                 <div class="dz-card-main">
@@ -1414,11 +1299,12 @@
                             </div>
                         </article>
                     </div>
-                    <div class="col-12 col-md-4 col-xl-3 d-flex" data-order-cat-ageing="7" data-cat="cat-face cat-ageing">
+                    <div class="col-12 col-md-4 col-xl-3 d-flex" data-order-cat-ageing="7"
+                        data-cat="cat-face cat-ageing">
                         <article class="dz-treatment-card">
                             <div class="dz-card-media">
-                                <img src="images/concerns/double-chin.jpg"
-                                    alt="Double Chin" class="dz-card-img" loading="lazy" />
+                                <img src="images/concerns/double-chin.jpg" alt="Double Chin" class="dz-card-img"
+                                    loading="lazy" />
                             </div>
                             <div class="dz-card-body">
                                 <div class="dz-card-main">
@@ -1441,11 +1327,12 @@
                             </div>
                         </article>
                     </div>
-                    <div class="col-12 col-md-4 col-xl-3 d-flex" data-order-cat-ageing="5" data-cat="cat-face cat-ageing">
+                    <div class="col-12 col-md-4 col-xl-3 d-flex" data-order-cat-ageing="5"
+                        data-cat="cat-face cat-ageing">
                         <article class="dz-treatment-card">
                             <div class="dz-card-media">
-                                <img src="images/concerns/fine-lines-and-wrinkles.jpg"
-                                    alt="Fine Lines &amp; Wrinkles" class="dz-card-img" loading="lazy" />
+                                <img src="images/concerns/fine-lines-and-wrinkles.jpg" alt="Fine Lines &amp; Wrinkles"
+                                    class="dz-card-img" loading="lazy" />
                             </div>
                             <div class="dz-card-body">
                                 <div class="dz-card-main">
@@ -1471,8 +1358,8 @@
                     <div class="col-12 col-md-4 col-xl-3 d-flex" data-cat="cat-face">
                         <article class="dz-treatment-card">
                             <div class="dz-card-media">
-                                <img src="images/concerns/unwanted-hair-growth.jpg"
-                                    alt="Unwanted Hair Growth" class="dz-card-img" loading="lazy" />
+                                <img src="images/concerns/unwanted-hair-growth.jpg" alt="Unwanted Hair Growth"
+                                    class="dz-card-img" loading="lazy" />
                             </div>
                             <div class="dz-card-body">
                                 <div class="dz-card-main">
@@ -1498,8 +1385,8 @@
                     <div class="col-12 col-md-4 col-xl-3 d-flex" data-cat="cat-face">
                         <article class="dz-treatment-card">
                             <div class="dz-card-media">
-                                <img src="images/concerns/lip-enhancement.jpg"
-                                    alt="Lip Enhancement" class="dz-card-img" loading="lazy" />
+                                <img src="images/concerns/lip-enhancement.jpg" alt="Lip Enhancement" class="dz-card-img"
+                                    loading="lazy" />
                             </div>
                             <div class="dz-card-body">
                                 <div class="dz-card-main">
@@ -1525,8 +1412,8 @@
                     <div class="col-12 col-md-4 col-xl-3 d-flex" data-cat="cat-face">
                         <article class="dz-treatment-card">
                             <div class="dz-card-media">
-                                <img src="images/concerns/dark-lips.jpg"
-                                    alt="Dark Lips" class="dz-card-img" loading="lazy" />
+                                <img src="images/concerns/dark-lips.jpg" alt="Dark Lips" class="dz-card-img"
+                                    loading="lazy" />
                             </div>
                             <div class="dz-card-body">
                                 <div class="dz-card-main">
@@ -1552,8 +1439,8 @@
                     <div class="col-12 col-md-4 col-xl-3 d-flex" data-cat="cat-face">
                         <article class="dz-treatment-card">
                             <div class="dz-card-media">
-                                <img src="images/concerns/facial-fullness.jpg"
-                                    alt="Facial Fullness" class="dz-card-img" loading="lazy" />
+                                <img src="images/concerns/facial-fullness.jpg" alt="Facial Fullness" class="dz-card-img"
+                                    loading="lazy" />
                             </div>
                             <div class="dz-card-body">
                                 <div class="dz-card-main">
@@ -1606,8 +1493,8 @@
                     <div class="col-12 col-md-4 col-xl-3 d-flex" data-cat="cat-face">
                         <article class="dz-treatment-card">
                             <div class="dz-card-media">
-                                <img src="images/concerns/dull-skin.jpg"
-                                    alt="Dull Skin" class="dz-card-img" loading="lazy" />
+                                <img src="images/concerns/dull-skin.jpg" alt="Dull Skin" class="dz-card-img"
+                                    loading="lazy" />
                             </div>
                             <div class="dz-card-body">
                                 <div class="dz-card-main">
@@ -1634,8 +1521,8 @@
                     <div class="col-12 col-md-4 col-xl-3 d-flex" data-cat="cat-face">
                         <article class="dz-treatment-card">
                             <div class="dz-card-media">
-                                <img src="images/concerns/burn-scars.jpg"
-                                    alt="Burn Scars" class="dz-card-img" loading="lazy" />
+                                <img src="images/concerns/burn-scars.jpg" alt="Burn Scars" class="dz-card-img"
+                                    loading="lazy" />
                             </div>
                             <div class="dz-card-body">
                                 <div class="dz-card-main">
@@ -1716,8 +1603,8 @@
                     <div class="col-12 col-md-4 col-xl-3 d-flex" data-cat="cat-face">
                         <article class="dz-treatment-card">
                             <div class="dz-card-media">
-                                <img src="images/concerns/droopy-eyelids.jpg"
-                                    alt="Droopy Eyelids" class="dz-card-img" loading="lazy" />
+                                <img src="images/concerns/droopy-eyelids.jpg" alt="Droopy Eyelids" class="dz-card-img"
+                                    loading="lazy" />
                             </div>
                             <div class="dz-card-body">
                                 <div class="dz-card-main">
@@ -1743,8 +1630,8 @@
                     <div class="col-12 col-md-4 col-xl-3 d-flex" data-cat="cat-face">
                         <article class="dz-treatment-card">
                             <div class="dz-card-media">
-                                <img src="images/concerns/laugh-lines.jpg"
-                                    alt="Laugh Lines (Nasolabial Folds)" class="dz-card-img" loading="lazy" />
+                                <img src="images/concerns/laugh-lines.jpg" alt="Laugh Lines (Nasolabial Folds)"
+                                    class="dz-card-img" loading="lazy" />
                             </div>
                             <div class="dz-card-body">
                                 <div class="dz-card-main">
@@ -1770,8 +1657,8 @@
                     <div class="col-12 col-md-4 col-xl-3 d-flex" data-cat="cat-face">
                         <article class="dz-treatment-card">
                             <div class="dz-card-media">
-                                <img src="images/concerns/chin-enhancement.jpg"
-                                    alt="Chin Enhancement" class="dz-card-img" loading="lazy" />
+                                <img src="images/concerns/chin-enhancement.jpg" alt="Chin Enhancement"
+                                    class="dz-card-img" loading="lazy" />
                             </div>
                             <div class="dz-card-body">
                                 <div class="dz-card-main">
@@ -1797,8 +1684,7 @@
                     <div class="col-12 col-md-4 col-xl-3 d-flex" data-cat="cat-face">
                         <article class="dz-treatment-card">
                             <div class="dz-card-media">
-                                <img src="images/concerns/xanthelasma.jpg"
-                                    alt="Xanthelasma" class="dz-card-img"
+                                <img src="images/concerns/xanthelasma.jpg" alt="Xanthelasma" class="dz-card-img"
                                     loading="lazy" />
                             </div>
                             <div class="dz-card-body">
@@ -1825,8 +1711,7 @@
                     <div class="col-12 col-md-4 col-xl-3 d-flex" data-cat="cat-face">
                         <article class="dz-treatment-card">
                             <div class="dz-card-media">
-                                <img src="images/concerns/acne.jpg"
-                                    alt="Acne" class="dz-card-img" loading="lazy" />
+                                <img src="images/concerns/acne.jpg" alt="Acne" class="dz-card-img" loading="lazy" />
                             </div>
                             <div class="dz-card-body">
                                 <div class="dz-card-main">
@@ -1879,8 +1764,8 @@
                     <div class="col-12 col-md-4 col-xl-3 d-flex" data-cat="cat-face">
                         <article class="dz-treatment-card">
                             <div class="dz-card-media">
-                                <img src="images/concerns/brow-lift.jpg"
-                                    alt="Brow Lift" class="dz-card-img" loading="lazy" />
+                                <img src="images/concerns/brow-lift.jpg" alt="Brow Lift" class="dz-card-img"
+                                    loading="lazy" />
                             </div>
                             <div class="dz-card-body">
                                 <div class="dz-card-main">
@@ -1906,8 +1791,8 @@
                     <div class="col-12 col-md-4 col-xl-3 d-flex" data-order-cat-body="1" data-cat="cat-body">
                         <article class="dz-treatment-card">
                             <div class="dz-card-media">
-                                <img src="images/concerns/body-contouring.jpg"
-                                    alt="Body Contouring" class="dz-card-img" loading="lazy" />
+                                <img src="images/concerns/body-contouring.jpg" alt="Body Contouring" class="dz-card-img"
+                                    loading="lazy" />
                             </div>
                             <div class="dz-card-body">
                                 <div class="dz-card-main">
@@ -1933,8 +1818,8 @@
                     <div class="col-12 col-md-4 col-xl-3 d-flex" data-order-cat-body="2" data-cat="cat-body">
                         <article class="dz-treatment-card">
                             <div class="dz-card-media">
-                                <img src="images/concerns/stubborn-fat-reduction.jpg"
-                                    alt="Stubborn Fat Reduction" class="dz-card-img" loading="lazy" />
+                                <img src="images/concerns/stubborn-fat-reduction.jpg" alt="Stubborn Fat Reduction"
+                                    class="dz-card-img" loading="lazy" />
                             </div>
                             <div class="dz-card-body">
                                 <div class="dz-card-main">
@@ -1960,8 +1845,8 @@
                     <div class="col-12 col-md-4 col-xl-3 d-flex" data-order-cat-body="3" data-cat="cat-body">
                         <article class="dz-treatment-card">
                             <div class="dz-card-media">
-                                <img src="images/concerns/body-skin-rejuvenation.jpg"
-                                    alt="Body Skin Rejuvenation" class="dz-card-img" loading="lazy" />
+                                <img src="images/concerns/body-skin-rejuvenation.jpg" alt="Body Skin Rejuvenation"
+                                    class="dz-card-img" loading="lazy" />
                             </div>
                             <div class="dz-card-body">
                                 <div class="dz-card-main">
@@ -1988,8 +1873,8 @@
                     <div class="col-12 col-md-4 col-xl-3 d-flex" data-order-cat-body="4" data-cat="cat-body">
                         <article class="dz-treatment-card">
                             <div class="dz-card-media">
-                                <img src="images/concerns/tattoo-removal.jpg"
-                                    alt="Tattoo Removal" class="dz-card-img" loading="lazy" />
+                                <img src="images/concerns/tattoo-removal.jpg" alt="Tattoo Removal" class="dz-card-img"
+                                    loading="lazy" />
                             </div>
                             <div class="dz-card-body">
                                 <div class="dz-card-main">
@@ -2015,8 +1900,8 @@
                     <div class="col-12 col-md-4 col-xl-3 d-flex" data-order-cat-body="5" data-cat="cat-body">
                         <article class="dz-treatment-card">
                             <div class="dz-card-media">
-                                <img src="images/concerns/stretch-marks.jpg"
-                                    alt="Stretch Marks" class="dz-card-img" loading="lazy" />
+                                <img src="images/concerns/stretch-marks.jpg" alt="Stretch Marks" class="dz-card-img"
+                                    loading="lazy" />
                             </div>
                             <div class="dz-card-body">
                                 <div class="dz-card-main">
@@ -2042,8 +1927,8 @@
                     <div class="col-12 col-md-4 col-xl-3 d-flex" data-order-cat-body="6" data-cat="cat-body">
                         <article class="dz-treatment-card">
                             <div class="dz-card-media">
-                                <img src="images/concerns/warts-skin-tags-moles.jpg"
-                                    alt="Warts, Skin Tags &amp; Moles" class="dz-card-img" loading="lazy" />
+                                <img src="images/concerns/warts-skin-tags-moles.jpg" alt="Warts, Skin Tags &amp; Moles"
+                                    class="dz-card-img" loading="lazy" />
                             </div>
                             <div class="dz-card-body">
                                 <div class="dz-card-main">
@@ -2069,8 +1954,8 @@
                     <div class="col-12 col-md-4 col-xl-3 d-flex" data-order-cat-body="7" data-cat="cat-body">
                         <article class="dz-treatment-card">
                             <div class="dz-card-media">
-                                <img src="images/concerns/neck-lines-and-bands.jpg"
-                                    alt="Neck Lines &amp; Bands" class="dz-card-img" loading="lazy" />
+                                <img src="images/concerns/neck-lines-and-bands.jpg" alt="Neck Lines &amp; Bands"
+                                    class="dz-card-img" loading="lazy" />
                             </div>
                             <div class="dz-card-body">
                                 <div class="dz-card-main">
@@ -2124,8 +2009,7 @@
                         <article class="dz-treatment-card">
                             <div class="dz-card-media">
                                 <img src="images/concerns/breast-and-buttock-enhancement.jpg"
-                                    alt="Breast &amp; Buttock Enhancement" class="dz-card-img"
-                                    loading="lazy" />
+                                    alt="Breast &amp; Buttock Enhancement" class="dz-card-img" loading="lazy" />
                             </div>
                             <div class="dz-card-body">
                                 <div class="dz-card-main">
@@ -2180,8 +2064,8 @@
                     <div class="col-12 col-md-4 col-xl-3 d-flex" data-order-cat-body="11" data-cat="cat-body">
                         <article class="dz-treatment-card">
                             <div class="dz-card-media">
-                                <img src="images/concerns/earlobe-repair.jpg"
-                                    alt="Earlobe Repair" class="dz-card-img" loading="lazy" />
+                                <img src="images/concerns/earlobe-repair.jpg" alt="Earlobe Repair" class="dz-card-img"
+                                    loading="lazy" />
                             </div>
                             <div class="dz-card-body">
                                 <div class="dz-card-main">
@@ -2207,8 +2091,8 @@
                     <div class="col-12 col-md-4 col-xl-3 d-flex" data-cat="cat-hair">
                         <article class="dz-treatment-card">
                             <div class="dz-card-media">
-                                <img src="images/concerns/hair-fall-and-thinning.jpg"
-                                    alt="Hair Fall &amp; Thinning" class="dz-card-img" loading="lazy" />
+                                <img src="images/concerns/hair-fall-and-thinning.jpg" alt="Hair Fall &amp; Thinning"
+                                    class="dz-card-img" loading="lazy" />
                             </div>
                             <div class="dz-card-body">
                                 <div class="dz-card-main">
@@ -2234,8 +2118,8 @@
                     <div class="col-12 col-md-4 col-xl-3 d-flex" data-cat="cat-hair">
                         <article class="dz-treatment-card">
                             <div class="dz-card-media">
-                                <img src="images/concerns/persistent-dandruff.jpg"
-                                    alt="Persistent Dandruff" class="dz-card-img" loading="lazy" />
+                                <img src="images/concerns/persistent-dandruff.jpg" alt="Persistent Dandruff"
+                                    class="dz-card-img" loading="lazy" />
                             </div>
                             <div class="dz-card-body">
                                 <div class="dz-card-main">
@@ -2288,8 +2172,8 @@
                     <div class="col-12 col-md-4 col-xl-3 d-flex" data-cat="cat-hair">
                         <article class="dz-treatment-card">
                             <div class="dz-card-media">
-                                <img src="images/concerns/scalp-concerns.jpg"
-                                    alt="Scalp Concerns" class="dz-card-img" loading="lazy" />
+                                <img src="images/concerns/scalp-concerns.jpg" alt="Scalp Concerns" class="dz-card-img"
+                                    loading="lazy" />
                             </div>
                             <div class="dz-card-body">
                                 <div class="dz-card-main">
@@ -2315,8 +2199,8 @@
                     <div class="col-12 col-md-4 col-xl-3 d-flex" data-order-cat-ageing="1" data-cat="cat-ageing">
                         <article class="dz-treatment-card">
                             <div class="dz-card-media">
-                                <img src="images/concerns/sagging-skin.jpg"
-                                    alt="Sagging Skin" class="dz-card-img" loading="lazy" />
+                                <img src="images/concerns/sagging-skin.jpg" alt="Sagging Skin" class="dz-card-img"
+                                    loading="lazy" />
                             </div>
                             <div class="dz-card-body">
                                 <div class="dz-card-main">
@@ -2486,14 +2370,16 @@
                             <div class="rg-ba">
                                 <span class="rg-ba__badge">Jawline Definition</span>
                                 <img src="images/concerns/before-after/jaw-definition-face.webp"
-                                    alt="Jawline Definition facial contouring before and after clinical result" loading="lazy" />
+                                    alt="Jawline Definition facial contouring before and after clinical result"
+                                    loading="lazy" />
                             </div>
                         </div>
                         <div class="rg-item" data-cat="cat-face cat-body">
                             <div class="rg-ba">
                                 <span class="rg-ba__badge">Laugh Lines</span>
                                 <img src="images/concerns/before-after/laughline-face.webp"
-                                    alt="Laugh Lines nasolabial folds before and after clinical result" loading="lazy" />
+                                    alt="Laugh Lines nasolabial folds before and after clinical result"
+                                    loading="lazy" />
                             </div>
                         </div>
                         <div class="rg-item" data-cat="cat-face cat-body">
@@ -2507,7 +2393,8 @@
                             <div class="rg-ba">
                                 <span class="rg-ba__badge">Under-Eye Darkness</span>
                                 <img src="images/concerns/before-after/under-eyes-face.webp"
-                                    alt="Under-Eye Darkness treatment before and after clinical result" loading="lazy" />
+                                    alt="Under-Eye Darkness treatment before and after clinical result"
+                                    loading="lazy" />
                             </div>
                         </div>
                         <div class="rg-item" data-cat="cat-face cat-ageing cat-body">
@@ -2521,7 +2408,8 @@
                             <div class="rg-ba">
                                 <span class="rg-ba__badge">Face Lift</span>
                                 <img src="images/concerns/before-after/facelift-ageing.webp"
-                                    alt="Non-surgical Face Lift anti-ageing before and after clinical result" loading="lazy" />
+                                    alt="Non-surgical Face Lift anti-ageing before and after clinical result"
+                                    loading="lazy" />
                             </div>
                         </div>
                         <div class="rg-item" data-cat="cat-ageing cat-body">
