@@ -70,7 +70,7 @@
         /* ── Category Sections ───────────────────────────────────── */
         .dz-treatment-section {
             position: relative;
-            padding: 50px 0;
+            padding: 35px 0px 50px;
             background: #FDF8F3;
         }
 
@@ -412,14 +412,13 @@
         /* ═══════ Body page: concern arch cards in a Bootstrap grid (4 / 3 / 1 per row) ═══════ */
         #body-concerns {
             background: linear-gradient(to top, #F4EFE8, #FDF8F3);
-            padding: 35px 0 50px;
+            padding: 35px 0 0;
         }
 
-        .fc-grid {
-            margin-top: 10px;
-        }
-
-        html body :is(#body-concerns, #body-treatments) .fc-grid .dz-treatment-card {
+        /* The shared arch rule sizes cards for a slider (fixed 300px); in the grid each
+           card fills its column and stretches to the row height. Selector carries
+           #body-concerns so it outranks the shared :is(#treatments …) rule. */
+        html body #body-concerns .fc-grid .dz-treatment-card {
             flex: 1 1 auto !important;
             width: 100% !important;
             max-width: none !important;
@@ -429,7 +428,6 @@
         @media (max-width: 767.98px) {
             #body-concerns .fc-grid {
                 --bs-gutter-y: 16px;
-                row-gap: 16px;
             }
 
             html body #body-concerns .fc-grid .dz-treatment-card {
@@ -543,27 +541,121 @@
                 width: 10px !important;
                 height: 10px !important;
             }
+
+            /* Same as the concerns page on mobile: no Book Now / Read More buttons,
+               just an "EXPLORE" text link with a short underline, left under the text */
+            html body #body-concerns .fc-grid .dz-treatment-card .dz-card-footer {
+                justify-content: flex-start !important;
+                gap: 0 !important;
+                margin-top: auto !important;
+                padding: 4px 0 0 !important;
+            }
+
+            html body #body-concerns .fc-grid .dz-treatment-card .dz-card-book-btn {
+                display: none !important;
+            }
+
+            html body #body-concerns .fc-grid .dz-treatment-card .dz-card-more-btn {
+                flex: 0 0 auto !important;
+                width: auto !important;
+                height: auto !important;
+                min-width: 0 !important;
+                padding: 0 0 6px !important;
+                gap: 0 !important;
+                position: relative !important;
+                background: transparent !important;
+                border: none !important;
+                border-radius: 0 !important;
+                box-shadow: none !important;
+                color: #4B2B20 !important;
+                font-size: 0 !important;
+                line-height: 1 !important;
+            }
+
+            html body #body-concerns .fc-grid .dz-treatment-card .dz-card-more-btn span,
+            html body #body-concerns .fc-grid .dz-treatment-card .dz-card-more-btn .btn-icon {
+                display: none !important;
+            }
+
+            html body #body-concerns .fc-grid .dz-treatment-card .dz-card-more-btn::before {
+                content: "Explore";
+                font-family: 'Inter', system-ui, sans-serif;
+                font-size: 12px;
+                font-weight: 600;
+                letter-spacing: 0.14em;
+                text-transform: uppercase;
+                color: #4B2B20;
+            }
+
+            html body #body-concerns .fc-grid .dz-treatment-card .dz-card-more-btn::after {
+                content: "";
+                position: absolute;
+                left: 0;
+                bottom: 0;
+                width: 100%;
+                height: 1.5px;
+                background: #C4924A;
+            }
         }
 
-        /* Phones, treatments grid: keep the arch card (one per row), compact image height */
+
+        /* Treatments by Type sliders, on mobile: no Book Now / Read More buttons,
+           just a centred "EXPLORE" text link with a short underline (same as the concerns page) */
         @media (max-width: 767.98px) {
-            html body #body-treatments .fc-grid .dz-treatment-card {
-                max-width: none !important;
-                margin: 0;
-                border-radius: 170px 170px 18px 18px;
+            html body.dz-treatments-page #body-treatments .dz-treatment-card .dz-card-footer {
+                display: flex !important;
+                justify-content: center !important;
+                align-items: center !important;
+                gap: 0 !important;
+                margin-top: auto !important;
+                padding: 10px 0 0 !important;
+                border-top: none !important;
             }
 
-            html body #body-treatments .fc-grid .dz-treatment-card .dz-card-media {
-                flex-basis: 190px !important;
-                height: 190px !important;
+            html body.dz-treatments-page #body-treatments .dz-treatment-card .dz-card-book-btn {
+                display: none !important;
             }
 
-            html body #body-treatments .fc-grid .dz-treatment-card .dz-card-img {
-                object-position: center 22%;
+            html body.dz-treatments-page #body-treatments .dz-treatment-card .dz-card-more-btn {
+                flex: 0 0 auto !important;
+                width: auto !important;
+                height: auto !important;
+                min-width: 0 !important;
+                padding: 0 0 6px !important;
+                gap: 0 !important;
+                position: relative !important;
+                background: transparent !important;
+                border: none !important;
+                border-radius: 0 !important;
+                box-shadow: none !important;
+                color: #4B2B20 !important;
+                font-size: 0 !important;
+                line-height: 1 !important;
             }
 
-            html body #body-treatments .fc-grid .dz-treatment-card .dz-card-body {
-                padding: 18px 18px 20px !important;
+            html body.dz-treatments-page #body-treatments .dz-treatment-card .dz-card-more-btn span,
+            html body.dz-treatments-page #body-treatments .dz-treatment-card .dz-card-more-btn .btn-icon {
+                display: none !important;
+            }
+
+            html body.dz-treatments-page #body-treatments .dz-treatment-card .dz-card-more-btn::before {
+                content: "Explore";
+                font-family: 'Inter', system-ui, sans-serif;
+                font-size: 12px;
+                font-weight: 600;
+                letter-spacing: 0.14em;
+                text-transform: uppercase;
+                color: #4B2B20;
+            }
+
+            html body.dz-treatments-page #body-treatments .dz-treatment-card .dz-card-more-btn::after {
+                content: "";
+                position: absolute;
+                left: 0;
+                bottom: 0;
+                width: 100%;
+                height: 1.5px;
+                background: #C4924A;
             }
         }
 
@@ -573,7 +665,7 @@
         }
 
         .fc-bucket {
-            margin-top: 34px;
+            margin-top: 10px;
         }
 
         .fc-bucket:first-of-type {
@@ -584,7 +676,7 @@
             display: flex;
             align-items: center;
             gap: 16px;
-            margin-bottom: 6px;
+            margin-bottom: 19px;
         }
 
         .fc-bucket__title {
@@ -612,10 +704,13 @@
             white-space: nowrap;
         }
 
+        /* Phones: let a long bucket title wrap instead of pushing the count off-screen */
         @media (max-width: 767.98px) {
             .fc-bucket__head {
                 flex-wrap: wrap;
                 gap: 8px 12px;
+                padding-bottom: 12px;
+                border-bottom: 1px solid rgba(139, 69, 19, 0.58);
             }
 
             .fc-bucket__title {
@@ -954,14 +1049,14 @@
         <section class="dz-treatment-section" id="body-concerns" aria-labelledby="body-concerns-title">
             <div class="container">
                 <div class="section-header text-center mb-3">
-                    <span class="section-subtitle">BODY CONCERNS</span>
+                    <h2 class="section-title" id="body-concerns-title" style="font-size: 35px !important;">Body Concerns
+                    </h2>
                     <div class="nemonic-separator">
                         <div class="nemonic-line"></div>
                         <img src="logo-header.png" alt="nemonic" class="nemonic-icon" />
                         <div class="nemonic-line"></div>
                     </div>
-                    <h2 class="section-title" id="body-concerns-title">Concerns we <span class="scribble">Treat</span>
-                    </h2>
+
                 </div>
 
                 <div class="row g-4 fc-grid">
@@ -1303,6 +1398,13 @@
                     </div>
                 </div>
             </div>
+
+            <!-- Curvy separator: Body Concerns → Treatments by Type (#FDF8F3) -->
+            <div class="section-separator  mt-4 mt-md-0" aria-hidden="true">
+                <svg viewBox="0 0 1440 120" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+                    <path fill="#FDF8F3" d="M0,60 C380,150 1060,-30 1440,60 L1440,120 L0,120 Z"></path>
+                </svg>
+            </div>
         </section>
 
         <!-- ═══════════════════════════════════════════════════════════
@@ -1317,7 +1419,8 @@
                         <img src="logo-header.png" alt="nemonic" class="nemonic-icon" />
                         <div class="nemonic-line"></div>
                     </div>
-                    <h2 class="section-title" id="body-treatments-title">Treatments by Type</h2>
+                    <h2 class="section-title" id="body-treatments-title">Treatments by <span
+                            class="scribble">Type</span></h2>
                 </div>
 
                 <div class="fc-bucket" id="type-injectables-contouring">
@@ -1326,8 +1429,9 @@
                         <span class="fc-bucket__line" aria-hidden="true"></span>
                         <span class="fc-bucket__count">4 treatments</span>
                     </div>
-                    <div class="row g-4 fc-grid" role="region" aria-label="Injectables and Contouring body treatments">
-                        <div class="col-12 col-md-4 col-xl-3 d-flex">
+                    <div class="dz-carousel-track-wrapper">
+                        <div class="dz-carousel-track" role="region"
+                            aria-label="Injectables and Contouring body treatments">
                             <article class="dz-treatment-card">
                                 <div class="dz-card-media">
                                     <img src="images/sagging-skin/Neck-Skin-Laxity.webp"
@@ -1354,9 +1458,7 @@
                                     </div>
                                 </div>
                             </article>
-                        </div>
 
-                        <div class="col-12 col-md-4 col-xl-3 d-flex">
                             <article class="dz-treatment-card">
                                 <div class="dz-card-media">
                                     <img src="images/home/Stubborn-Fat.webp"
@@ -1384,9 +1486,7 @@
                                     </div>
                                 </div>
                             </article>
-                        </div>
 
-                        <div class="col-12 col-md-4 col-xl-3 d-flex">
                             <article class="dz-treatment-card">
                                 <div class="dz-card-media">
                                     <img src="images/sagging-skin/Structural-contouring.webp"
@@ -1413,9 +1513,7 @@
                                     </div>
                                 </div>
                             </article>
-                        </div>
 
-                        <div class="col-12 col-md-4 col-xl-3 d-flex">
                             <article class="dz-treatment-card">
                                 <div class="dz-card-media">
                                     <img src="images/botox/The-Procedure.webp" alt="Botox (Under arms sweat control)"
@@ -1442,7 +1540,7 @@
                                     </div>
                                 </div>
                             </article>
-                        </div>
+                    </div>
                     </div>
                 </div>
 
@@ -1452,8 +1550,9 @@
                         <span class="fc-bucket__line" aria-hidden="true"></span>
                         <span class="fc-bucket__count">9 treatments</span>
                     </div>
-                    <div class="row g-4 fc-grid" role="region" aria-label="Laser and Energy Based body treatments">
-                        <div class="col-12 col-md-4 col-xl-3 d-flex">
+                    <div class="dz-carousel-track-wrapper">
+                        <div class="dz-carousel-track" role="region"
+                            aria-label="Laser and Energy Based body treatments">
                             <article class="dz-treatment-card">
                                 <div class="dz-card-media">
                                     <img src="images/lhr-areas1.jpeg" alt="Miradry (Sweat Reduction)"
@@ -1479,9 +1578,7 @@
                                     </div>
                                 </div>
                             </article>
-                        </div>
 
-                        <div class="col-12 col-md-4 col-xl-3 d-flex">
                             <article class="dz-treatment-card">
                                 <div class="dz-card-media">
                                     <img src="images/lhr-machine-angle.webp" alt="Laser Hair Reduction"
@@ -1507,9 +1604,7 @@
                                     </div>
                                 </div>
                             </article>
-                        </div>
 
-                        <div class="col-12 col-md-4 col-xl-3 d-flex">
                             <article class="dz-treatment-card">
                                 <div class="dz-card-media">
                                     <img src="images/double-chin/Endo-Laser.webp" alt="Endo-Laser" class="dz-card-img"
@@ -1535,9 +1630,7 @@
                                     </div>
                                 </div>
                             </article>
-                        </div>
 
-                        <div class="col-12 col-md-4 col-xl-3 d-flex">
                             <article class="dz-treatment-card">
                                 <div class="dz-card-media">
                                     <img src="https://images.unsplash.com/photo-1598256989800-fe5f95da9787?w=800&q=80"
@@ -1563,9 +1656,7 @@
                                     </div>
                                 </div>
                             </article>
-                        </div>
 
-                        <div class="col-12 col-md-4 col-xl-3 d-flex">
                             <article class="dz-treatment-card">
                                 <div class="dz-card-media">
                                     <img src="images/sagging-skin/RIFU.webp" alt="RIFU (HIFU + RF)" class="dz-card-img"
@@ -1591,9 +1682,7 @@
                                     </div>
                                 </div>
                             </article>
-                        </div>
 
-                        <div class="col-12 col-md-4 col-xl-3 d-flex">
                             <article class="dz-treatment-card">
                                 <div class="dz-card-media">
                                     <img src="images/acne-scars/RF-Microneedling.webp"
@@ -1619,9 +1708,7 @@
                                     </div>
                                 </div>
                             </article>
-                        </div>
 
-                        <div class="col-12 col-md-4 col-xl-3 d-flex">
                             <article class="dz-treatment-card">
                                 <div class="dz-card-media">
                                     <img src="images/pigmentation/Advanced-Pigment-Laser.webp"
@@ -1648,9 +1735,7 @@
                                     </div>
                                 </div>
                             </article>
-                        </div>
 
-                        <div class="col-12 col-md-4 col-xl-3 d-flex">
                             <article class="dz-treatment-card">
                                 <div class="dz-card-media">
                                     <img src="images/pigmentation/uneven-skin-tone.webp" alt="Laser Toning"
@@ -1676,9 +1761,7 @@
                                     </div>
                                 </div>
                             </article>
-                        </div>
 
-                        <div class="col-12 col-md-4 col-xl-3 d-flex">
                             <article class="dz-treatment-card">
                                 <div class="dz-card-media">
                                     <img src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?w=800&q=80"
@@ -1704,7 +1787,7 @@
                                     </div>
                                 </div>
                             </article>
-                        </div>
+                    </div>
                     </div>
                 </div>
 
@@ -1714,8 +1797,9 @@
                         <span class="fc-bucket__line" aria-hidden="true"></span>
                         <span class="fc-bucket__count">2 treatments</span>
                     </div>
-                    <div class="row g-4 fc-grid" role="region" aria-label="Peels and Facials body treatments">
-                        <div class="col-12 col-md-4 col-xl-3 d-flex">
+                    <div class="dz-carousel-track-wrapper">
+                        <div class="dz-carousel-track" role="region"
+                            aria-label="Peels and Facials body treatments">
                             <article class="dz-treatment-card">
                                 <div class="dz-card-media">
                                     <img src="images/pigmentation/chemical-peel.webp" alt="Chemical Peels"
@@ -1741,9 +1825,7 @@
                                     </div>
                                 </div>
                             </article>
-                        </div>
 
-                        <div class="col-12 col-md-4 col-xl-3 d-flex">
                             <article class="dz-treatment-card">
                                 <div class="dz-card-media">
                                     <img src="images/pigmentation/Medical-Grade-Skin-Brightening.webp"
@@ -1770,7 +1852,7 @@
                                     </div>
                                 </div>
                             </article>
-                        </div>
+                    </div>
                     </div>
                 </div>
             </div>

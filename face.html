@@ -515,9 +515,9 @@
             padding: 35px 0 0;
         }
 
-        .fc-grid {
+        /* .fc-grid {
             margin-top: 10px;
-        }
+        } */
 
 
 
@@ -706,6 +706,66 @@
             }
         }
 
+
+        /* Treatments by Type sliders, on mobile: no Book Now / Read More buttons,
+           just a centred "EXPLORE" text link with a short underline (same as the concerns page) */
+        @media (max-width: 767.98px) {
+            html body.dz-treatments-page #face-treatments .dz-treatment-card .dz-card-footer {
+                display: flex !important;
+                justify-content: center !important;
+                align-items: center !important;
+                gap: 0 !important;
+                margin-top: auto !important;
+                padding: 10px 0 0 !important;
+                border-top: none !important;
+            }
+
+            html body.dz-treatments-page #face-treatments .dz-treatment-card .dz-card-book-btn {
+                display: none !important;
+            }
+
+            html body.dz-treatments-page #face-treatments .dz-treatment-card .dz-card-more-btn {
+                flex: 0 0 auto !important;
+                width: auto !important;
+                height: auto !important;
+                min-width: 0 !important;
+                padding: 0 0 6px !important;
+                gap: 0 !important;
+                position: relative !important;
+                background: transparent !important;
+                border: none !important;
+                border-radius: 0 !important;
+                box-shadow: none !important;
+                color: #4B2B20 !important;
+                font-size: 0 !important;
+                line-height: 1 !important;
+            }
+
+            html body.dz-treatments-page #face-treatments .dz-treatment-card .dz-card-more-btn span,
+            html body.dz-treatments-page #face-treatments .dz-treatment-card .dz-card-more-btn .btn-icon {
+                display: none !important;
+            }
+
+            html body.dz-treatments-page #face-treatments .dz-treatment-card .dz-card-more-btn::before {
+                content: "Explore";
+                font-family: 'Inter', system-ui, sans-serif;
+                font-size: 12px;
+                font-weight: 600;
+                letter-spacing: 0.14em;
+                text-transform: uppercase;
+                color: #4B2B20;
+            }
+
+            html body.dz-treatments-page #face-treatments .dz-treatment-card .dz-card-more-btn::after {
+                content: "";
+                position: absolute;
+                left: 0;
+                bottom: 0;
+                width: 100%;
+                height: 1.5px;
+                background: #C4924A;
+            }
+        }
 
         /* ═══════ Face page: treatments bucketed by type ═══════ */
         #face-treatments {
