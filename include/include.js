@@ -83,10 +83,10 @@
                                 <span class="pnav__mega-eyebrow">EXPLORE</span>
                                 <h4 class="pnav__mega-title">By Area</h4>
                                 <ul class="pnav__mega-list pnav__mega-list--area">
-                                    <li><a href="#">Face <span>→</span></a></li>
-                                    <li><a href="#">Body <span>→</span></a></li>
-                                    <li><a href="#">Hair <span>→</span></a></li>
-                                    <li><a href="#">Ageing &amp; Longevity <span>→</span></a></li>
+                                    <li><a href="face">Face <span>→</span></a></li>
+                                    <li><a href="body">Body <span>→</span></a></li>
+                                    <li><a href="hair">Hair <span>→</span></a></li>
+                                    <li><a href="ageing">Ageing &amp; Longevity <span>→</span></a></li>
                                 </ul>
                             </div>
 
@@ -104,20 +104,20 @@
                                     <li><a href="#">Chemical Peels</a></li>
                                     <li><a href="#">Regenerative Mesotherapy</a></li>
                                 </ul>
-                                <a href="#" class="pnav__mega-all">View All Treatments <span>→</span></a>
+                                <a href="treatments" class="pnav__mega-all">View All Treatments <span>→</span></a>
                             </div>
 
                             <div class="pnav__mega-panel" data-mega-panel="concern" id="pnav-mega-panel-concern" role="tabpanel" hidden>
                                 <span class="pnav__mega-eyebrow">EXPLORE</span>
                                 <h4 class="pnav__mega-title">By Concern</h4>
                                 <ul class="pnav__mega-list pnav__mega-list--cols">
-                                    <li><a href="#">Acne Scars</a></li>
+                                    <li><a href="acne-scars">Acne Scars</a></li>
                                     <li><a href="pigmentation">Pigmentation</a></li>
                                     <li><a href="#">Under Eye Darkness</a></li>
                                     <li><a href="#">Fine Lines &amp; Wrinkles</a></li>
                                     <li><a href="#">Sagging Skin</a></li>
-                                    <li><a href="#">Double Chin</a></li>
-                                    <li><a href="#">Bulky Face</a></li>
+                                    <li><a href="double-chin">Double Chin</a></li>
+                                    <li><a href="bulky-face">Bulky Face</a></li>
                                     <li><a href="#">Thin Lip Augmentation</a></li>
                                     <li><a href="#">Uneven Skin Texture</a></li>
                                 </ul>
@@ -214,7 +214,7 @@
                 <li><a href="concerns">Explore by Concern <span>→</span></a></li>
                 <li><a href="#" class="pnav-drawer__step" data-step="area" aria-haspopup="true" aria-expanded="false"
                         aria-controls="pnav-panel-area">Explore by Area <span>→</span></a></li>
-                <li><a href="#">Explore by Treatment <span>→</span></a></li>
+                <li><a href="treatments">Explore by Treatment <span>→</span></a></li>
             </ul>
         </div>
 
@@ -226,10 +226,10 @@
             </button>
             <p class="pnav-drawer__panel-title">Explore by Area</p>
             <ul class="pnav-drawer__list">
-                <li><a href="#">Face <span>→</span></a></li>
-                <li><a href="#">Body <span>→</span></a></li>
-                <li><a href="#">Hair <span>→</span></a></li>
-                <li><a href="#">Ageing &amp; Longevity <span>→</span></a></li>
+                <li><a href="face">Face <span>→</span></a></li>
+                <li><a href="body">Body <span>→</span></a></li>
+                <li><a href="hair">Hair <span>→</span></a></li>
+                <li><a href="ageing">Ageing &amp; Longevity <span>→</span></a></li>
             </ul>
         </div>
     </div>
@@ -514,7 +514,7 @@
                 <div class="footer-nav-col">
                     <ul class="footer-nav-list">
                         <li><a href="#">WHO WE ARE</a></li>
-                        <li><a href="#">TREATMENTS</a></li>
+                        <li><a href="treatments">TREATMENTS</a></li>
                         <li><a href="concerns">CONCERNS</a></li>
                         <li><a href="#">TESTIMONIALS</a></li>
                         <li><a href="contact">CONTACT US</a></li>
