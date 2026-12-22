@@ -114,7 +114,7 @@
                                     <li><a href="acne-scars">Acne Scars</a></li>
                                     <li><a href="pigmentation">Pigmentation</a></li>
                                     <li><a href="#">Under Eye Darkness</a></li>
-                                    <li><a href="#">Fine Lines &amp; Wrinkles</a></li>
+                                    <li><a href="fine-lines-and-wrinkles">Fine Lines &amp; Wrinkles</a></li>
                                     <li><a href="#">Sagging Skin</a></li>
                                     <li><a href="double-chin">Double Chin</a></li>
                                     <li><a href="bulky-face">Bulky Face</a></li>
