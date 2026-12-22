@@ -37,7 +37,7 @@
 
     <!-- Base variable sheet, shared styles -->
     <link rel="stylesheet" href="main.css" />
-    <link rel="stylesheet" href="styles.css?v=13.4" />
+    <link rel="stylesheet" href="styles.css?v=13.6" />
 
     <!-- Tailwind CSS (without preflight resets) -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -59,7 +59,7 @@
     <style>
         /* ═══════════════════════════════════════════════════════════
            HOMEPAGE COLOR TOKENS & ALIGNED TYPOGRAPHY
-           Strictly matched to face.html & styles.css?v=13.4
+           Strictly matched to face.html & styles.css?v=13.6
            ═══════════════════════════════════════════════════════════ */
         body.dz-treatments-page {
             background-color: #FDF8F3 !important;
@@ -591,9 +591,10 @@
             html body #body-concerns .fc-grid .dz-treatment-card .dz-card-more-btn::after {
                 content: "";
                 position: absolute;
-                left: 0;
+                left: 50%;
                 bottom: 0;
-                width: 100%;
+                width: 32px;
+                transform: translateX(-50%);
                 height: 1.5px;
                 background: #C4924A;
             }
@@ -652,9 +653,10 @@
             html body.dz-treatments-page #body-treatments .dz-treatment-card .dz-card-more-btn::after {
                 content: "";
                 position: absolute;
-                left: 0;
+                left: 50%;
                 bottom: 0;
-                width: 100%;
+                width: 32px;
+                transform: translateX(-50%);
                 height: 1.5px;
                 background: #C4924A;
             }

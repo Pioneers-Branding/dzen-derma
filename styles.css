@@ -17438,9 +17438,10 @@ html body .footer-divider {
     html body .dz-treatment-card:not(#dz-x) .dz-card-footer .dz-card-more-btn::after {
         content: "";
         position: absolute;
-        left: 0;
+        left: 50%;
         bottom: 0;
-        width: 100%;
+        width: 32px;
+        transform: translateX(-50%);
         height: 1.5px;
         background: #C4924A;
     }
@@ -17475,4 +17476,32 @@ html body .footer-divider {
     html body .pnav .pnav__left,
     html body .pnav .pnav__right { padding-left: 0 !important; padding-right: 0 !important; }
     html body .pnav .pnav__burger { display: inline-flex !important; }
+}
+
+/* ===== Arch cards: Book Now styled like Read More (outline pill), tablet + desktop ===== */
+@media (min-width: 768px) {
+    html body .dz-treatment-card:not(#dz-x) .dz-card-footer .dz-card-book-btn {
+        background: transparent !important;
+        background-image: none !important;
+        border: 1px solid rgba(139, 69, 19, 0.45) !important;
+        color: #8B4513 !important;
+        box-shadow: none !important;
+        font-weight: 500 !important;
+        letter-spacing: 0.05em !important;
+        text-decoration: none !important;
+        transition: background-color .25s ease, color .25s ease, border-color .25s ease !important;
+    }
+    html body .dz-treatment-card:not(#dz-x) .dz-card-footer .dz-card-book-btn .btn-icon {
+        filter: none !important;
+        transition: transform .35s ease, filter .25s ease !important;
+    }
+    html body .dz-treatment-card:not(#dz-x) .dz-card-footer .dz-card-book-btn:hover {
+        background: #8B4513 !important;
+        border-color: #8B4513 !important;
+        color: #FAF9F6 !important;
+    }
+    html body .dz-treatment-card:not(#dz-x) .dz-card-footer .dz-card-book-btn:hover .btn-icon {
+        filter: brightness(0) invert(1) !important;
+        transform: rotate(45deg);
+    }
 }
