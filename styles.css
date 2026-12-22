@@ -17445,3 +17445,34 @@ html body .footer-divider {
         background: #C4924A;
     }
 }
+
+/* ===== Header nav: responsive fit (no overlap with logo / burger) ===== */
+/* Large desktops: reserve enough room around the centred logo */
+@media (min-width: 1200px) {
+    html body .pnav .pnav__left { padding-right: 96px !important; }
+    html body .pnav .pnav__right { padding-left: 96px !important; }
+    html body .pnav .pnav__links { justify-content: space-evenly; gap: 0; }
+    html body .pnav .pnav__links > li > a { white-space: nowrap; }
+}
+/* Laptops (1200-1599px): scale the links down fluidly */
+@media (min-width: 1200px) and (max-width: 1599.98px) {
+    html body .pnav .pnav__links > li > a {
+        font-size: clamp(11px, 0.86vw, 13.5px) !important;
+        padding: 0 clamp(4px, 0.45vw, 9px) !important;
+        letter-spacing: 0.01em !important;
+    }
+    html body .pnav .pnav__logo { padding: 0 12px !important; }
+    html body .pnav .pnav__logo img { height: 56px !important; }
+    html body .pnav .pnav__left { padding-right: 84px !important; gap: 8px !important; }
+    html body .pnav .pnav__right { padding-left: 84px !important; gap: 8px !important; }
+    html body .pnav .pnav__cta { height: 40px !important; padding: 0 16px !important; font-size: 12.5px !important; }
+    html body .pnav .pnav__burger { width: 38px !important; height: 38px !important; flex-shrink: 0; }
+    html body .pnav .pnav__caret { width: 9px !important; height: 9px !important; }
+}
+/* Tablets and small laptops (<1200px): logo + Book + menu button only */
+@media (max-width: 1199.98px) {
+    html body .pnav .pnav__links { display: none !important; }
+    html body .pnav .pnav__left,
+    html body .pnav .pnav__right { padding-left: 0 !important; padding-right: 0 !important; }
+    html body .pnav .pnav__burger { display: inline-flex !important; }
+}
