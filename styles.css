@@ -17531,3 +17531,33 @@ html body .fc-bucket .fc-bucket__head .fc-bucket__count {
         margin-top: 56px !important;
     }
 }
+/* Related Concerns: 5+ cards on desktop become a horizontal slider (4 visible) instead of wrapping into a second grid row */
+@media (min-width: 992px) {
+    html body.hf-page #related-services :is(.bx-related-track, .hf-related-track):has(.hf-related-card:nth-child(5)):not(#dz-x) {
+        display: flex !important;
+        flex-wrap: nowrap !important;
+        justify-content: flex-start !important;
+        gap: 20px !important;
+        overflow-x: auto !important;
+        overflow-y: visible !important;
+        scroll-snap-type: x mandatory;
+        scrollbar-width: none !important;
+        cursor: grab !important;
+    }
+
+    html body.hf-page #related-services :is(.bx-related-track, .hf-related-track):has(.hf-related-card:nth-child(5)):not(#dz-x)::-webkit-scrollbar {
+        display: none !important;
+    }
+
+    html body.hf-page #related-services :is(.bx-related-track, .hf-related-track):has(.hf-related-card:nth-child(5)):not(#dz-x) .hf-related-card {
+        flex: 0 0 calc((100% - 80px) / 4.3) !important;
+        width: calc((100% - 80px) / 4.3) !important;
+        max-width: none !important;
+        scroll-snap-align: start;
+    }
+
+    html body.hf-page #related-services :is(.bx-related-track, .hf-related-track):has(.hf-related-card:nth-child(5)).is-dragging:not(#dz-x) {
+        cursor: grabbing !important;
+        scroll-snap-type: none;
+    }
+}

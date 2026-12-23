@@ -24,7 +24,7 @@
     <!-- Base styles and variable sheets -->
     <link rel="stylesheet" href="main.css" />
     <!-- Section Specific styles -->
-    <link rel="stylesheet" href="styles.css?v=14.0" />
+    <link rel="stylesheet" href="styles.css?v=14.2" />
 
     <!-- Tailwind CSS (without preflight resets) -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js"></script>
@@ -130,7 +130,7 @@
             color: var(--rg-gold);
         }
 
-        /* Reuses .concerns-tabs / .concern-tab-btn from styles.css?v=14.0 so this is
+        /* Reuses .concerns-tabs / .concern-tab-btn from styles.css?v=14.2 so this is
            the same control as the concerns tabs on index.html. Only the
            scrolling behaviour is set here.
            justify-content is NOT center: once the pill overflows, centring
@@ -158,11 +158,301 @@
             scroll-snap-align: center;
         }
 
-        /* More tabs than before: tighter spacing so the whole bar fits on desktop */
-        @media (min-width: 992px) {
-            .rg-filter-row .concern-tab-btn {
-                padding: 5px 15px;
-                font-size: 0.8rem;
+
+        /* ── Search bar under the tabs (same look as the concerns page) ── */
+        .rg-search-wrap {
+            width: 100%;
+            max-width: 560px;
+            margin: -4px auto 0;
+        }
+
+        .rg-search-box {
+            position: relative;
+            display: flex;
+            align-items: center;
+            background: #FFFFFF;
+            border: 1px solid rgba(139, 69, 19, 0.24);
+            border-radius: 999px;
+            padding: 0 14px 0 18px;
+            height: 44px;
+            box-shadow: 0 6px 20px -10px rgba(75, 43, 32, 0.22);
+            transition: border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .rg-search-box:focus-within {
+            border-color: #8B4513;
+            box-shadow: 0 8px 24px -8px rgba(139, 69, 19, 0.28);
+        }
+
+        .rg-search-icon {
+            width: 18px;
+            height: 18px;
+            color: #8B4513;
+            flex-shrink: 0;
+            margin-right: 10px;
+        }
+
+        .rg-search-input {
+            flex: 1 1 auto;
+            min-width: 0;
+            border: 0;
+            outline: none;
+            background: transparent;
+            font-family: 'Inter', system-ui, sans-serif;
+            font-size: 14.5px;
+            color: #4B2B20;
+            padding: 8px 0;
+        }
+
+        .rg-search-input::placeholder {
+            color: rgba(75, 43, 32, 0.48);
+        }
+
+        .rg-search-input::-webkit-search-cancel-button {
+            -webkit-appearance: none;
+            appearance: none;
+        }
+
+        .rg-search-clear {
+            width: 30px;
+            height: 30px;
+            border: 0;
+            border-radius: 999px;
+            background: rgba(139, 69, 19, 0.1);
+            color: #4B2B20;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            flex-shrink: 0;
+            margin-left: 8px;
+            transition: background 0.2s ease;
+        }
+
+        .rg-search-clear[hidden] {
+            display: none !important;
+        }
+
+        .rg-search-clear:hover {
+            background: rgba(139, 69, 19, 0.2);
+        }
+
+        @media (max-width: 767.98px) {
+
+            /* Short concern tabs share the full bar evenly, like the concerns page */
+            #by-concern .rg-filter-row .concerns-tabs {
+                width: 100%;
+            }
+
+            #by-concern .rg-filter-row .concern-tab-btn {
+                flex: 1 0 auto;
+                text-align: center;
+            }
+
+            .rg-search-box {
+                height: 40px;
+                padding: 0 12px 0 14px;
+            }
+
+            .rg-search-input {
+                font-size: 13.5px;
+            }
+        }
+
+        /* ── Results by Concern: one slider per concern ── */
+        .rc-groups {
+            display: grid;
+            gap: clamp(36px, 4vw, 56px);
+        }
+
+        .rc-group[hidden] {
+            display: none !important;
+        }
+
+        .rc-group__head {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            /* Same bordered heading box as the category headings on the treatments page */
+            padding: 12px 20px;
+            margin-bottom: 18px;
+            border: 1px solid rgba(139, 69, 19, 0.58);
+            border-radius: 12px;
+        }
+
+        .rc-group__title {
+            margin: 0;
+            font-family: 'Playfair Display', Georgia, serif;
+            font-style: italic;
+            font-weight: 400;
+            font-size: clamp(20px, 1.6vw, 22px);
+            line-height: 1.2;
+            color: #4B2B20;
+        }
+
+        .rc-group__title a {
+            color: inherit;
+            text-decoration: none;
+            background-image: linear-gradient(#8B4513, #8B4513);
+            background-size: 0 1px;
+            background-position: 0 100%;
+            background-repeat: no-repeat;
+            transition: color .25s ease, background-size .3s ease;
+        }
+
+        .rc-group__title a:hover {
+            color: #8B4513;
+            background-size: 100% 1px;
+        }
+
+        .rc-group__count {
+            margin-left: auto;
+            flex-shrink: 0;
+            font-family: 'Inter', system-ui, sans-serif;
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--rg-gold, #C5A880);
+        }
+
+        .rc-group__nav {
+            display: flex;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+
+        .rc-group__nav.is-hidden {
+            display: none;
+        }
+
+        .rc-nav {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: 1px solid rgba(139, 69, 19, 0.35);
+            background: #FFFFFF;
+            color: #8B4513;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background .2s ease, color .2s ease, opacity .2s ease;
+        }
+
+        .rc-nav:hover:not(:disabled) {
+            background: #8B4513;
+            color: #FFFFFF;
+        }
+
+        .rc-nav:disabled {
+            opacity: .35;
+            cursor: default;
+        }
+
+        .rc-track {
+            display: flex;
+            gap: 20px;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            scroll-behavior: smooth;
+            scrollbar-width: none;
+            -webkit-overflow-scrolling: touch;
+            padding: 4px 2px 10px;
+        }
+
+        .rc-track::-webkit-scrollbar {
+            display: none;
+        }
+
+        /* 3 cards plus a peek of the next, so it reads as a slider */
+        .rc-card {
+            flex: 0 0 calc((100% - 60px) / 3.3);
+            scroll-snap-align: start;
+            margin: 0;
+            border-radius: 18px;
+            overflow: hidden;
+            background: transparent;
+            box-shadow: 0 10px 28px -16px rgba(75, 43, 32, 0.35);
+        }
+
+        /* Every result the same size: the photos range from square to slightly
+           wide, so they are cropped to the average shape (trims only the edges) */
+        .rc-card img {
+            display: block;
+            width: 100%;
+            height: auto;
+            aspect-ratio: 1.12 / 1;
+            object-fit: cover;
+            object-position: center;
+        }
+
+        .rc-card--soon {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            min-height: 200px;
+            padding: 28px 24px;
+            text-align: center;
+            background: linear-gradient(135deg, #4B2B20 0%, #8B4513 100%);
+            box-shadow: none;
+        }
+
+        .rc-soon__eyebrow {
+            font-family: 'Inter', system-ui, sans-serif;
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #E8C99A;
+        }
+
+        .rc-soon__text {
+            margin: 0;
+            font-family: 'Inter', system-ui, sans-serif;
+            font-size: 14px;
+            line-height: 1.55;
+            color: rgba(255, 255, 255, 0.88) !important;
+        }
+
+        .rc-soon__cta {
+            margin-top: 4px;
+            font-family: 'Inter', system-ui, sans-serif;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: #FFFFFF;
+            text-decoration: none;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.6);
+            padding-bottom: 2px;
+        }
+
+        .rc-soon__cta:hover {
+            color: #E8C99A;
+            border-color: #E8C99A;
+        }
+
+        @media (max-width: 991.98px) {
+            .rc-card {
+                flex-basis: calc((100% - 20px) / 2.2);
+            }
+        }
+
+        @media (max-width: 575.98px) {
+            .rc-card {
+                flex-basis: 82%;
+            }
+
+            .rc-group__head {
+                gap: 10px;
+            }
+
+            .rc-nav {
+                width: 32px;
+                height: 32px;
             }
         }
 
@@ -337,22 +627,6 @@
             display: block;
         }
 
-        /* ── 2. VIDEO TESTIMONIALS ────────────────────────────────── */
-        .rg-videos {
-            background: linear-gradient(to bottom, #F4EFE8, #FDF8F3);
-        }
-
-        /* ── 3. GOOGLE REVIEWS ────────────────────────────────────── */
-        .rg-reviews {
-            background: #FDF8F3;
-        }
-
-        .rg-reviews__cta {
-            display: flex;
-            justify-content: center;
-            margin-top: clamp(28px, 3vw, 42px);
-        }
-
         @media (max-width: 575.98px) {
 
             /* Label above the pill — side by side, the label eats width the
@@ -379,32 +653,23 @@
             }
 
         }
-    
-        /* By-treatment section: the section reserves bottom padding for its wave, so the wave must
-           be pinned to the section's bottom edge. A later rule in styles.css?v=14.0 sets
-           .section-separator to position: relative, which left a flat band below it. */
-        #by-treatment > .section-separator {
-            position: absolute;
-            left: 0;
-            right: 0;
-            bottom: -1px;
-            margin: 0;
-        }
-</style>
+    </style>
 </head>
 
 <body class="rg-page" style="background-color: #FDF8F3; color: #2B1A12;">
 
     <div id="site-header"></div>
 
-<main>
+    <main>
 
         <!-- Inner Page Header -->
         <section class="breadcrumb-header position-relative d-flex align-items-center justify-content-center"
             style="background: linear-gradient(35deg, #4b2b20 0%, #8b4513 100%), url('photos/contour-texture.webp') repeat; background-blend-mode: multiply; padding-top: 103px; padding-bottom: 60px; border-bottom: none; overflow: hidden;">
 
             <div class="container position-relative text-center" style="z-index: 2;">
-                <span class="section-subtitle" style="font-family: 'Inter', system-ui, sans-serif !important; font-size: 13px !important; font-weight: 700 !important; letter-spacing: 3.4px !important; text-transform: uppercase !important; color: #ffffff !important; -webkit-text-fill-color: #ffffff !important; opacity: 0.85 !important; display: block; margin-bottom: 0;">RESULTS ARCHIVE</span>
+                <span class="section-subtitle"
+                    style="font-family: 'Inter', system-ui, sans-serif !important; font-size: 13px !important; font-weight: 700 !important; letter-spacing: 3.4px !important; text-transform: uppercase !important; color: #ffffff !important; -webkit-text-fill-color: #ffffff !important; opacity: 0.85 !important; display: block; margin-bottom: 0;">RESULTS
+                    ARCHIVE</span>
                 <div class="nemonic-separator mt-2 mb-4">
                     <div class="nemonic-line" style="background-color: rgba(255, 255, 255, 0.4);"></div>
                     <img src="logo-header.png" alt="nemonic" class="nemonic-icon"
@@ -413,7 +678,7 @@
                 </div>
                 <h1 class="page-title mb-3"
                     style="font-family: 'Playfair Display', Georgia, serif !important; font-style: italic !important; font-weight: 400 !important; color: #ffffff !important; -webkit-text-fill-color: #ffffff !important; font-size: clamp(28px, 4vw, 50px) !important; margin: 0; line-height: 1.2; text-shadow: 0 2px 24px rgba(0, 0, 0, 0.35);">
-                    Results You Can Verify
+                    Results by Concern
                 </h1>
             </div>
 
@@ -427,883 +692,825 @@
         </section>
 
         <!-- ═══════ 1. BEFORE / AFTER BY CONCERN ═══════ -->
-        <section class="rg-section rg-gallery" id="by-concern" aria-labelledby="by-concern-title" style="padding-top: 35px !important;"
-            data-filter="concern">
+        <section class="rg-section rg-gallery" id="by-concern" aria-labelledby="by-concern-title"
+            style="padding-top: 35px !important;">
             <div class="container">
-
-                <div class="section-header text-center mb-5">
-                    <span class="section-subtitle" style="letter-spacing: 3px;">BY CONCERN</span>
-                    <div class="nemonic-separator mt-2">
-                        <div class="nemonic-line"></div>
-                        <img src="logo-header.png" alt="" aria-hidden="true" class="nemonic-icon" />
-                        <div class="nemonic-line"></div>
-                    </div>
-                    <h2 class="section-title" id="by-concern-title">Results by <span class="scribble">Concern</span></h2>
-                </div>
 
                 <div class="rg-filters">
                     <div class="rg-filter-row">
-                        <span class="rg-filter-row__label">Concern</span>
                         <div class="concerns-tabs" role="tablist" aria-label="Filter by concern">
-                        <button type="button" class="concern-tab-btn active" data-value="all"
-                            role="tab" aria-selected="true">ALL</button>
-                        <button type="button" class="concern-tab-btn" data-value="face"
-                            role="tab" aria-selected="false">FACE</button>
-                        <button type="button" class="concern-tab-btn" data-value="body"
-                            role="tab" aria-selected="false">BODY</button>
-                        <button type="button" class="concern-tab-btn" data-value="hair"
-                            role="tab" aria-selected="false">HAIR</button>
-                        <button type="button" class="concern-tab-btn" data-value="ageing"
-                            role="tab" aria-selected="false">AGING</button>
+                            <button type="button" class="concern-tab-btn active" data-value="all" role="tab"
+                                aria-selected="true">ALL</button>
+                            <button type="button" class="concern-tab-btn" data-value="face" role="tab"
+                                aria-selected="false">FACE</button>
+                            <button type="button" class="concern-tab-btn" data-value="body" role="tab"
+                                aria-selected="false">BODY</button>
+                            <button type="button" class="concern-tab-btn" data-value="hair" role="tab"
+                                aria-selected="false">HAIR</button>
+                            <button type="button" class="concern-tab-btn" data-value="ageing" role="tab"
+                                aria-selected="false">AGING</button>
+                        </div>
+                    </div>
+                    <div class="rg-search-wrap">
+                        <div class="rg-search-box">
+                            <svg class="rg-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <circle cx="11" cy="11" r="8"></circle>
+                                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                            </svg>
+                            <input type="search" class="rg-search-input"
+                                placeholder="Search concerns (e.g. pigmentation, acne scars, hair)..."
+                                aria-label="Search concern results" autocomplete="off" />
+                            <button type="button" class="rg-search-clear" aria-label="Clear search" hidden>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                                    stroke-linecap="round" width="14" height="14" aria-hidden="true">
+                                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                                </svg>
+                            </button>
                         </div>
                     </div>
                 </div>
 
-                <!-- No mt-* on the row: a margin-top utility overrides .row's own
-                     negative top margin, which cancels the first row's g-4 gutter. -->
-                <div class="row g-4" data-grid>
+                <!-- Every concern from the concerns page, each with its own results slider.
+                     data-cat drives the area tabs; data-name drives the search. -->
+                <div class="rc-groups" id="rcGroups">
 
-                    <div class="col-md-6 col-lg-4 rg-item" data-concern="face" data-treatment="peels-facials">
-                        <figure class="rg-ba" style="margin:0;">
-                            <img src="https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?q=80&w=700&auto=format&fit=crop"
-                                alt="" aria-hidden="true" loading="lazy" decoding="async">
-                            <div class="rg-ba__before">
-                                <img src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?q=80&w=700&auto=format&fit=crop"
-                                    alt="" aria-hidden="true" loading="lazy" decoding="async">
-                            </div>
-                            <span class="rg-ba__tag rg-ba__tag--before">Before</span>
-                            <span class="rg-ba__tag rg-ba__tag--after">After</span>
-                            <input type="range" class="rg-ba__range" min="0" max="100" value="50" step="1"
-                                aria-label="Reveal before and after for Melasma, Evened">
-                            <span class="rg-ba__divider" aria-hidden="true"></span>
-                            <span class="rg-ba__knob" aria-hidden="true">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                                    stroke-linecap="round" stroke-linejoin="round">
-                                    <path d="M9 6l-5 6 5 6M15 6l5 6-5 6" />
-                                </svg>
-                            </span>
-                        </figure>
-                        <div class="rg-item__meta">
-                            <h3 class="rg-item__title">Melasma, Evened</h3>
-                            <p class="rg-item__note">6 months &middot; Medifacials + home protocol</p>
+                    <div class="rc-group" data-cat="face" data-name="acne scars face">
+                        <div class="rc-group__head">
+                            <h3 class="rc-group__title"><a href="acne-scars">Acne Scars</a></h3>
+                        </div>
+                        <div class="rc-track" aria-label="Acne Scars results">
+                            <figure class="rc-card"><img src="images/before-after/acne-scars/acne-scars-1.webp"
+                                    alt="Acne Scars before and after result 1" loading="lazy" decoding="async"></figure>
+                            <figure class="rc-card"><img src="images/before-after/acne-scars/acne-scars-2.webp"
+                                    alt="Acne Scars before and after result 2" loading="lazy" decoding="async"></figure>
+                            <figure class="rc-card"><img src="images/before-after/acne-scars/acne-scars-3.webp"
+                                    alt="Acne Scars before and after result 3" loading="lazy" decoding="async"></figure>
+                            <figure class="rc-card"><img src="images/before-after/acne-scars/acne-scars-4.webp"
+                                    alt="Acne Scars before and after result 4" loading="lazy" decoding="async"></figure>
+                            <figure class="rc-card"><img src="images/concerns/before-after/acne-scars-face.webp"
+                                    alt="Acne Scars before and after result 5" loading="lazy" decoding="async"></figure>
                         </div>
                     </div>
 
-                    <div class="col-md-6 col-lg-4 rg-item" data-concern="face" data-treatment="peels-facials">
-                        <figure class="rg-ba" style="margin:0;">
-                            <img src="https://images.unsplash.com/photo-1620331311520-246422fd82f9?q=80&w=700&auto=format&fit=crop"
-                                alt="" aria-hidden="true" loading="lazy" decoding="async">
-                            <div class="rg-ba__before">
-                                <img src="https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?q=80&w=700&auto=format&fit=crop"
-                                    alt="" aria-hidden="true" loading="lazy" decoding="async">
-                            </div>
-                            <span class="rg-ba__tag rg-ba__tag--before">Before</span>
-                            <span class="rg-ba__tag rg-ba__tag--after">After</span>
-                            <input type="range" class="rg-ba__range" min="0" max="100" value="50" step="1"
-                                aria-label="Reveal before and after for Active Acne Cleared">
-                            <span class="rg-ba__divider" aria-hidden="true"></span>
-                            <span class="rg-ba__knob" aria-hidden="true">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                                    stroke-linecap="round" stroke-linejoin="round">
-                                    <path d="M9 6l-5 6 5 6M15 6l5 6-5 6" />
-                                </svg>
-                            </span>
-                        </figure>
-                        <div class="rg-item__meta">
-                            <h3 class="rg-item__title">Active Acne Cleared</h3>
-                            <p class="rg-item__note">4 months &middot; Medipeels + barrier repair</p>
+                    <div class="rc-group" data-cat="face" data-name="pigmentation face">
+                        <div class="rc-group__head">
+                            <h3 class="rc-group__title"><a href="pigmentation">Pigmentation</a></h3>
+                        </div>
+                        <div class="rc-track" aria-label="Pigmentation results">
+                            <figure class="rc-card"><img src="images/before-after/pigmentation/pigmentation-1.webp"
+                                    alt="Pigmentation before and after result 1" loading="lazy" decoding="async">
+                            </figure>
+                            <figure class="rc-card"><img src="images/before-after/pigmentation/pigmentation-2.webp"
+                                    alt="Pigmentation before and after result 2" loading="lazy" decoding="async">
+                            </figure>
+                            <figure class="rc-card"><img src="images/before-after/pigmentation/pigmentation-3.webp"
+                                    alt="Pigmentation before and after result 3" loading="lazy" decoding="async">
+                            </figure>
+                            <figure class="rc-card"><img src="images/before-after/pigmentation/pigmentation-4.webp"
+                                    alt="Pigmentation before and after result 4" loading="lazy" decoding="async">
+                            </figure>
                         </div>
                     </div>
 
-                    <div class="col-md-6 col-lg-4 rg-item" data-concern="ageing" data-treatment="injectables">
-                        <figure class="rg-ba" style="margin:0;">
-                            <img src="https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?q=80&w=700&auto=format&fit=crop"
-                                alt="" aria-hidden="true" loading="lazy" decoding="async">
-                            <div class="rg-ba__before">
-                                <img src="https://images.unsplash.com/photo-1596755389378-c31d21fd1273?q=80&w=700&auto=format&fit=crop"
-                                    alt="" aria-hidden="true" loading="lazy" decoding="async">
-                            </div>
-                            <span class="rg-ba__tag rg-ba__tag--before">Before</span>
-                            <span class="rg-ba__tag rg-ba__tag--after">After</span>
-                            <input type="range" class="rg-ba__range" min="0" max="100" value="50" step="1"
-                                aria-label="Reveal before and after for Softened Dynamic Lines">
-                            <span class="rg-ba__divider" aria-hidden="true"></span>
-                            <span class="rg-ba__knob" aria-hidden="true">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                                    stroke-linecap="round" stroke-linejoin="round">
-                                    <path d="M9 6l-5 6 5 6M15 6l5 6-5 6" />
-                                </svg>
-                            </span>
-                        </figure>
-                        <div class="rg-item__meta">
-                            <h3 class="rg-item__title">Softened Dynamic Lines</h3>
-                            <p class="rg-item__note">1 session &middot; Botulinum toxin</p>
+                    <div class="rc-group" data-cat="face" data-name="under-eye darkness face">
+                        <div class="rc-group__head">
+                            <h3 class="rc-group__title">Under-Eye Darkness</h3>
+                        </div>
+                        <div class="rc-track" aria-label="Under-Eye Darkness results">
+                            <figure class="rc-card"><img src="images/before-after/under-eye-darkness/under-eyes-1.webp"
+                                    alt="Under-Eye Darkness before and after result 1" loading="lazy" decoding="async">
+                            </figure>
+                            <figure class="rc-card"><img src="images/before-after/under-eye-darkness/under-eyes-2.webp"
+                                    alt="Under-Eye Darkness before and after result 2" loading="lazy" decoding="async">
+                            </figure>
+                            <figure class="rc-card"><img src="images/before-after/under-eye-darkness/under-eyes-3.webp"
+                                    alt="Under-Eye Darkness before and after result 3" loading="lazy" decoding="async">
+                            </figure>
+                            <figure class="rc-card"><img src="images/before-after/under-eye-darkness/under-eyes-4.webp"
+                                    alt="Under-Eye Darkness before and after result 4" loading="lazy" decoding="async">
+                            </figure>
+                            <figure class="rc-card"><img src="images/concerns/before-after/under-eyes-face.webp"
+                                    alt="Under-Eye Darkness before and after result 5" loading="lazy" decoding="async">
+                            </figure>
                         </div>
                     </div>
 
-                    <div class="col-md-6 col-lg-4 rg-item" data-concern="face" data-treatment="laser">
-                        <figure class="rg-ba" style="margin:0;">
-                            <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?q=80&w=700&auto=format&fit=crop"
-                                alt="" aria-hidden="true" loading="lazy" decoding="async">
-                            <div class="rg-ba__before">
-                                <img src="https://images.unsplash.com/photo-1600334129128-685c5582fd35?q=80&w=700&auto=format&fit=crop"
-                                    alt="" aria-hidden="true" loading="lazy" decoding="async">
+                    <div class="rc-group" data-cat="face ageing" data-name="double chin face ageing aging">
+                        <div class="rc-group__head">
+                            <h3 class="rc-group__title"><a href="double-chin">Double Chin</a></h3>
+                        </div>
+                        <div class="rc-track" aria-label="Double Chin results">
+                            <div class="rc-card rc-card--soon">
+                                <span class="rc-soon__eyebrow">Results coming soon</span>
+                                <p class="rc-soon__text">Ask our doctors about real outcomes for Double Chin.</p>
+                                <a href="contact" class="rc-soon__cta">Book a Consultation</a>
                             </div>
-                            <span class="rg-ba__tag rg-ba__tag--before">Before</span>
-                            <span class="rg-ba__tag rg-ba__tag--after">After</span>
-                            <input type="range" class="rg-ba__range" min="0" max="100" value="50" step="1"
-                                aria-label="Reveal before and after for Refined Texture">
-                            <span class="rg-ba__divider" aria-hidden="true"></span>
-                            <span class="rg-ba__knob" aria-hidden="true">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                                    stroke-linecap="round" stroke-linejoin="round">
-                                    <path d="M9 6l-5 6 5 6M15 6l5 6-5 6" />
-                                </svg>
-                            </span>
-                        </figure>
-                        <div class="rg-item__meta">
-                            <h3 class="rg-item__title">Refined Texture</h3>
-                            <p class="rg-item__note">5 months &middot; Microneedling + MNRF</p>
                         </div>
                     </div>
 
-                    <div class="col-md-6 col-lg-4 rg-item" data-concern="hair" data-treatment="hair">
-                        <figure class="rg-ba" style="margin:0;">
-                            <img src="https://images.unsplash.com/photo-1559757148-5c350d0d3c56?q=80&w=700&auto=format&fit=crop"
-                                alt="" aria-hidden="true" loading="lazy" decoding="async">
-                            <div class="rg-ba__before">
-                                <img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?q=80&w=700&auto=format&fit=crop"
-                                    alt="" aria-hidden="true" loading="lazy" decoding="async">
-                            </div>
-                            <span class="rg-ba__tag rg-ba__tag--before">Before</span>
-                            <span class="rg-ba__tag rg-ba__tag--after">After</span>
-                            <input type="range" class="rg-ba__range" min="0" max="100" value="50" step="1"
-                                aria-label="Reveal before and after for Restored Density">
-                            <span class="rg-ba__divider" aria-hidden="true"></span>
-                            <span class="rg-ba__knob" aria-hidden="true">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                                    stroke-linecap="round" stroke-linejoin="round">
-                                    <path d="M9 6l-5 6 5 6M15 6l5 6-5 6" />
-                                </svg>
-                            </span>
-                        </figure>
-                        <div class="rg-item__meta">
-                            <h3 class="rg-item__title">Restored Density</h3>
-                            <p class="rg-item__note">9 months &middot; PRP + GFC protocol</p>
+                    <div class="rc-group" data-cat="face ageing" data-name="fine lines & wrinkles face ageing aging">
+                        <div class="rc-group__head">
+                            <h3 class="rc-group__title"><a href="fine-lines-and-wrinkles">Fine Lines &amp; Wrinkles</a>
+                            </h3>
+                        </div>
+                        <div class="rc-track" aria-label="Fine Lines & Wrinkles results">
+                            <figure class="rc-card"><img src="images/before-after/botox/botox-1.webp"
+                                    alt="Fine Lines & Wrinkles before and after result 1" loading="lazy"
+                                    decoding="async"></figure>
+                            <figure class="rc-card"><img src="images/before-after/botox/botox-2.webp"
+                                    alt="Fine Lines & Wrinkles before and after result 2" loading="lazy"
+                                    decoding="async"></figure>
+                            <figure class="rc-card"><img src="images/before-after/botox/botox-3.webp"
+                                    alt="Fine Lines & Wrinkles before and after result 3" loading="lazy"
+                                    decoding="async"></figure>
+                            <figure class="rc-card"><img src="images/before-after/botox/botox-4.webp"
+                                    alt="Fine Lines & Wrinkles before and after result 4" loading="lazy"
+                                    decoding="async"></figure>
+                            <figure class="rc-card"><img src="images/before-after/botox/botox-5.webp"
+                                    alt="Fine Lines & Wrinkles before and after result 5" loading="lazy"
+                                    decoding="async"></figure>
+                            <figure class="rc-card"><img src="images/before-after/botox/botox-6.webp"
+                                    alt="Fine Lines & Wrinkles before and after result 6" loading="lazy"
+                                    decoding="async"></figure>
                         </div>
                     </div>
 
-                    <div class="col-md-6 col-lg-4 rg-item" data-concern="ageing" data-treatment="injectables">
-                        <figure class="rg-ba" style="margin:0;">
-                            <img src="https://images.unsplash.com/photo-1594744803329-e58b31de8bf5?q=80&w=700&auto=format&fit=crop"
-                                alt="" aria-hidden="true" loading="lazy" decoding="async">
-                            <div class="rg-ba__before">
-                                <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=700&auto=format&fit=crop"
-                                    alt="" aria-hidden="true" loading="lazy" decoding="async">
-                            </div>
-                            <span class="rg-ba__tag rg-ba__tag--before">Before</span>
-                            <span class="rg-ba__tag rg-ba__tag--after">After</span>
-                            <input type="range" class="rg-ba__range" min="0" max="100" value="50" step="1"
-                                aria-label="Reveal before and after for Collagen Rebuilt">
-                            <span class="rg-ba__divider" aria-hidden="true"></span>
-                            <span class="rg-ba__knob" aria-hidden="true">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                                    stroke-linecap="round" stroke-linejoin="round">
-                                    <path d="M9 6l-5 6 5 6M15 6l5 6-5 6" />
-                                </svg>
-                            </span>
-                        </figure>
-                        <div class="rg-item__meta">
-                            <h3 class="rg-item__title">Collagen Rebuilt</h3>
-                            <p class="rg-item__note">7 months &middot; Bio-stimulators</p>
+                    <div class="rc-group" data-cat="face body" data-name="unwanted hair growth face body">
+                        <div class="rc-group__head">
+                            <h3 class="rc-group__title">Unwanted Hair Growth</h3>
+                        </div>
+                        <div class="rc-track" aria-label="Unwanted Hair Growth results">
+                            <figure class="rc-card"><img src="images/before-after/lhr/lhr-1.webp"
+                                    alt="Unwanted Hair Growth before and after result 1" loading="lazy"
+                                    decoding="async"></figure>
+                            <figure class="rc-card"><img src="images/before-after/lhr/lhr-2.webp"
+                                    alt="Unwanted Hair Growth before and after result 2" loading="lazy"
+                                    decoding="async"></figure>
+                            <figure class="rc-card"><img src="images/before-after/lhr/lhr-3.webp"
+                                    alt="Unwanted Hair Growth before and after result 3" loading="lazy"
+                                    decoding="async"></figure>
+                            <figure class="rc-card"><img src="images/before-after/lhr/lhr-4.webp"
+                                    alt="Unwanted Hair Growth before and after result 4" loading="lazy"
+                                    decoding="async"></figure>
+                            <figure class="rc-card"><img src="images/before-after/lhr/lhr-5.webp"
+                                    alt="Unwanted Hair Growth before and after result 5" loading="lazy"
+                                    decoding="async"></figure>
+                            <figure class="rc-card"><img src="images/before-after/lhr/lhr-6.webp"
+                                    alt="Unwanted Hair Growth before and after result 6" loading="lazy"
+                                    decoding="async"></figure>
                         </div>
                     </div>
 
-                    <div class="col-md-6 col-lg-4 rg-item" data-concern="face" data-treatment="laser">
-                        <figure class="rg-ba" style="margin:0;">
-                            <img src="https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?q=80&w=700&auto=format&fit=crop"
-                                alt="" aria-hidden="true" loading="lazy" decoding="async">
-                            <div class="rg-ba__before">
-                                <img src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?q=80&w=700&auto=format&fit=crop"
-                                    alt="" aria-hidden="true" loading="lazy" decoding="async">
-                            </div>
-                            <span class="rg-ba__tag rg-ba__tag--before">Before</span>
-                            <span class="rg-ba__tag rg-ba__tag--after">After</span>
-                            <input type="range" class="rg-ba__range" min="0" max="100" value="50" step="1"
-                                aria-label="Reveal before and after for Post-Inflammatory Marks">
-                            <span class="rg-ba__divider" aria-hidden="true"></span>
-                            <span class="rg-ba__knob" aria-hidden="true">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                                    stroke-linecap="round" stroke-linejoin="round">
-                                    <path d="M9 6l-5 6 5 6M15 6l5 6-5 6" />
-                                </svg>
-                            </span>
-                        </figure>
-                        <div class="rg-item__meta">
-                            <h3 class="rg-item__title">Post-Inflammatory Marks</h3>
-                            <p class="rg-item__note">5 months &middot; Laser toning</p>
+                    <div class="rc-group" data-cat="face" data-name="lip enhancement face">
+                        <div class="rc-group__head">
+                            <h3 class="rc-group__title">Lip Enhancement</h3>
+                        </div>
+                        <div class="rc-track" aria-label="Lip Enhancement results">
+                            <figure class="rc-card"><img src="images/concerns/before-after/lip-enchancement-face.webp"
+                                    alt="Lip Enhancement before and after result 1" loading="lazy" decoding="async">
+                            </figure>
                         </div>
                     </div>
 
-                    <div class="col-md-6 col-lg-4 rg-item" data-concern="face" data-treatment="peels-facials">
-                        <figure class="rg-ba" style="margin:0;">
-                            <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?q=80&w=700&auto=format&fit=crop"
-                                alt="" aria-hidden="true" loading="lazy" decoding="async">
-                            <div class="rg-ba__before">
-                                <img src="https://images.unsplash.com/photo-1587351021759-3e566b6af7cc?q=80&w=700&auto=format&fit=crop"
-                                    alt="" aria-hidden="true" loading="lazy" decoding="async">
+                    <div class="rc-group" data-cat="face" data-name="dark lips face">
+                        <div class="rc-group__head">
+                            <h3 class="rc-group__title"><a href="dark-lips">Dark Lips</a></h3>
+                        </div>
+                        <div class="rc-track" aria-label="Dark Lips results">
+                            <div class="rc-card rc-card--soon">
+                                <span class="rc-soon__eyebrow">Results coming soon</span>
+                                <p class="rc-soon__text">Ask our doctors about real outcomes for Dark Lips.</p>
+                                <a href="contact" class="rc-soon__cta">Book a Consultation</a>
                             </div>
-                            <span class="rg-ba__tag rg-ba__tag--before">Before</span>
-                            <span class="rg-ba__tag rg-ba__tag--after">After</span>
-                            <input type="range" class="rg-ba__range" min="0" max="100" value="50" step="1"
-                                aria-label="Reveal before and after for Pores Minimised">
-                            <span class="rg-ba__divider" aria-hidden="true"></span>
-                            <span class="rg-ba__knob" aria-hidden="true">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                                    stroke-linecap="round" stroke-linejoin="round">
-                                    <path d="M9 6l-5 6 5 6M15 6l5 6-5 6" />
-                                </svg>
-                            </span>
-                        </figure>
-                        <div class="rg-item__meta">
-                            <h3 class="rg-item__title">Pores Minimised</h3>
-                            <p class="rg-item__note">3 months &middot; HydraFacial course</p>
                         </div>
                     </div>
 
-                    <div class="col-md-6 col-lg-4 rg-item" data-concern="face" data-treatment="regenerative">
-                        <figure class="rg-ba" style="margin:0;">
-                            <img src="https://images.unsplash.com/photo-1589903308904-1010c2294adc?q=80&w=700&auto=format&fit=crop"
-                                alt="" aria-hidden="true" loading="lazy" decoding="async">
-                            <div class="rg-ba__before">
-                                <img src="https://images.unsplash.com/photo-1590602847861-f357a9332bbc?q=80&w=700&auto=format&fit=crop"
-                                    alt="" aria-hidden="true" loading="lazy" decoding="async">
+                    <div class="rc-group" data-cat="face" data-name="facial fullness face">
+                        <div class="rc-group__head">
+                            <h3 class="rc-group__title"><a href="bulky-face">Facial Fullness</a></h3>
+                        </div>
+                        <div class="rc-track" aria-label="Facial Fullness results">
+                            <div class="rc-card rc-card--soon">
+                                <span class="rc-soon__eyebrow">Results coming soon</span>
+                                <p class="rc-soon__text">Ask our doctors about real outcomes for Facial Fullness.</p>
+                                <a href="contact" class="rc-soon__cta">Book a Consultation</a>
                             </div>
-                            <span class="rg-ba__tag rg-ba__tag--before">Before</span>
-                            <span class="rg-ba__tag rg-ba__tag--after">After</span>
-                            <input type="range" class="rg-ba__range" min="0" max="100" value="50" step="1"
-                                aria-label="Reveal before and after for Scarring Softened">
-                            <span class="rg-ba__divider" aria-hidden="true"></span>
-                            <span class="rg-ba__knob" aria-hidden="true">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                                    stroke-linecap="round" stroke-linejoin="round">
-                                    <path d="M9 6l-5 6 5 6M15 6l5 6-5 6" />
-                                </svg>
-                            </span>
-                        </figure>
-                        <div class="rg-item__meta">
-                            <h3 class="rg-item__title">Scarring Softened</h3>
-                            <p class="rg-item__note">8 months &middot; Combination protocol</p>
+                        </div>
+                    </div>
+
+                    <div class="rc-group" data-cat="face" data-name="uneven skin tone face">
+                        <div class="rc-group__head">
+                            <h3 class="rc-group__title">Uneven Skin Tone</h3>
+                        </div>
+                        <div class="rc-track" aria-label="Uneven Skin Tone results">
+                            <div class="rc-card rc-card--soon">
+                                <span class="rc-soon__eyebrow">Results coming soon</span>
+                                <p class="rc-soon__text">Ask our doctors about real outcomes for Uneven Skin Tone.</p>
+                                <a href="contact" class="rc-soon__cta">Book a Consultation</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="rc-group" data-cat="face" data-name="dull skin face">
+                        <div class="rc-group__head">
+                            <h3 class="rc-group__title"><a href="dull-skin">Dull Skin</a></h3>
+                        </div>
+                        <div class="rc-track" aria-label="Dull Skin results">
+                            <div class="rc-card rc-card--soon">
+                                <span class="rc-soon__eyebrow">Results coming soon</span>
+                                <p class="rc-soon__text">Ask our doctors about real outcomes for Dull Skin.</p>
+                                <a href="contact" class="rc-soon__cta">Book a Consultation</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="rc-group" data-cat="face" data-name="burn scars face">
+                        <div class="rc-group__head">
+                            <h3 class="rc-group__title"><a href="burns-scars">Burn Scars</a></h3>
+                        </div>
+                        <div class="rc-track" aria-label="Burn Scars results">
+                            <div class="rc-card rc-card--soon">
+                                <span class="rc-soon__eyebrow">Results coming soon</span>
+                                <p class="rc-soon__text">Ask our doctors about real outcomes for Burn Scars.</p>
+                                <a href="contact" class="rc-soon__cta">Book a Consultation</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="rc-group" data-cat="face" data-name="enlarged pores face">
+                        <div class="rc-group__head">
+                            <h3 class="rc-group__title"><a href="enlarged-pores">Enlarged Pores</a></h3>
+                        </div>
+                        <div class="rc-track" aria-label="Enlarged Pores results">
+                            <div class="rc-card rc-card--soon">
+                                <span class="rc-soon__eyebrow">Results coming soon</span>
+                                <p class="rc-soon__text">Ask our doctors about real outcomes for Enlarged Pores.</p>
+                                <a href="contact" class="rc-soon__cta">Book a Consultation</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="rc-group" data-cat="face" data-name="undefined jawline face">
+                        <div class="rc-group__head">
+                            <h3 class="rc-group__title">Undefined Jawline</h3>
+                        </div>
+                        <div class="rc-track" aria-label="Undefined Jawline results">
+                            <figure class="rc-card"><img src="images/concerns/before-after/jaw-definition-face.webp"
+                                    alt="Undefined Jawline before and after result 1" loading="lazy" decoding="async">
+                            </figure>
+                        </div>
+                    </div>
+
+                    <div class="rc-group" data-cat="face" data-name="droopy eyelids face">
+                        <div class="rc-group__head">
+                            <h3 class="rc-group__title">Droopy Eyelids</h3>
+                        </div>
+                        <div class="rc-track" aria-label="Droopy Eyelids results">
+                            <div class="rc-card rc-card--soon">
+                                <span class="rc-soon__eyebrow">Results coming soon</span>
+                                <p class="rc-soon__text">Ask our doctors about real outcomes for Droopy Eyelids.</p>
+                                <a href="contact" class="rc-soon__cta">Book a Consultation</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="rc-group" data-cat="face" data-name="laugh lines face">
+                        <div class="rc-group__head">
+                            <h3 class="rc-group__title">Laugh Lines</h3>
+                        </div>
+                        <div class="rc-track" aria-label="Laugh Lines results">
+                            <figure class="rc-card"><img src="images/concerns/before-after/laughline-face.webp"
+                                    alt="Laugh Lines before and after result 1" loading="lazy" decoding="async">
+                            </figure>
+                        </div>
+                    </div>
+
+                    <div class="rc-group" data-cat="face" data-name="chin enhancement face">
+                        <div class="rc-group__head">
+                            <h3 class="rc-group__title">Chin Enhancement</h3>
+                        </div>
+                        <div class="rc-track" aria-label="Chin Enhancement results">
+                            <div class="rc-card rc-card--soon">
+                                <span class="rc-soon__eyebrow">Results coming soon</span>
+                                <p class="rc-soon__text">Ask our doctors about real outcomes for Chin Enhancement.</p>
+                                <a href="contact" class="rc-soon__cta">Book a Consultation</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="rc-group" data-cat="face" data-name="xanthelasma face">
+                        <div class="rc-group__head">
+                            <h3 class="rc-group__title">Xanthelasma</h3>
+                        </div>
+                        <div class="rc-track" aria-label="Xanthelasma results">
+                            <div class="rc-card rc-card--soon">
+                                <span class="rc-soon__eyebrow">Results coming soon</span>
+                                <p class="rc-soon__text">Ask our doctors about real outcomes for Xanthelasma.</p>
+                                <a href="contact" class="rc-soon__cta">Book a Consultation</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="rc-group" data-cat="face" data-name="acne face">
+                        <div class="rc-group__head">
+                            <h3 class="rc-group__title">Acne</h3>
+                        </div>
+                        <div class="rc-track" aria-label="Acne results">
+                            <div class="rc-card rc-card--soon">
+                                <span class="rc-soon__eyebrow">Results coming soon</span>
+                                <p class="rc-soon__text">Ask our doctors about real outcomes for Acne.</p>
+                                <a href="contact" class="rc-soon__cta">Book a Consultation</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="rc-group" data-cat="face" data-name="non-surgical nose definition face">
+                        <div class="rc-group__head">
+                            <h3 class="rc-group__title">Non-Surgical Nose Definition</h3>
+                        </div>
+                        <div class="rc-track" aria-label="Non-Surgical Nose Definition results">
+                            <div class="rc-card rc-card--soon">
+                                <span class="rc-soon__eyebrow">Results coming soon</span>
+                                <p class="rc-soon__text">Ask our doctors about real outcomes for Non-Surgical Nose
+                                    Definition.</p>
+                                <a href="contact" class="rc-soon__cta">Book a Consultation</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="rc-group" data-cat="face" data-name="brow lift face">
+                        <div class="rc-group__head">
+                            <h3 class="rc-group__title">Brow Lift</h3>
+                        </div>
+                        <div class="rc-track" aria-label="Brow Lift results">
+                            <div class="rc-card rc-card--soon">
+                                <span class="rc-soon__eyebrow">Results coming soon</span>
+                                <p class="rc-soon__text">Ask our doctors about real outcomes for Brow Lift.</p>
+                                <a href="contact" class="rc-soon__cta">Book a Consultation</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="rc-group" data-cat="body" data-name="body contouring body">
+                        <div class="rc-group__head">
+                            <h3 class="rc-group__title">Body Contouring</h3>
+                        </div>
+                        <div class="rc-track" aria-label="Body Contouring results">
+                            <div class="rc-card rc-card--soon">
+                                <span class="rc-soon__eyebrow">Results coming soon</span>
+                                <p class="rc-soon__text">Ask our doctors about real outcomes for Body Contouring.</p>
+                                <a href="contact" class="rc-soon__cta">Book a Consultation</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="rc-group" data-cat="body" data-name="stubborn fat reduction body">
+                        <div class="rc-group__head">
+                            <h3 class="rc-group__title">Stubborn Fat Reduction</h3>
+                        </div>
+                        <div class="rc-track" aria-label="Stubborn Fat Reduction results">
+                            <div class="rc-card rc-card--soon">
+                                <span class="rc-soon__eyebrow">Results coming soon</span>
+                                <p class="rc-soon__text">Ask our doctors about real outcomes for Stubborn Fat Reduction.
+                                </p>
+                                <a href="contact" class="rc-soon__cta">Book a Consultation</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="rc-group" data-cat="body" data-name="body skin rejuvenation body">
+                        <div class="rc-group__head">
+                            <h3 class="rc-group__title">Body Skin Rejuvenation</h3>
+                        </div>
+                        <div class="rc-track" aria-label="Body Skin Rejuvenation results">
+                            <div class="rc-card rc-card--soon">
+                                <span class="rc-soon__eyebrow">Results coming soon</span>
+                                <p class="rc-soon__text">Ask our doctors about real outcomes for Body Skin Rejuvenation.
+                                </p>
+                                <a href="contact" class="rc-soon__cta">Book a Consultation</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="rc-group" data-cat="body" data-name="tattoo removal body">
+                        <div class="rc-group__head">
+                            <h3 class="rc-group__title">Tattoo Removal</h3>
+                        </div>
+                        <div class="rc-track" aria-label="Tattoo Removal results">
+                            <div class="rc-card rc-card--soon">
+                                <span class="rc-soon__eyebrow">Results coming soon</span>
+                                <p class="rc-soon__text">Ask our doctors about real outcomes for Tattoo Removal.</p>
+                                <a href="contact" class="rc-soon__cta">Book a Consultation</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="rc-group" data-cat="body" data-name="stretch marks body">
+                        <div class="rc-group__head">
+                            <h3 class="rc-group__title">Stretch Marks</h3>
+                        </div>
+                        <div class="rc-track" aria-label="Stretch Marks results">
+                            <div class="rc-card rc-card--soon">
+                                <span class="rc-soon__eyebrow">Results coming soon</span>
+                                <p class="rc-soon__text">Ask our doctors about real outcomes for Stretch Marks.</p>
+                                <a href="contact" class="rc-soon__cta">Book a Consultation</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="rc-group" data-cat="body" data-name="warts, skin tags & moles body">
+                        <div class="rc-group__head">
+                            <h3 class="rc-group__title">Warts, Skin Tags &amp; Moles</h3>
+                        </div>
+                        <div class="rc-track" aria-label="Warts, Skin Tags & Moles results">
+                            <div class="rc-card rc-card--soon">
+                                <span class="rc-soon__eyebrow">Results coming soon</span>
+                                <p class="rc-soon__text">Ask our doctors about real outcomes for Warts, Skin Tags &amp;
+                                    Moles.</p>
+                                <a href="contact" class="rc-soon__cta">Book a Consultation</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="rc-group" data-cat="body" data-name="neck lines & bands body">
+                        <div class="rc-group__head">
+                            <h3 class="rc-group__title">Neck Lines &amp; Bands</h3>
+                        </div>
+                        <div class="rc-track" aria-label="Neck Lines & Bands results">
+                            <div class="rc-card rc-card--soon">
+                                <span class="rc-soon__eyebrow">Results coming soon</span>
+                                <p class="rc-soon__text">Ask our doctors about real outcomes for Neck Lines &amp; Bands.
+                                </p>
+                                <a href="contact" class="rc-soon__cta">Book a Consultation</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="rc-group" data-cat="body" data-name="excessive sweating (hyperhidrosis) body">
+                        <div class="rc-group__head">
+                            <h3 class="rc-group__title">Excessive Sweating (Hyperhidrosis)</h3>
+                        </div>
+                        <div class="rc-track" aria-label="Excessive Sweating (Hyperhidrosis) results">
+                            <div class="rc-card rc-card--soon">
+                                <span class="rc-soon__eyebrow">Results coming soon</span>
+                                <p class="rc-soon__text">Ask our doctors about real outcomes for Excessive Sweating
+                                    (Hyperhidrosis).</p>
+                                <a href="contact" class="rc-soon__cta">Book a Consultation</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="rc-group" data-cat="body" data-name="breast & buttock enhancement body">
+                        <div class="rc-group__head">
+                            <h3 class="rc-group__title">Breast &amp; Buttock Enhancement</h3>
+                        </div>
+                        <div class="rc-track" aria-label="Breast & Buttock Enhancement results">
+                            <div class="rc-card rc-card--soon">
+                                <span class="rc-soon__eyebrow">Results coming soon</span>
+                                <p class="rc-soon__text">Ask our doctors about real outcomes for Breast &amp; Buttock
+                                    Enhancement.</p>
+                                <a href="contact" class="rc-soon__cta">Book a Consultation</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="rc-group" data-cat="body" data-name="dark underarms, neck & back body">
+                        <div class="rc-group__head">
+                            <h3 class="rc-group__title">Dark Underarms, Neck &amp; Back</h3>
+                        </div>
+                        <div class="rc-track" aria-label="Dark Underarms, Neck & Back results">
+                            <div class="rc-card rc-card--soon">
+                                <span class="rc-soon__eyebrow">Results coming soon</span>
+                                <p class="rc-soon__text">Ask our doctors about real outcomes for Dark Underarms, Neck
+                                    &amp; Back.</p>
+                                <a href="contact" class="rc-soon__cta">Book a Consultation</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="rc-group" data-cat="body" data-name="earlobe repair body">
+                        <div class="rc-group__head">
+                            <h3 class="rc-group__title">Earlobe Repair</h3>
+                        </div>
+                        <div class="rc-track" aria-label="Earlobe Repair results">
+                            <div class="rc-card rc-card--soon">
+                                <span class="rc-soon__eyebrow">Results coming soon</span>
+                                <p class="rc-soon__text">Ask our doctors about real outcomes for Earlobe Repair.</p>
+                                <a href="contact" class="rc-soon__cta">Book a Consultation</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="rc-group" data-cat="hair" data-name="hair fall & thinning hair">
+                        <div class="rc-group__head">
+                            <h3 class="rc-group__title">Hair Fall &amp; Thinning</h3>
+                        </div>
+                        <div class="rc-track" aria-label="Hair Fall & Thinning results">
+                            <figure class="rc-card"><img src="images/concerns/before-after/hair-1.webp"
+                                    alt="Hair Fall & Thinning before and after result 1" loading="lazy"
+                                    decoding="async"></figure>
+                            <figure class="rc-card"><img src="images/concerns/before-after/hair-2.webp"
+                                    alt="Hair Fall & Thinning before and after result 2" loading="lazy"
+                                    decoding="async"></figure>
+                            <figure class="rc-card"><img src="images/concerns/before-after/hair-3.webp"
+                                    alt="Hair Fall & Thinning before and after result 3" loading="lazy"
+                                    decoding="async"></figure>
+                        </div>
+                    </div>
+
+                    <div class="rc-group" data-cat="hair" data-name="persistent dandruff hair">
+                        <div class="rc-group__head">
+                            <h3 class="rc-group__title">Persistent Dandruff</h3>
+                        </div>
+                        <div class="rc-track" aria-label="Persistent Dandruff results">
+                            <div class="rc-card rc-card--soon">
+                                <span class="rc-soon__eyebrow">Results coming soon</span>
+                                <p class="rc-soon__text">Ask our doctors about real outcomes for Persistent Dandruff.
+                                </p>
+                                <a href="contact" class="rc-soon__cta">Book a Consultation</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="rc-group" data-cat="hair" data-name="alopecia (areata & androgenetic) hair">
+                        <div class="rc-group__head">
+                            <h3 class="rc-group__title">Alopecia (Areata &amp; Androgenetic)</h3>
+                        </div>
+                        <div class="rc-track" aria-label="Alopecia (Areata & Androgenetic) results">
+                            <figure class="rc-card"><img src="images/concerns/before-after/alopecia-hair.webp"
+                                    alt="Alopecia (Areata & Androgenetic) before and after result 1" loading="lazy"
+                                    decoding="async"></figure>
+                        </div>
+                    </div>
+
+                    <div class="rc-group" data-cat="hair" data-name="scalp concerns hair">
+                        <div class="rc-group__head">
+                            <h3 class="rc-group__title">Scalp Concerns</h3>
+                        </div>
+                        <div class="rc-track" aria-label="Scalp Concerns results">
+                            <div class="rc-card rc-card--soon">
+                                <span class="rc-soon__eyebrow">Results coming soon</span>
+                                <p class="rc-soon__text">Ask our doctors about real outcomes for Scalp Concerns.</p>
+                                <a href="contact" class="rc-soon__cta">Book a Consultation</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="rc-group" data-cat="ageing" data-name="sagging skin ageing aging">
+                        <div class="rc-group__head">
+                            <h3 class="rc-group__title">Sagging Skin</h3>
+                        </div>
+                        <div class="rc-track" aria-label="Sagging Skin results">
+                            <figure class="rc-card"><img src="images/before-after/sagging-skin/sagging-skin-1.webp"
+                                    alt="Sagging Skin before and after result 1" loading="lazy" decoding="async">
+                            </figure>
+                            <figure class="rc-card"><img src="images/before-after/sagging-skin/sagging-skin-2.webp"
+                                    alt="Sagging Skin before and after result 2" loading="lazy" decoding="async">
+                            </figure>
+                            <figure class="rc-card"><img src="images/before-after/sagging-skin/sagging-skin-3.webp"
+                                    alt="Sagging Skin before and after result 3" loading="lazy" decoding="async">
+                            </figure>
+                            <figure class="rc-card"><img src="images/before-after/sagging-skin/sagging-skin-4.webp"
+                                    alt="Sagging Skin before and after result 4" loading="lazy" decoding="async">
+                            </figure>
+                            <figure class="rc-card"><img src="images/before-after/sagging-skin/sagging-skin-5.webp"
+                                    alt="Sagging Skin before and after result 5" loading="lazy" decoding="async">
+                            </figure>
+                            <figure class="rc-card"><img src="images/concerns/before-after/facial-sagging-ageing.webp"
+                                    alt="Sagging Skin before and after result 6" loading="lazy" decoding="async">
+                            </figure>
+                            <figure class="rc-card"><img src="images/concerns/before-after/facelift-ageing.webp"
+                                    alt="Sagging Skin before and after result 7" loading="lazy" decoding="async">
+                            </figure>
+                            <figure class="rc-card"><img src="images/concerns/before-after/facelift1-ageing.webp"
+                                    alt="Sagging Skin before and after result 8" loading="lazy" decoding="async">
+                            </figure>
+                            <figure class="rc-card"><img src="images/concerns/before-after/facelift2-ageing.webp"
+                                    alt="Sagging Skin before and after result 9" loading="lazy" decoding="async">
+                            </figure>
+                            <figure class="rc-card"><img
+                                    src="images/concerns/before-after/face-lift-threadlift-face-and-ageing.webp"
+                                    alt="Sagging Skin before and after result 10" loading="lazy" decoding="async">
+                            </figure>
+                        </div>
+                    </div>
+
+                    <div class="rc-group" data-cat="ageing" data-name="loss of facial volume ageing aging">
+                        <div class="rc-group__head">
+                            <h3 class="rc-group__title">Loss of Facial Volume</h3>
+                        </div>
+                        <div class="rc-track" aria-label="Loss of Facial Volume results">
+                            <div class="rc-card rc-card--soon">
+                                <span class="rc-soon__eyebrow">Results coming soon</span>
+                                <p class="rc-soon__text">Ask our doctors about real outcomes for Loss of Facial Volume.
+                                </p>
+                                <a href="contact" class="rc-soon__cta">Book a Consultation</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="rc-group" data-cat="ageing" data-name="ageing hands ageing aging">
+                        <div class="rc-group__head">
+                            <h3 class="rc-group__title">Ageing Hands</h3>
+                        </div>
+                        <div class="rc-track" aria-label="Ageing Hands results">
+                            <div class="rc-card rc-card--soon">
+                                <span class="rc-soon__eyebrow">Results coming soon</span>
+                                <p class="rc-soon__text">Ask our doctors about real outcomes for Ageing Hands.</p>
+                                <a href="contact" class="rc-soon__cta">Book a Consultation</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="rc-group" data-cat="ageing" data-name="neck laxity ageing aging">
+                        <div class="rc-group__head">
+                            <h3 class="rc-group__title">Neck Laxity</h3>
+                        </div>
+                        <div class="rc-track" aria-label="Neck Laxity results">
+                            <div class="rc-card rc-card--soon">
+                                <span class="rc-soon__eyebrow">Results coming soon</span>
+                                <p class="rc-soon__text">Ask our doctors about real outcomes for Neck Laxity.</p>
+                                <a href="contact" class="rc-soon__cta">Book a Consultation</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="rc-group" data-cat="ageing" data-name="under-eye ageing ageing aging">
+                        <div class="rc-group__head">
+                            <h3 class="rc-group__title">Under-Eye Ageing</h3>
+                        </div>
+                        <div class="rc-track" aria-label="Under-Eye Ageing results">
+                            <div class="rc-card rc-card--soon">
+                                <span class="rc-soon__eyebrow">Results coming soon</span>
+                                <p class="rc-soon__text">Ask our doctors about real outcomes for Under-Eye Ageing.</p>
+                                <a href="contact" class="rc-soon__cta">Book a Consultation</a>
+                            </div>
                         </div>
                     </div>
                 </div>
 
                 <p class="rg-empty" role="status">
-                    Nothing in this category yet &mdash; try another concern.
+                    No concerns match your search &mdash; try another word or area.
                 </p>
             </div>
         </section>
 
-        <!-- ═══════ 2. BEFORE / AFTER BY TREATMENT ═══════ -->
-        <section class="rg-section rg-section--curve rg-treatments" id="by-treatment" aria-labelledby="by-treatment-title"
-            data-filter="treatment">
-            <div class="container">
+        <div id="site-footer"></div>
 
-                <div class="section-header text-center mb-5">
-                    <span class="section-subtitle" style="letter-spacing: 3px;">BY TREATMENT</span>
-                    <div class="nemonic-separator mt-2">
-                        <div class="nemonic-line"></div>
-                        <img src="logo-header.png" alt="" aria-hidden="true" class="nemonic-icon" />
-                        <div class="nemonic-line"></div>
-                    </div>
-                    <h2 class="section-title" id="by-treatment-title">Results by <span class="scribble">Treatment</span></h2>
-                    <p class="mx-auto"
-                        style="max-width: 62ch; color: rgba(43, 26, 18, 0.7); font-size: 1.05rem; line-height: 1.7;">
-                        The identical cases grouped by what was actually done, so you can see which protocol produced which kind of change.
-                    </p>
-                </div>
+        <!-- Project script controller -->
+        <!-- Results gallery: before/after sliders + concern/treatment filter -->
+        <script>
+                (function () {
+                    /* ── Before/after reveal ──────────────────────────────────
+                       A range input drives --pos, so pointer drag, touch and
+                       keyboard arrows all work with no custom event maths, and the
+                       control is announced to screen readers. */
+                    document.querySelectorAll('.rg-ba').forEach(function (frame) {
+                        var range = frame.querySelector('.rg-ba__range');
+                        if (!range) return;
+                        var set = function () {
+                            frame.style.setProperty('--pos', range.value + '%');
+                        };
+                        range.addEventListener('input', set);
+                        set();
+                    });
 
-                <div class="rg-filters">
-                    <div class="rg-filter-row">
-                        <span class="rg-filter-row__label">Treatment</span>
-                        <div class="concerns-tabs" role="tablist" aria-label="Filter by treatment">
-                        <button type="button" class="concern-tab-btn active" data-value="all"
-                            role="tab" aria-selected="true">ALL</button>
-                        <button type="button" class="concern-tab-btn" data-value="injectables"
-                            role="tab" aria-selected="false">INJECTABLES &amp; CONTOURING</button>
-                        <button type="button" class="concern-tab-btn" data-value="laser"
-                            role="tab" aria-selected="false">LASER &amp; ENERGY BASED</button>
-                        <button type="button" class="concern-tab-btn" data-value="peels-facials"
-                            role="tab" aria-selected="false">PEELS &amp; FACIALS</button>
-                        <button type="button" class="concern-tab-btn" data-value="regenerative"
-                            role="tab" aria-selected="false">REGENERATIVE</button>
-                        <button type="button" class="concern-tab-btn" data-value="hair"
-                            role="tab" aria-selected="false">HAIR TREATMENTS</button>
-                        </div>
-                    </div>
-                </div>
+                    /* ── Filter sets ────────────────────────────────
+                       One handler drives every [data-filter] section. Each reads its
+                       own attribute (data-concern, data-treatment) and filters only
+                       the grid inside itself, so the two galleries stay independent. */
+                    document.querySelectorAll('[data-filter]').forEach(function (section) {
+                        var attr = 'data-' + section.getAttribute('data-filter');
+                        var grid = section.querySelector('[data-grid]');
+                        var empty = section.querySelector('.rg-empty');
+                        var tabs = section.querySelectorAll('.concern-tab-btn');
+                        if (!grid || !tabs.length) return;
 
-                <!-- No mt-* on the row: a margin-top utility overrides .row's own
-                     negative top margin, which cancels the first row's g-4 gutter. -->
-                <div class="row g-4" data-grid>
+                        var items = grid.querySelectorAll('.rg-item');
+                        var search = section.querySelector('.rg-search-input');
+                        var clearBtn = section.querySelector('.rg-search-clear');
+                        var current = 'all';
 
-                    <div class="col-md-6 col-lg-4 rg-item" data-concern="face" data-treatment="peels-facials">
-                        <figure class="rg-ba" style="margin:0;">
-                            <img src="https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?q=80&w=700&auto=format&fit=crop"
-                                alt="" aria-hidden="true" loading="lazy" decoding="async">
-                            <div class="rg-ba__before">
-                                <img src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?q=80&w=700&auto=format&fit=crop"
-                                    alt="" aria-hidden="true" loading="lazy" decoding="async">
-                            </div>
-                            <span class="rg-ba__tag rg-ba__tag--before">Before</span>
-                            <span class="rg-ba__tag rg-ba__tag--after">After</span>
-                            <input type="range" class="rg-ba__range" min="0" max="100" value="50" step="1"
-                                aria-label="Reveal before and after for Melasma, Evened">
-                            <span class="rg-ba__divider" aria-hidden="true"></span>
-                            <span class="rg-ba__knob" aria-hidden="true">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                                    stroke-linecap="round" stroke-linejoin="round">
-                                    <path d="M9 6l-5 6 5 6M15 6l5 6-5 6" />
-                                </svg>
-                            </span>
-                        </figure>
-                        <div class="rg-item__meta">
-                            <h3 class="rg-item__title">Melasma, Evened</h3>
-                            <p class="rg-item__note">6 months &middot; Medifacials + home protocol</p>
-                        </div>
-                    </div>
+                        // Words the search matches: the card's title and note, plus
+                        // readable versions of its concern and treatment tags.
+                        var tagWords = {
+                            face: 'face', body: 'body', hair: 'hair', ageing: 'ageing aging anti-ageing',
+                            injectables: 'injectables contouring fillers botox', laser: 'laser energy based',
+                            'peels-facials': 'peels facials medifacial', regenerative: 'regenerative prp gfc exosomes'
+                        };
+                        items.forEach(function (item) {
+                            var text = item.textContent + ' ' +
+                                (tagWords[item.getAttribute('data-concern')] || '') + ' ' +
+                                (tagWords[item.getAttribute('data-treatment')] || '');
+                            item._rgText = text.toLowerCase().replace(/\s+/g, ' ');
+                        });
 
-                    <div class="col-md-6 col-lg-4 rg-item" data-concern="face" data-treatment="peels-facials">
-                        <figure class="rg-ba" style="margin:0;">
-                            <img src="https://images.unsplash.com/photo-1620331311520-246422fd82f9?q=80&w=700&auto=format&fit=crop"
-                                alt="" aria-hidden="true" loading="lazy" decoding="async">
-                            <div class="rg-ba__before">
-                                <img src="https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?q=80&w=700&auto=format&fit=crop"
-                                    alt="" aria-hidden="true" loading="lazy" decoding="async">
-                            </div>
-                            <span class="rg-ba__tag rg-ba__tag--before">Before</span>
-                            <span class="rg-ba__tag rg-ba__tag--after">After</span>
-                            <input type="range" class="rg-ba__range" min="0" max="100" value="50" step="1"
-                                aria-label="Reveal before and after for Active Acne Cleared">
-                            <span class="rg-ba__divider" aria-hidden="true"></span>
-                            <span class="rg-ba__knob" aria-hidden="true">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                                    stroke-linecap="round" stroke-linejoin="round">
-                                    <path d="M9 6l-5 6 5 6M15 6l5 6-5 6" />
-                                </svg>
-                            </span>
-                        </figure>
-                        <div class="rg-item__meta">
-                            <h3 class="rg-item__title">Active Acne Cleared</h3>
-                            <p class="rg-item__note">4 months &middot; Medipeels + barrier repair</p>
-                        </div>
-                    </div>
+                        function apply(value) {
+                            if (value) current = value;
+                            var query = search ? search.value.trim().toLowerCase() : '';
+                            var words = query ? query.split(/\s+/) : [];
+                            var shown = 0;
+                            items.forEach(function (item) {
+                                var show = (current === 'all' || item.getAttribute(attr) === current) &&
+                                    words.every(function (w) { return item._rgText.indexOf(w) !== -1; });
+                                item.classList.toggle('is-filtered', !show);
+                                if (show) {
+                                    shown++;
+                                    // Restart the fade so re-entering items animate again
+                                    item.style.animation = 'none';
+                                    void item.offsetWidth;
+                                    item.style.animation = '';
+                                }
+                            });
+                            if (empty) empty.classList.toggle('is-shown', shown === 0);
+                        }
 
-                    <div class="col-md-6 col-lg-4 rg-item" data-concern="ageing" data-treatment="injectables">
-                        <figure class="rg-ba" style="margin:0;">
-                            <img src="https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?q=80&w=700&auto=format&fit=crop"
-                                alt="" aria-hidden="true" loading="lazy" decoding="async">
-                            <div class="rg-ba__before">
-                                <img src="https://images.unsplash.com/photo-1596755389378-c31d21fd1273?q=80&w=700&auto=format&fit=crop"
-                                    alt="" aria-hidden="true" loading="lazy" decoding="async">
-                            </div>
-                            <span class="rg-ba__tag rg-ba__tag--before">Before</span>
-                            <span class="rg-ba__tag rg-ba__tag--after">After</span>
-                            <input type="range" class="rg-ba__range" min="0" max="100" value="50" step="1"
-                                aria-label="Reveal before and after for Softened Dynamic Lines">
-                            <span class="rg-ba__divider" aria-hidden="true"></span>
-                            <span class="rg-ba__knob" aria-hidden="true">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                                    stroke-linecap="round" stroke-linejoin="round">
-                                    <path d="M9 6l-5 6 5 6M15 6l5 6-5 6" />
-                                </svg>
-                            </span>
-                        </figure>
-                        <div class="rg-item__meta">
-                            <h3 class="rg-item__title">Softened Dynamic Lines</h3>
-                            <p class="rg-item__note">1 session &middot; Botulinum toxin</p>
-                        </div>
-                    </div>
+                        tabs.forEach(function (btn) {
+                            btn.addEventListener('click', function () {
+                                tabs.forEach(function (b) {
+                                    b.classList.remove('active');
+                                    b.setAttribute('aria-selected', 'false');
+                                });
+                                btn.classList.add('active');
+                                btn.setAttribute('aria-selected', 'true');
 
-                    <div class="col-md-6 col-lg-4 rg-item" data-concern="face" data-treatment="laser">
-                        <figure class="rg-ba" style="margin:0;">
-                            <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?q=80&w=700&auto=format&fit=crop"
-                                alt="" aria-hidden="true" loading="lazy" decoding="async">
-                            <div class="rg-ba__before">
-                                <img src="https://images.unsplash.com/photo-1600334129128-685c5582fd35?q=80&w=700&auto=format&fit=crop"
-                                    alt="" aria-hidden="true" loading="lazy" decoding="async">
-                            </div>
-                            <span class="rg-ba__tag rg-ba__tag--before">Before</span>
-                            <span class="rg-ba__tag rg-ba__tag--after">After</span>
-                            <input type="range" class="rg-ba__range" min="0" max="100" value="50" step="1"
-                                aria-label="Reveal before and after for Refined Texture">
-                            <span class="rg-ba__divider" aria-hidden="true"></span>
-                            <span class="rg-ba__knob" aria-hidden="true">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                                    stroke-linecap="round" stroke-linejoin="round">
-                                    <path d="M9 6l-5 6 5 6M15 6l5 6-5 6" />
-                                </svg>
-                            </span>
-                        </figure>
-                        <div class="rg-item__meta">
-                            <h3 class="rg-item__title">Refined Texture</h3>
-                            <p class="rg-item__note">5 months &middot; Microneedling + MNRF</p>
-                        </div>
-                    </div>
+                                // Pull the chosen tab into view — with the row
+                                // scrollable, a tab at either end can sit clipped when
+                                // selected. 'nearest' avoids yanking an already-visible
+                                // tab into the middle.
+                                if (btn.scrollIntoView) {
+                                    btn.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+                                }
 
-                    <div class="col-md-6 col-lg-4 rg-item" data-concern="hair" data-treatment="hair">
-                        <figure class="rg-ba" style="margin:0;">
-                            <img src="https://images.unsplash.com/photo-1559757148-5c350d0d3c56?q=80&w=700&auto=format&fit=crop"
-                                alt="" aria-hidden="true" loading="lazy" decoding="async">
-                            <div class="rg-ba__before">
-                                <img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?q=80&w=700&auto=format&fit=crop"
-                                    alt="" aria-hidden="true" loading="lazy" decoding="async">
-                            </div>
-                            <span class="rg-ba__tag rg-ba__tag--before">Before</span>
-                            <span class="rg-ba__tag rg-ba__tag--after">After</span>
-                            <input type="range" class="rg-ba__range" min="0" max="100" value="50" step="1"
-                                aria-label="Reveal before and after for Restored Density">
-                            <span class="rg-ba__divider" aria-hidden="true"></span>
-                            <span class="rg-ba__knob" aria-hidden="true">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                                    stroke-linecap="round" stroke-linejoin="round">
-                                    <path d="M9 6l-5 6 5 6M15 6l5 6-5 6" />
-                                </svg>
-                            </span>
-                        </figure>
-                        <div class="rg-item__meta">
-                            <h3 class="rg-item__title">Restored Density</h3>
-                            <p class="rg-item__note">9 months &middot; PRP + GFC protocol</p>
-                        </div>
-                    </div>
+                                apply(btn.getAttribute('data-value'));
+                            });
+                        });
 
-                    <div class="col-md-6 col-lg-4 rg-item" data-concern="ageing" data-treatment="injectables">
-                        <figure class="rg-ba" style="margin:0;">
-                            <img src="https://images.unsplash.com/photo-1594744803329-e58b31de8bf5?q=80&w=700&auto=format&fit=crop"
-                                alt="" aria-hidden="true" loading="lazy" decoding="async">
-                            <div class="rg-ba__before">
-                                <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=700&auto=format&fit=crop"
-                                    alt="" aria-hidden="true" loading="lazy" decoding="async">
-                            </div>
-                            <span class="rg-ba__tag rg-ba__tag--before">Before</span>
-                            <span class="rg-ba__tag rg-ba__tag--after">After</span>
-                            <input type="range" class="rg-ba__range" min="0" max="100" value="50" step="1"
-                                aria-label="Reveal before and after for Collagen Rebuilt">
-                            <span class="rg-ba__divider" aria-hidden="true"></span>
-                            <span class="rg-ba__knob" aria-hidden="true">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                                    stroke-linecap="round" stroke-linejoin="round">
-                                    <path d="M9 6l-5 6 5 6M15 6l5 6-5 6" />
-                                </svg>
-                            </span>
-                        </figure>
-                        <div class="rg-item__meta">
-                            <h3 class="rg-item__title">Collagen Rebuilt</h3>
-                            <p class="rg-item__note">7 months &middot; Bio-stimulators</p>
-                        </div>
-                    </div>
-
-                    <div class="col-md-6 col-lg-4 rg-item" data-concern="face" data-treatment="laser">
-                        <figure class="rg-ba" style="margin:0;">
-                            <img src="https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?q=80&w=700&auto=format&fit=crop"
-                                alt="" aria-hidden="true" loading="lazy" decoding="async">
-                            <div class="rg-ba__before">
-                                <img src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?q=80&w=700&auto=format&fit=crop"
-                                    alt="" aria-hidden="true" loading="lazy" decoding="async">
-                            </div>
-                            <span class="rg-ba__tag rg-ba__tag--before">Before</span>
-                            <span class="rg-ba__tag rg-ba__tag--after">After</span>
-                            <input type="range" class="rg-ba__range" min="0" max="100" value="50" step="1"
-                                aria-label="Reveal before and after for Post-Inflammatory Marks">
-                            <span class="rg-ba__divider" aria-hidden="true"></span>
-                            <span class="rg-ba__knob" aria-hidden="true">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                                    stroke-linecap="round" stroke-linejoin="round">
-                                    <path d="M9 6l-5 6 5 6M15 6l5 6-5 6" />
-                                </svg>
-                            </span>
-                        </figure>
-                        <div class="rg-item__meta">
-                            <h3 class="rg-item__title">Post-Inflammatory Marks</h3>
-                            <p class="rg-item__note">5 months &middot; Laser toning</p>
-                        </div>
-                    </div>
-
-                    <div class="col-md-6 col-lg-4 rg-item" data-concern="face" data-treatment="peels-facials">
-                        <figure class="rg-ba" style="margin:0;">
-                            <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?q=80&w=700&auto=format&fit=crop"
-                                alt="" aria-hidden="true" loading="lazy" decoding="async">
-                            <div class="rg-ba__before">
-                                <img src="https://images.unsplash.com/photo-1587351021759-3e566b6af7cc?q=80&w=700&auto=format&fit=crop"
-                                    alt="" aria-hidden="true" loading="lazy" decoding="async">
-                            </div>
-                            <span class="rg-ba__tag rg-ba__tag--before">Before</span>
-                            <span class="rg-ba__tag rg-ba__tag--after">After</span>
-                            <input type="range" class="rg-ba__range" min="0" max="100" value="50" step="1"
-                                aria-label="Reveal before and after for Pores Minimised">
-                            <span class="rg-ba__divider" aria-hidden="true"></span>
-                            <span class="rg-ba__knob" aria-hidden="true">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                                    stroke-linecap="round" stroke-linejoin="round">
-                                    <path d="M9 6l-5 6 5 6M15 6l5 6-5 6" />
-                                </svg>
-                            </span>
-                        </figure>
-                        <div class="rg-item__meta">
-                            <h3 class="rg-item__title">Pores Minimised</h3>
-                            <p class="rg-item__note">3 months &middot; HydraFacial course</p>
-                        </div>
-                    </div>
-
-                    <div class="col-md-6 col-lg-4 rg-item" data-concern="face" data-treatment="regenerative">
-                        <figure class="rg-ba" style="margin:0;">
-                            <img src="https://images.unsplash.com/photo-1589903308904-1010c2294adc?q=80&w=700&auto=format&fit=crop"
-                                alt="" aria-hidden="true" loading="lazy" decoding="async">
-                            <div class="rg-ba__before">
-                                <img src="https://images.unsplash.com/photo-1590602847861-f357a9332bbc?q=80&w=700&auto=format&fit=crop"
-                                    alt="" aria-hidden="true" loading="lazy" decoding="async">
-                            </div>
-                            <span class="rg-ba__tag rg-ba__tag--before">Before</span>
-                            <span class="rg-ba__tag rg-ba__tag--after">After</span>
-                            <input type="range" class="rg-ba__range" min="0" max="100" value="50" step="1"
-                                aria-label="Reveal before and after for Scarring Softened">
-                            <span class="rg-ba__divider" aria-hidden="true"></span>
-                            <span class="rg-ba__knob" aria-hidden="true">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                                    stroke-linecap="round" stroke-linejoin="round">
-                                    <path d="M9 6l-5 6 5 6M15 6l5 6-5 6" />
-                                </svg>
-                            </span>
-                        </figure>
-                        <div class="rg-item__meta">
-                            <h3 class="rg-item__title">Scarring Softened</h3>
-                            <p class="rg-item__note">8 months &middot; Combination protocol</p>
-                        </div>
-                    </div>
-                </div>
-
-                <p class="rg-empty" role="status">
-                    Nothing in this category yet &mdash; try another treatment.
-                </p>
-            </div>
-
-            <!-- Curvy separator into the next section. Filled to match its top edge. -->
-            <div class="section-separator" aria-hidden="true">
-                <svg viewBox="0 0 1440 100" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
-                    <path fill="#F4EFE8" d="M0,50 C400,110 1040,-10 1440,50 L1440,100 L0,100 Z"></path>
-                </svg>
-            </div>
-        </section>
-
-        <!-- ═══════ 3. VIDEO TESTIMONIALS ═══════ -->
-        <section class="rg-section rg-videos" id="videos" aria-labelledby="videos-title">
-            <div class="container">
-
-                <div class="section-header text-center mb-5">
-                    <span class="section-subtitle" style="letter-spacing: 3px;">IN THEIR WORDS</span>
-                    <div class="nemonic-separator mt-2">
-                        <div class="nemonic-line"></div>
-                        <img src="logo-header.png" alt="" aria-hidden="true" class="nemonic-icon" />
-                        <div class="nemonic-line"></div>
-                    </div>
-                    <h2 class="section-title" id="videos-title">Video <span class="scribble">Testimonials</span></h2>
-                    <p class="mx-auto"
-                        style="max-width: 62ch; color: rgba(43, 26, 18, 0.7); font-size: 1.05rem; line-height: 1.7;">
-                        Clients on what the process actually felt like, in full sentences rather than pull quotes.
-                    </p>
-                </div>
-
-                <!-- .tst-video-card comes from styles.css?v=14.0, shared with the
-                     homepage testimonials. Playback is wired up on this page
-                     separately — see the script at the foot of the file. -->
-                <div class="tst-video-grid">
-                    <article class="tst-video-card" data-video="https://www.youtube.com/embed/dQw4w9WgXcQ">
-                        <img class="tst-video-card__poster"
-                            src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=600&q=80&auto=format&fit=crop"
-                            alt="Priya Sharma" loading="lazy">
-                        <span class="tst-video-card__play" aria-hidden="true">
-                            <svg viewBox="0 0 24 24" fill="currentColor">
-                                <path d="M8 5v14l11-7z" />
-                            </svg>
-                        </span>
-                        <div class="tst-video-card__meta">
-                            <span class="tst-video-card__name">Priya Sharma</span>
-                            <span class="tst-video-card__tag">Pigmentation &middot; 6 months</span>
-                        </div>
-                    </article>
-                    <article class="tst-video-card" data-video="https://www.youtube.com/embed/dQw4w9WgXcQ">
-                        <img class="tst-video-card__poster"
-                            src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=600&q=80&auto=format&fit=crop"
-                            alt="Neha Kapoor" loading="lazy">
-                        <span class="tst-video-card__play" aria-hidden="true">
-                            <svg viewBox="0 0 24 24" fill="currentColor">
-                                <path d="M8 5v14l11-7z" />
-                            </svg>
-                        </span>
-                        <div class="tst-video-card__meta">
-                            <span class="tst-video-card__name">Neha Kapoor</span>
-                            <span class="tst-video-card__tag">Acne &middot; 4 months</span>
-                        </div>
-                    </article>
-                    <article class="tst-video-card" data-video="https://www.youtube.com/embed/dQw4w9WgXcQ">
-                        <img class="tst-video-card__poster"
-                            src="https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?w=600&q=80&auto=format&fit=crop"
-                            alt="Simran Bedi" loading="lazy">
-                        <span class="tst-video-card__play" aria-hidden="true">
-                            <svg viewBox="0 0 24 24" fill="currentColor">
-                                <path d="M8 5v14l11-7z" />
-                            </svg>
-                        </span>
-                        <div class="tst-video-card__meta">
-                            <span class="tst-video-card__name">Simran Bedi</span>
-                            <span class="tst-video-card__tag">Hair restoration &middot; 9 months</span>
-                        </div>
-                    </article>
-                </div>
-            </div>
-        </section>
-
-        <!-- ═══════ 4. GOOGLE REVIEW INTEGRATION ═══════ -->
-        <section class="rg-section rg-reviews" id="reviews" aria-labelledby="reviews-title">
-            <div class="container">
-
-                <div class="section-header text-center mb-5">
-                    <span class="section-subtitle" style="letter-spacing: 3px;">VERIFIED ON GOOGLE</span>
-                    <div class="nemonic-separator mt-2">
-                        <div class="nemonic-line"></div>
-                        <img src="logo-header.png" alt="" aria-hidden="true" class="nemonic-icon" />
-                        <div class="nemonic-line"></div>
-                    </div>
-                    <h2 class="section-title" id="reviews-title">What Clients <span class="scribble">Write</span></h2>
-                    <p class="mx-auto"
-                        style="max-width: 62ch; color: rgba(43, 26, 18, 0.7); font-size: 1.05rem; line-height: 1.7;">
-                        Authentic experiences, shared directly by our clients.
-                    </p>
-                </div>
-
-                <div class="tst-reviews-summary">
-                    <span class="tst-g-logo" aria-hidden="true">
-                        <svg viewBox="0 0 24 24">
-                            <path fill="#4285F4"
-                                d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5a5.6 5.6 0 0 1-2.4 3.6v3h3.9c2.3-2.1 3.5-5.2 3.5-8.8z" />
-                            <path fill="#34A853"
-                                d="M12 24c3.2 0 5.9-1.1 7.9-2.9l-3.9-3c-1 .7-2.4 1.1-4 1.1-3 0-5.6-2-6.5-4.8H1.5v3.1A12 12 0 0 0 12 24z" />
-                            <path fill="#FBBC05" d="M5.5 14.4a7.2 7.2 0 0 1 0-4.6V6.7H1.5a12 12 0 0 0 0 10.8l4-3.1z" />
-                            <path fill="#EA4335"
-                                d="M12 4.8c1.7 0 3.3.6 4.5 1.8l3.4-3.4A12 12 0 0 0 12 0 12 12 0 0 0 1.5 6.7l4 3.1C6.4 6.9 9 4.8 12 4.8z" />
-                        </svg>
-                    </span>
-                    <div class="tst-reviews-summary__text">
-                        <span class="tst-reviews-summary__score">4.9</span>
-                        <span class="tst-stars" aria-label="4.9 out of 5 stars">★★★★★</span>
-                        <span class="tst-reviews-summary__count">Based on 512 Google reviews</span>
-                    </div>
-                </div>
-
-                <div class="tst-reviews-grid">
-                    <article class="tst-review-card">
-                        <header class="tst-review-card__head">
-                            <img class="tst-review-card__avatar"
-                                src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=120&h=120&fit=crop&q=80"
-                                alt="Priya Sharma" loading="lazy">
-                            <div class="tst-review-card__id">
-                                <span class="tst-review-card__name">Priya Sharma</span>
-                                <span class="tst-review-card__date">2 weeks ago</span>
-                            </div>
-                            <span class="tst-review-card__g" aria-label="Posted on Google">
-                                <svg viewBox="0 0 24 24">
-                                    <path fill="#4285F4"
-                                        d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5a5.6 5.6 0 0 1-2.4 3.6v3h3.9c2.3-2.1 3.5-5.2 3.5-8.8z" />
-                                    <path fill="#34A853"
-                                        d="M12 24c3.2 0 5.9-1.1 7.9-2.9l-3.9-3c-1 .7-2.4 1.1-4 1.1-3 0-5.6-2-6.5-4.8H1.5v3.1A12 12 0 0 0 12 24z" />
-                                    <path fill="#FBBC05" d="M5.5 14.4a7.2 7.2 0 0 1 0-4.6V6.7H1.5a12 12 0 0 0 0 10.8l4-3.1z" />
-                                    <path fill="#EA4335"
-                                        d="M12 4.8c1.7 0 3.3.6 4.5 1.8l3.4-3.4A12 12 0 0 0 12 0 12 12 0 0 0 1.5 6.7l4 3.1C6.4 6.9 9 4.8 12 4.8z" />
-                                </svg>
-                            </span>
-                        </header>
-                        <span class="tst-stars" aria-label="5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
-                        <p class="tst-review-card__text">I was told upfront that my pigmentation would take six months, not six weeks. It took six months. I have never had a clinic set expectations that honestly.</p>
-                    </article>
-                    <article class="tst-review-card">
-                        <header class="tst-review-card__head">
-                            <img class="tst-review-card__avatar"
-                                src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=120&h=120&fit=crop&q=80"
-                                alt="Neha Kapoor" loading="lazy">
-                            <div class="tst-review-card__id">
-                                <span class="tst-review-card__name">Neha Kapoor</span>
-                                <span class="tst-review-card__date">1 month ago</span>
-                            </div>
-                            <span class="tst-review-card__g" aria-label="Posted on Google">
-                                <svg viewBox="0 0 24 24">
-                                    <path fill="#4285F4"
-                                        d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5a5.6 5.6 0 0 1-2.4 3.6v3h3.9c2.3-2.1 3.5-5.2 3.5-8.8z" />
-                                    <path fill="#34A853"
-                                        d="M12 24c3.2 0 5.9-1.1 7.9-2.9l-3.9-3c-1 .7-2.4 1.1-4 1.1-3 0-5.6-2-6.5-4.8H1.5v3.1A12 12 0 0 0 12 24z" />
-                                    <path fill="#FBBC05" d="M5.5 14.4a7.2 7.2 0 0 1 0-4.6V6.7H1.5a12 12 0 0 0 0 10.8l4-3.1z" />
-                                    <path fill="#EA4335"
-                                        d="M12 4.8c1.7 0 3.3.6 4.5 1.8l3.4-3.4A12 12 0 0 0 12 0 12 12 0 0 0 1.5 6.7l4 3.1C6.4 6.9 9 4.8 12 4.8z" />
-                                </svg>
-                            </span>
-                        </header>
-                        <span class="tst-stars" aria-label="5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
-                        <p class="tst-review-card__text">They talked me out of two treatments I had asked for and explained exactly why. My skin is better for it and my bill was smaller.</p>
-                    </article>
-                    <article class="tst-review-card">
-                        <header class="tst-review-card__head">
-                            <img class="tst-review-card__avatar"
-                                src="https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?w=120&h=120&fit=crop&q=80"
-                                alt="Simran Bedi" loading="lazy">
-                            <div class="tst-review-card__id">
-                                <span class="tst-review-card__name">Simran Bedi</span>
-                                <span class="tst-review-card__date">1 month ago</span>
-                            </div>
-                            <span class="tst-review-card__g" aria-label="Posted on Google">
-                                <svg viewBox="0 0 24 24">
-                                    <path fill="#4285F4"
-                                        d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5a5.6 5.6 0 0 1-2.4 3.6v3h3.9c2.3-2.1 3.5-5.2 3.5-8.8z" />
-                                    <path fill="#34A853"
-                                        d="M12 24c3.2 0 5.9-1.1 7.9-2.9l-3.9-3c-1 .7-2.4 1.1-4 1.1-3 0-5.6-2-6.5-4.8H1.5v3.1A12 12 0 0 0 12 24z" />
-                                    <path fill="#FBBC05" d="M5.5 14.4a7.2 7.2 0 0 1 0-4.6V6.7H1.5a12 12 0 0 0 0 10.8l4-3.1z" />
-                                    <path fill="#EA4335"
-                                        d="M12 4.8c1.7 0 3.3.6 4.5 1.8l3.4-3.4A12 12 0 0 0 12 0 12 12 0 0 0 1.5 6.7l4 3.1C6.4 6.9 9 4.8 12 4.8z" />
-                                </svg>
-                            </span>
-                        </header>
-                        <span class="tst-stars" aria-label="5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
-                        <p class="tst-review-card__text">The hair protocols worked when nothing else had. Slow, consistent and properly measured against my baseline photos each visit.</p>
-                    </article>
-                    <article class="tst-review-card">
-                        <header class="tst-review-card__head">
-                            <img class="tst-review-card__avatar"
-                                src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?w=120&h=120&fit=crop&q=80"
-                                alt="Ritu Malhotra" loading="lazy">
-                            <div class="tst-review-card__id">
-                                <span class="tst-review-card__name">Ritu Malhotra</span>
-                                <span class="tst-review-card__date">2 months ago</span>
-                            </div>
-                            <span class="tst-review-card__g" aria-label="Posted on Google">
-                                <svg viewBox="0 0 24 24">
-                                    <path fill="#4285F4"
-                                        d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5a5.6 5.6 0 0 1-2.4 3.6v3h3.9c2.3-2.1 3.5-5.2 3.5-8.8z" />
-                                    <path fill="#34A853"
-                                        d="M12 24c3.2 0 5.9-1.1 7.9-2.9l-3.9-3c-1 .7-2.4 1.1-4 1.1-3 0-5.6-2-6.5-4.8H1.5v3.1A12 12 0 0 0 12 24z" />
-                                    <path fill="#FBBC05" d="M5.5 14.4a7.2 7.2 0 0 1 0-4.6V6.7H1.5a12 12 0 0 0 0 10.8l4-3.1z" />
-                                    <path fill="#EA4335"
-                                        d="M12 4.8c1.7 0 3.3.6 4.5 1.8l3.4-3.4A12 12 0 0 0 12 0 12 12 0 0 0 1.5 6.7l4 3.1C6.4 6.9 9 4.8 12 4.8z" />
-                                </svg>
-                            </span>
-                        </header>
-                        <span class="tst-stars" aria-label="5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
-                        <p class="tst-review-card__text">Genuinely calm space and genuinely clinical standards. I did not think you could have both until I came here.</p>
-                    </article>
-                    <article class="tst-review-card">
-                        <header class="tst-review-card__head">
-                            <img class="tst-review-card__avatar"
-                                src="https://images.unsplash.com/photo-1596755389378-c31d21fd1273?w=120&h=120&fit=crop&q=80"
-                                alt="Anjali Menon" loading="lazy">
-                            <div class="tst-review-card__id">
-                                <span class="tst-review-card__name">Anjali Menon</span>
-                                <span class="tst-review-card__date">3 months ago</span>
-                            </div>
-                            <span class="tst-review-card__g" aria-label="Posted on Google">
-                                <svg viewBox="0 0 24 24">
-                                    <path fill="#4285F4"
-                                        d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5a5.6 5.6 0 0 1-2.4 3.6v3h3.9c2.3-2.1 3.5-5.2 3.5-8.8z" />
-                                    <path fill="#34A853"
-                                        d="M12 24c3.2 0 5.9-1.1 7.9-2.9l-3.9-3c-1 .7-2.4 1.1-4 1.1-3 0-5.6-2-6.5-4.8H1.5v3.1A12 12 0 0 0 12 24z" />
-                                    <path fill="#FBBC05" d="M5.5 14.4a7.2 7.2 0 0 1 0-4.6V6.7H1.5a12 12 0 0 0 0 10.8l4-3.1z" />
-                                    <path fill="#EA4335"
-                                        d="M12 4.8c1.7 0 3.3.6 4.5 1.8l3.4-3.4A12 12 0 0 0 12 0 12 12 0 0 0 1.5 6.7l4 3.1C6.4 6.9 9 4.8 12 4.8z" />
-                                </svg>
-                            </span>
-                        </header>
-                        <span class="tst-stars" aria-label="5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
-                        <p class="tst-review-card__text">Every appointment ran to time and every question got a real answer. The results are subtle in exactly the way I wanted.</p>
-                    </article>
-                    <article class="tst-review-card">
-                        <header class="tst-review-card__head">
-                            <img class="tst-review-card__avatar"
-                                src="https://images.unsplash.com/photo-1589903308904-1010c2294adc?w=120&h=120&fit=crop&q=80"
-                                alt="Kavya Reddy" loading="lazy">
-                            <div class="tst-review-card__id">
-                                <span class="tst-review-card__name">Kavya Reddy</span>
-                                <span class="tst-review-card__date">4 months ago</span>
-                            </div>
-                            <span class="tst-review-card__g" aria-label="Posted on Google">
-                                <svg viewBox="0 0 24 24">
-                                    <path fill="#4285F4"
-                                        d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5a5.6 5.6 0 0 1-2.4 3.6v3h3.9c2.3-2.1 3.5-5.2 3.5-8.8z" />
-                                    <path fill="#34A853"
-                                        d="M12 24c3.2 0 5.9-1.1 7.9-2.9l-3.9-3c-1 .7-2.4 1.1-4 1.1-3 0-5.6-2-6.5-4.8H1.5v3.1A12 12 0 0 0 12 24z" />
-                                    <path fill="#FBBC05" d="M5.5 14.4a7.2 7.2 0 0 1 0-4.6V6.7H1.5a12 12 0 0 0 0 10.8l4-3.1z" />
-                                    <path fill="#EA4335"
-                                        d="M12 4.8c1.7 0 3.3.6 4.5 1.8l3.4-3.4A12 12 0 0 0 12 0 12 12 0 0 0 1.5 6.7l4 3.1C6.4 6.9 9 4.8 12 4.8z" />
-                                </svg>
-                            </span>
-                        </header>
-                        <span class="tst-stars" aria-label="5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
-                        <p class="tst-review-card__text">My acne cleared and, more importantly, stayed cleared. They treated the cause rather than selling me a facial every month.</p>
-                    </article>
-                </div>
-
-                <div class="rg-reviews__cta">
-                    <a href="https://www.google.com/maps" class="dz-cta" target="_blank" rel="noopener">
-                        <span>Read all reviews on Google</span>
-                        <img src="nemonic1.png" class="btn-icon"
-                            style="width: 14px; height: 14px; object-fit: contain;" alt="icon" />
-                    </a>
-                </div>
-            </div>
-        </section>
-
-    <div id="site-footer"></div>
-
-<!-- Project script controller -->
-    <!-- Results gallery: before/after sliders + concern/treatment filter -->
-    <script>
-        (function () {
-            /* ── Before/after reveal ──────────────────────────────────
-               A range input drives --pos, so pointer drag, touch and
-               keyboard arrows all work with no custom event maths, and the
-               control is announced to screen readers. */
-            document.querySelectorAll('.rg-ba').forEach(function (frame) {
-                var range = frame.querySelector('.rg-ba__range');
-                if (!range) return;
-                var set = function () {
-                    frame.style.setProperty('--pos', range.value + '%');
-                };
-                range.addEventListener('input', set);
-                set();
-            });
-
-            /* ── Filter sets ────────────────────────────────
-               One handler drives every [data-filter] section. Each reads its
-               own attribute (data-concern, data-treatment) and filters only
-               the grid inside itself, so the two galleries stay independent. */
-            document.querySelectorAll('[data-filter]').forEach(function (section) {
-                var attr = 'data-' + section.getAttribute('data-filter');
-                var grid = section.querySelector('[data-grid]');
-                var empty = section.querySelector('.rg-empty');
-                var tabs = section.querySelectorAll('.concern-tab-btn');
-                if (!grid || !tabs.length) return;
-
-                var items = grid.querySelectorAll('.rg-item');
-
-                function apply(value) {
-                    var shown = 0;
-                    items.forEach(function (item) {
-                        var show = value === 'all' || item.getAttribute(attr) === value;
-                        item.classList.toggle('is-filtered', !show);
-                        if (show) {
-                            shown++;
-                            // Restart the fade so re-entering items animate again
-                            item.style.animation = 'none';
-                            void item.offsetWidth;
-                            item.style.animation = '';
+                        if (search) {
+                            search.addEventListener('input', function () {
+                                if (clearBtn) clearBtn.hidden = !search.value;
+                                apply();
+                            });
+                        }
+                        if (clearBtn) {
+                            clearBtn.addEventListener('click', function () {
+                                search.value = '';
+                                clearBtn.hidden = true;
+                                apply();
+                                search.focus();
+                            });
                         }
                     });
+
+                    /* ── Video click-to-play ──────────────────────────────────
+                       script.js has this, but behind an early return on .tst-tabs,
+                       which this page has no reason to carry. */
+                    document.querySelectorAll('.tst-video-card').forEach(function (card) {
+                        card.addEventListener('click', function () {
+                            if (card.classList.contains('is-playing')) return;
+                            var src = card.getAttribute('data-video');
+                            if (!src) return;
+                            var iframe = document.createElement('iframe');
+                            var sep = src.indexOf('?') === -1 ? '?' : '&';
+                            iframe.src = src + sep + 'autoplay=1&rel=0&playsinline=1';
+                            iframe.setAttribute('allow',
+                                'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture');
+                            iframe.setAttribute('allowfullscreen', '');
+                            iframe.setAttribute('title', 'Client testimonial video');
+                            card.appendChild(iframe);
+                            card.classList.add('is-playing');
+                        });
+                    });
+                })();
+        </script>
+
+        <!-- Results by Concern: area tabs + search over the concern groups, and the per-concern sliders -->
+        <script>
+            (function () {
+                var section = document.getElementById('by-concern');
+                if (!section) return;
+                var groups = section.querySelectorAll('.rc-group');
+                var tabs = section.querySelectorAll('.concern-tab-btn');
+                var search = section.querySelector('.rg-search-input');
+                var clearBtn = section.querySelector('.rg-search-clear');
+                var empty = section.querySelector('.rg-empty');
+                var area = 'all';
+
+                function apply() {
+                    var words = search && search.value.trim() ? search.value.trim().toLowerCase().split(/\s+/) : [];
+                    var shown = 0;
+                    groups.forEach(function (g) {
+                        var cats = ' ' + g.getAttribute('data-cat') + ' ';
+                        var name = g.getAttribute('data-name');
+                        var show = (area === 'all' || cats.indexOf(' ' + area + ' ') !== -1) &&
+                            words.every(function (w) { return name.indexOf(w) !== -1; });
+                        g.hidden = !show;
+                        if (show) shown++;
+                    });
                     if (empty) empty.classList.toggle('is-shown', shown === 0);
+                    groups.forEach(function (g) { if (!g.hidden) updateNav(g); });
                 }
 
                 tabs.forEach(function (btn) {
@@ -1314,77 +1521,120 @@
                         });
                         btn.classList.add('active');
                         btn.setAttribute('aria-selected', 'true');
-
-                        // Pull the chosen tab into view — with the row
-                        // scrollable, a tab at either end can sit clipped when
-                        // selected. 'nearest' avoids yanking an already-visible
-                        // tab into the middle.
-                        if (btn.scrollIntoView) {
-                            btn.scrollIntoView({ block: 'nearest', inline: 'nearest' });
-                        }
-
-                        apply(btn.getAttribute('data-value'));
+                        if (btn.scrollIntoView) btn.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+                        area = btn.getAttribute('data-value');
+                        apply();
                     });
                 });
-            });
 
-            /* ── Video click-to-play ──────────────────────────────────
-               script.js has this, but behind an early return on .tst-tabs,
-               which this page has no reason to carry. */
-            document.querySelectorAll('.tst-video-card').forEach(function (card) {
-                card.addEventListener('click', function () {
-                    if (card.classList.contains('is-playing')) return;
-                    var src = card.getAttribute('data-video');
-                    if (!src) return;
-                    var iframe = document.createElement('iframe');
-                    var sep = src.indexOf('?') === -1 ? '?' : '&';
-                    iframe.src = src + sep + 'autoplay=1&rel=0&playsinline=1';
-                    iframe.setAttribute('allow',
-                        'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture');
-                    iframe.setAttribute('allowfullscreen', '');
-                    iframe.setAttribute('title', 'Client testimonial video');
-                    card.appendChild(iframe);
-                    card.classList.add('is-playing');
+                if (search) {
+                    search.addEventListener('input', function () {
+                        if (clearBtn) clearBtn.hidden = !search.value;
+                        apply();
+                    });
+                }
+                if (clearBtn) {
+                    clearBtn.addEventListener('click', function () {
+                        search.value = '';
+                        clearBtn.hidden = true;
+                        apply();
+                        search.focus();
+                    });
+                }
+
+                /* Slider arrows: hidden when everything fits, disabled at either end */
+                function updateNav(g) {
+                    var track = g.querySelector('.rc-track');
+                    var nav = g.querySelector('.rc-group__nav');
+                    if (!track || !nav) return;
+                    var max = track.scrollWidth - track.clientWidth;
+                    nav.classList.toggle('is-hidden', max <= 2);
+                    var btns = nav.querySelectorAll('.rc-nav');
+                    btns[0].disabled = track.scrollLeft <= 2;
+                    btns[1].disabled = track.scrollLeft >= max - 2;
+                }
+
+                groups.forEach(function (g) {
+                    var track = g.querySelector('.rc-track');
+                    g.querySelectorAll('.rc-nav').forEach(function (btn) {
+                        btn.addEventListener('click', function () {
+                            var card = track.querySelector('.rc-card');
+                            var step = card ? card.getBoundingClientRect().width + 20 : track.clientWidth * 0.8;
+                            track.scrollBy({ left: step * Number(btn.getAttribute('data-dir')), behavior: 'smooth' });
+                        });
+                    });
+                    track.addEventListener('scroll', function () { updateNav(g); }, { passive: true });
+
+                    // Desktop drag-to-scroll
+                    var down = false, startX = 0, startLeft = 0, moved = false;
+                    track.addEventListener('mousedown', function (e) {
+                        if (e.button !== 0) return;
+                        down = true; moved = false;
+                        startX = e.pageX; startLeft = track.scrollLeft;
+                        track.style.scrollSnapType = 'none';
+                        track.style.scrollBehavior = 'auto';
+                    });
+                    window.addEventListener('mousemove', function (e) {
+                        if (!down) return;
+                        var dx = e.pageX - startX;
+                        if (Math.abs(dx) > 4) moved = true;
+                        track.scrollLeft = startLeft - dx;
+                    });
+                    window.addEventListener('mouseup', function () {
+                        if (!down) return;
+                        down = false;
+                        track.style.scrollSnapType = '';
+                        track.style.scrollBehavior = '';
+                    });
+                    track.addEventListener('dragstart', function (e) { e.preventDefault(); });
+                    track.addEventListener('click', function (e) {
+                        if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; }
+                    }, true);
                 });
-            });
-        })();
-    </script>
+
+                window.addEventListener('resize', function () {
+                    groups.forEach(function (g) { if (!g.hidden) updateNav(g); });
+                });
+                window.addEventListener('load', apply);
+                apply();
+            })();
+        </script>
 
         <script src="include/include.js?v=11"></script>
-<script src="script.js?v=3.3"></script>
+        <script src="script.js?v=3.3"></script>
 
-    <!-- Floating Bottom Action Bar -->
-    <div class="bottom-action-bar" id="bottomActionBar" aria-label="Quick actions">
-        <a href="contact" class="bottom-action-btn" aria-label="Book appointment">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
-                stroke-linejoin="round" width="22" height="22">
-                <rect x="3" y="4" width="18" height="18" rx="4" ry="4" />
-                <line x1="16" y1="2" x2="16" y2="6" />
-                <line x1="8" y1="2" x2="8" y2="6" />
-                <line x1="3" y1="10" x2="21" y2="10" />
-                <path d="M9 15.5l2 2 4-4" />
-            </svg>
-            <span class="btn-label">Book Now</span>
-        </a>
-        <div class="bottom-action-divider"></div>
-        <a href="tel:+919773771610" class="bottom-action-btn" aria-label="Call us">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
-                stroke-linejoin="round" width="22" height="22">
-                <path
-                    d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
-            </svg>
-            <span class="btn-label">Call Now</span>
-        </a>
-        <div class="bottom-action-divider"></div>
-        <a href="https://wa.me/919773771610?text=Hi%20D%27Zen%20Derma%2C%20I%27d%20like%20to%20book%20a%20consultation." class="bottom-action-btn" target="_blank" rel="noopener"
-            aria-label="Chat on WhatsApp">
-            <svg class="bottom-action-wa" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
-                <path fill="#25D366"
-                    d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.79-1.47-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.75-.72 2-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35zM12.04 21.5h-.01a9.47 9.47 0 0 1-4.83-1.32l-.35-.21-3.59.94.96-3.5-.23-.36a9.43 9.43 0 0 1-1.45-5.03C2.54 6.79 6.8 2.53 12.05 2.53c2.54 0 4.93.99 6.72 2.79a9.43 9.43 0 0 1 2.78 6.72c0 5.24-4.27 9.46-9.51 9.46zm8.09-17.55A11.36 11.36 0 0 0 12.04.6C5.74.6.61 5.72.61 12.02c0 2.01.53 3.98 1.53 5.71L.52 23.4l5.8-1.52a11.4 11.4 0 0 0 5.72 1.46h.01c6.3 0 11.42-5.13 11.43-11.43a11.36 11.36 0 0 0-3.35-8.07z" />
-            </svg>
-            <span class="btn-label">WhatsApp</span>
-        </a>
-    </div>
+        <!-- Floating Bottom Action Bar -->
+        <div class="bottom-action-bar" id="bottomActionBar" aria-label="Quick actions">
+            <a href="contact" class="bottom-action-btn" aria-label="Book appointment">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                    stroke-linejoin="round" width="22" height="22">
+                    <rect x="3" y="4" width="18" height="18" rx="4" ry="4" />
+                    <line x1="16" y1="2" x2="16" y2="6" />
+                    <line x1="8" y1="2" x2="8" y2="6" />
+                    <line x1="3" y1="10" x2="21" y2="10" />
+                    <path d="M9 15.5l2 2 4-4" />
+                </svg>
+                <span class="btn-label">Book Now</span>
+            </a>
+            <div class="bottom-action-divider"></div>
+            <a href="tel:+919773771610" class="bottom-action-btn" aria-label="Call us">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                    stroke-linejoin="round" width="22" height="22">
+                    <path
+                        d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                </svg>
+                <span class="btn-label">Call Now</span>
+            </a>
+            <div class="bottom-action-divider"></div>
+            <a href="https://wa.me/919773771610?text=Hi%20D%27Zen%20Derma%2C%20I%27d%20like%20to%20book%20a%20consultation."
+                class="bottom-action-btn" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+                <svg class="bottom-action-wa" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+                    <path fill="#25D366"
+                        d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.79-1.47-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.75-.72 2-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35zM12.04 21.5h-.01a9.47 9.47 0 0 1-4.83-1.32l-.35-.21-3.59.94.96-3.5-.23-.36a9.43 9.43 0 0 1-1.45-5.03C2.54 6.79 6.8 2.53 12.05 2.53c2.54 0 4.93.99 6.72 2.79a9.43 9.43 0 0 1 2.78 6.72c0 5.24-4.27 9.46-9.51 9.46zm8.09-17.55A11.36 11.36 0 0 0 12.04.6C5.74.6.61 5.72.61 12.02c0 2.01.53 3.98 1.53 5.71L.52 23.4l5.8-1.52a11.4 11.4 0 0 0 5.72 1.46h.01c6.3 0 11.42-5.13 11.43-11.43a11.36 11.36 0 0 0-3.35-8.07z" />
+                </svg>
+                <span class="btn-label">WhatsApp</span>
+            </a>
+        </div>
 
 </body>
 
