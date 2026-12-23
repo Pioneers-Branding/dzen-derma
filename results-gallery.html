@@ -653,47 +653,112 @@
             }
 
         }
+
+        /* ── Page base + inner page header (moved out of inline styles) ── */
+        body.rg-page {
+            background-color: #FDF8F3;
+            color: #2B1A12;
+        }
+
+        .rg-page .rg-hero {
+            background: linear-gradient(35deg, #4b2b20 0%, #8b4513 100%), url('photos/contour-texture.webp') repeat;
+            background-blend-mode: multiply;
+            padding-top: 103px;
+            padding-bottom: 60px;
+            border-bottom: none;
+            overflow: hidden;
+        }
+
+        .rg-page .rg-hero__inner {
+            z-index: 2;
+        }
+
+        .rg-page .rg-hero .rg-hero__eyebrow {
+            font-family: 'Inter', system-ui, sans-serif !important;
+            font-size: 13px !important;
+            font-weight: 700 !important;
+            letter-spacing: 3.4px !important;
+            text-transform: uppercase !important;
+            color: #ffffff !important;
+            -webkit-text-fill-color: #ffffff !important;
+            opacity: 0.85 !important;
+            display: block;
+            margin-bottom: 0;
+        }
+
+        .rg-page .rg-hero .rg-hero__line {
+            background-color: rgba(255, 255, 255, 0.4);
+        }
+
+        .rg-page .rg-hero .rg-hero__icon {
+            filter: brightness(0) invert(1);
+        }
+
+        .rg-page .rg-hero .rg-hero__title {
+            font-family: 'Playfair Display', Georgia, serif !important;
+            font-style: italic !important;
+            font-weight: 400 !important;
+            color: #ffffff !important;
+            -webkit-text-fill-color: #ffffff !important;
+            font-size: clamp(28px, 4vw, 50px) !important;
+            margin: 0;
+            line-height: 1.2;
+            text-shadow: 0 2px 24px rgba(0, 0, 0, 0.35);
+        }
+
+        .rg-page .rg-hero__wave {
+            bottom: -1px;
+            left: 0;
+            z-index: 2;
+        }
+
+        .rg-page .rg-hero__wave-svg {
+            display: block;
+            width: 100%;
+            height: clamp(36px, 4.2vw, 56px);
+        }
+
+        /* First section sits closer to the header, like other pages */
+        .rg-page #by-concern.rg-section--first {
+            padding-top: 35px !important;
+            padding-bottom: 30px !important;
+        }
     </style>
 </head>
 
-<body class="rg-page" style="background-color: #FDF8F3; color: #2B1A12;">
+<body class="rg-page">
 
     <div id="site-header"></div>
 
     <main>
 
         <!-- Inner Page Header -->
-        <section class="breadcrumb-header position-relative d-flex align-items-center justify-content-center"
-            style="background: linear-gradient(35deg, #4b2b20 0%, #8b4513 100%), url('photos/contour-texture.webp') repeat; background-blend-mode: multiply; padding-top: 103px; padding-bottom: 60px; border-bottom: none; overflow: hidden;">
+        <section class="breadcrumb-header rg-hero position-relative d-flex align-items-center justify-content-center">
 
-            <div class="container position-relative text-center" style="z-index: 2;">
-                <span class="section-subtitle"
-                    style="font-family: 'Inter', system-ui, sans-serif !important; font-size: 13px !important; font-weight: 700 !important; letter-spacing: 3.4px !important; text-transform: uppercase !important; color: #ffffff !important; -webkit-text-fill-color: #ffffff !important; opacity: 0.85 !important; display: block; margin-bottom: 0;">RESULTS
+            <div class="container position-relative text-center rg-hero__inner">
+                <span class="section-subtitle rg-hero__eyebrow">RESULTS
                     ARCHIVE</span>
                 <div class="nemonic-separator mt-2 mb-4">
-                    <div class="nemonic-line" style="background-color: rgba(255, 255, 255, 0.4);"></div>
-                    <img src="logo-header.png" alt="nemonic" class="nemonic-icon"
-                        style="filter: brightness(0) invert(1);" />
-                    <div class="nemonic-line" style="background-color: rgba(255, 255, 255, 0.4);"></div>
+                    <div class="nemonic-line rg-hero__line"></div>
+                    <img src="logo-header.png" alt="nemonic" class="nemonic-icon rg-hero__icon" />
+                    <div class="nemonic-line rg-hero__line"></div>
                 </div>
-                <h1 class="page-title mb-3"
-                    style="font-family: 'Playfair Display', Georgia, serif !important; font-style: italic !important; font-weight: 400 !important; color: #ffffff !important; -webkit-text-fill-color: #ffffff !important; font-size: clamp(28px, 4vw, 50px) !important; margin: 0; line-height: 1.2; text-shadow: 0 2px 24px rgba(0, 0, 0, 0.35);">
+                <h1 class="page-title mb-3 rg-hero__title">
                     Results by Concern
                 </h1>
             </div>
 
             <!-- Curvy Bottom Separator -->
-            <div class="position-absolute w-100" style="bottom: -1px; left: 0; z-index: 2;">
+            <div class="position-absolute w-100 rg-hero__wave">
                 <svg viewBox="0 0 1440 100" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none"
-                    style="display: block; width: 100%; height: clamp(36px, 4.2vw, 56px);">
+                    class="rg-hero__wave-svg">
                     <path fill="#FDF8F3" d="M0,50 C400,110 1040,-10 1440,50 L1440,100 L0,100 Z"></path>
                 </svg>
             </div>
         </section>
 
         <!-- ═══════ 1. BEFORE / AFTER BY CONCERN ═══════ -->
-        <section class="rg-section rg-gallery" id="by-concern" aria-labelledby="by-concern-title"
-            style="padding-top: 35px !important;">
+        <section class="rg-section rg-gallery rg-section--first" id="by-concern" aria-labelledby="by-concern-title">
             <div class="container">
 
                 <div class="rg-filters">
@@ -900,14 +965,14 @@
                         </div>
                     </div>
 
-                    <div class="rc-group" data-cat="face" data-name="uneven skin tone face">
+                    <div class="rc-group" data-cat="face body" data-name="uneven skin tone & tanning face body">
                         <div class="rc-group__head">
-                            <h3 class="rc-group__title">Uneven Skin Tone</h3>
+                            <h3 class="rc-group__title">Uneven Skin Tone &amp; Tanning</h3>
                         </div>
-                        <div class="rc-track" aria-label="Uneven Skin Tone results">
+                        <div class="rc-track" aria-label="Uneven Skin Tone & Tanning results">
                             <div class="rc-card rc-card--soon">
                                 <span class="rc-soon__eyebrow">Results coming soon</span>
-                                <p class="rc-soon__text">Ask our doctors about real outcomes for Uneven Skin Tone.</p>
+                                <p class="rc-soon__text">Ask our doctors about real outcomes for Uneven Skin Tone &amp; Tanning.</p>
                                 <a href="contact" class="rc-soon__cta">Book a Consultation</a>
                             </div>
                         </div>
@@ -976,11 +1041,11 @@
                         </div>
                     </div>
 
-                    <div class="rc-group" data-cat="face" data-name="laugh lines face">
+                    <div class="rc-group" data-cat="face" data-name="laugh lines (nasolabial folds) face">
                         <div class="rc-group__head">
-                            <h3 class="rc-group__title"><a href="laugh-lines">Laugh Lines</a></h3>
+                            <h3 class="rc-group__title"><a href="laugh-lines">Laugh Lines (Nasolabial Folds)</a></h3>
                         </div>
-                        <div class="rc-track" aria-label="Laugh Lines results">
+                        <div class="rc-track" aria-label="Laugh Lines (Nasolabial Folds) results">
                             <figure class="rc-card"><img src="images/concerns/before-after/laughline-face.webp"
                                     alt="Laugh Lines before and after result 1" loading="lazy" decoding="async">
                             </figure>
@@ -1080,7 +1145,7 @@
                         </div>
                     </div>
 
-                    <div class="rc-group" data-cat="body" data-name="body skin rejuvenation body">
+                    <div class="rc-group" data-cat="" data-name="body skin rejuvenation">
                         <div class="rc-group__head">
                             <h3 class="rc-group__title">Body Skin Rejuvenation</h3>
                         </div>
