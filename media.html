@@ -24,7 +24,7 @@
     <!-- Base styles and variable sheets -->
     <link rel="stylesheet" href="main.css" />
     <!-- Section Specific styles -->
-    <link rel="stylesheet" href="styles.css?v=13.6" />
+    <link rel="stylesheet" href="styles.css?v=14.0" />
 
     <!-- Tailwind CSS (without preflight resets) -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js"></script>
@@ -483,7 +483,7 @@
             color: rgba(255, 255, 255, .5);
         }
 
-        /* styles.css?v=13.6 forces h1-h6 to #4b2b20 + italic with !important, which
+        /* styles.css?v=14.0 forces h1-h6 to #4b2b20 + italic with !important, which
            would make these unreadable on the dark field. */
         html body .md-features .section-title,
         html body .md-features .md-feature__body h3 {
@@ -518,7 +518,7 @@
         }
 
         /* ── Year filter ──────────────────────────────────────────────
-           The pill itself comes from styles.css?v=13.6 (.concerns-tabs /
+           The pill itself comes from styles.css?v=14.0 (.concerns-tabs /
            .concern-tab-btn), so this is the same control as the concerns
            tabs on index.html. Only the spacing and the filtering behaviour
            are page-specific. */
@@ -597,7 +597,7 @@
         }
     
         /* Press section: the section reserves bottom padding for its wave, so the wave must
-           be pinned to the section's bottom edge. A later rule in styles.css?v=13.6 sets
+           be pinned to the section's bottom edge. A later rule in styles.css?v=14.0 sets
            .section-separator to position: relative, which left a flat band below it. */
         #press > .section-separator {
             position: absolute;
@@ -754,7 +754,7 @@
 
             <!-- Curvy separator into the TV & Print section. Filled #F4EFE8 to
                  match that section's top edge — a separator carries the colour of
-                 the section it hands off to. .section-separator (styles.css?v=13.6) is
+                 the section it hands off to. .section-separator (styles.css?v=14.0) is
                  absolute/bottom:-1px, so no inline positioning here. -->
             <div class="section-separator" aria-hidden="true">
                 <svg viewBox="0 0 1440 100" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
@@ -787,7 +787,7 @@
                      negative top margin, which is what cancels the first row's g-4
                      gutter, and leaves a gutter of dead space above the cards. -->
                 <!-- Year filter. Reuses .concerns-tabs / .concern-tab-btn from
-                     styles.css?v=13.6 so it is the same control as the concerns tabs on
+                     styles.css?v=14.0 so it is the same control as the concerns tabs on
                      index.html rather than a second tab design. -->
                 <div class="concerns-tabs-wrapper md-year-tabs">
                     <div class="concerns-tabs" role="tablist" aria-label="Filter coverage by year">

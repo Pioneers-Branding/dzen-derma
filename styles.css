@@ -17505,3 +17505,29 @@ html body .footer-divider {
         transform: rotate(45deg);
     }
 }
+
+/* ===== Video testimonials: centre the cards when they fit; scroll normally when they don't ===== */
+html body .tst-video-grid {
+    justify-content: safe center;
+}
+
+
+/* ===== Category subheadings (Hair Treatments, Laser & Energy Based ...): bottom border on desktop + mobile ===== */
+html body .fc-bucket .fc-bucket__head {
+    padding: 12px 20px !important;
+    border: 1px solid rgba(139, 69, 19, 0.58) !important;
+    border-radius: 12px;
+}
+html body .fc-bucket .fc-bucket__head .fc-bucket__line {
+    display: none !important;
+}
+html body .fc-bucket .fc-bucket__head .fc-bucket__count {
+    margin-left: auto;
+}
+
+/* ===== Category subheadings: more room above on laptop + desktop ===== */
+@media (min-width: 992px) {
+    html body .fc-bucket:not(:first-child) {
+        margin-top: 56px !important;
+    }
+}

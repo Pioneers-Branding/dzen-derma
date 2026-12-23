@@ -22,9 +22,9 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
 
     <!-- Base styles and variable sheets -->
-    <link rel="stylesheet" href="../styles.css?v=13.6" />
+    <link rel="stylesheet" href="main.css" />
     <!-- Section Specific styles -->
-    <link rel="stylesheet" href="styles.css?v=13.6" />
+    <link rel="stylesheet" href="styles.css?v=14.0" />
 
     <!-- Tailwind CSS (without preflight resets) -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js"></script>
@@ -130,7 +130,7 @@
             color: var(--rg-gold);
         }
 
-        /* Reuses .concerns-tabs / .concern-tab-btn from styles.css?v=13.6 so this is
+        /* Reuses .concerns-tabs / .concern-tab-btn from styles.css?v=14.0 so this is
            the same control as the concerns tabs on index.html. Only the
            scrolling behaviour is set here.
            justify-content is NOT center: once the pill overflows, centring
@@ -156,6 +156,14 @@
             /* Tabs keep their width and scroll; without this they compress */
             flex: 0 0 auto;
             scroll-snap-align: center;
+        }
+
+        /* More tabs than before: tighter spacing so the whole bar fits on desktop */
+        @media (min-width: 992px) {
+            .rg-filter-row .concern-tab-btn {
+                padding: 5px 15px;
+                font-size: 0.8rem;
+            }
         }
 
         /* ── Before / after frames ── */
@@ -373,7 +381,7 @@
         }
     
         /* By-treatment section: the section reserves bottom padding for its wave, so the wave must
-           be pinned to the section's bottom edge. A later rule in styles.css?v=13.6 sets
+           be pinned to the section's bottom edge. A later rule in styles.css?v=14.0 sets
            .section-separator to position: relative, which left a flat band below it. */
         #by-treatment > .section-separator {
             position: absolute;
@@ -419,22 +427,18 @@
         </section>
 
         <!-- ═══════ 1. BEFORE / AFTER BY CONCERN ═══════ -->
-        <section class="rg-section rg-gallery" id="by-concern" aria-labelledby="by-concern-title"
+        <section class="rg-section rg-gallery" id="by-concern" aria-labelledby="by-concern-title" style="padding-top: 35px !important;"
             data-filter="concern">
             <div class="container">
 
                 <div class="section-header text-center mb-5">
-                    <span class="section-subtitle" style="letter-spacing: 3px;">BEFORE &amp; AFTER</span>
+                    <span class="section-subtitle" style="letter-spacing: 3px;">BY CONCERN</span>
                     <div class="nemonic-separator mt-2">
                         <div class="nemonic-line"></div>
                         <img src="logo-header.png" alt="" aria-hidden="true" class="nemonic-icon" />
                         <div class="nemonic-line"></div>
                     </div>
-                    <h2 class="section-title" id="by-concern-title">The Work, <span class="scribble">Unretouched</span></h2>
-                    <p class="mx-auto"
-                        style="max-width: 62ch; color: rgba(43, 26, 18, 0.7); font-size: 1.05rem; line-height: 1.7;">
-                        Same lighting, same angle, same lens. Drag any frame to compare &mdash; the differences here are deliberately modest, because that is what a balanced result looks like.
-                    </p>
+                    <h2 class="section-title" id="by-concern-title">Results by <span class="scribble">Concern</span></h2>
                 </div>
 
                 <div class="rg-filters">
@@ -443,16 +447,14 @@
                         <div class="concerns-tabs" role="tablist" aria-label="Filter by concern">
                         <button type="button" class="concern-tab-btn active" data-value="all"
                             role="tab" aria-selected="true">ALL</button>
-                        <button type="button" class="concern-tab-btn" data-value="pigmentation"
-                            role="tab" aria-selected="false">PIGMENTATION</button>
-                        <button type="button" class="concern-tab-btn" data-value="acne"
-                            role="tab" aria-selected="false">ACNE</button>
-                        <button type="button" class="concern-tab-btn" data-value="ageing"
-                            role="tab" aria-selected="false">AGEING</button>
-                        <button type="button" class="concern-tab-btn" data-value="texture"
-                            role="tab" aria-selected="false">TEXTURE</button>
+                        <button type="button" class="concern-tab-btn" data-value="face"
+                            role="tab" aria-selected="false">FACE</button>
+                        <button type="button" class="concern-tab-btn" data-value="body"
+                            role="tab" aria-selected="false">BODY</button>
                         <button type="button" class="concern-tab-btn" data-value="hair"
                             role="tab" aria-selected="false">HAIR</button>
+                        <button type="button" class="concern-tab-btn" data-value="ageing"
+                            role="tab" aria-selected="false">AGING</button>
                         </div>
                     </div>
                 </div>
@@ -461,7 +463,7 @@
                      negative top margin, which cancels the first row's g-4 gutter. -->
                 <div class="row g-4" data-grid>
 
-                    <div class="col-md-6 col-lg-4 rg-item" data-concern="pigmentation" data-treatment="medifacial">
+                    <div class="col-md-6 col-lg-4 rg-item" data-concern="face" data-treatment="peels-facials">
                         <figure class="rg-ba" style="margin:0;">
                             <img src="https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?q=80&w=700&auto=format&fit=crop"
                                 alt="" aria-hidden="true" loading="lazy" decoding="async">
@@ -487,7 +489,7 @@
                         </div>
                     </div>
 
-                    <div class="col-md-6 col-lg-4 rg-item" data-concern="acne" data-treatment="resurfacing">
+                    <div class="col-md-6 col-lg-4 rg-item" data-concern="face" data-treatment="peels-facials">
                         <figure class="rg-ba" style="margin:0;">
                             <img src="https://images.unsplash.com/photo-1620331311520-246422fd82f9?q=80&w=700&auto=format&fit=crop"
                                 alt="" aria-hidden="true" loading="lazy" decoding="async">
@@ -539,7 +541,7 @@
                         </div>
                     </div>
 
-                    <div class="col-md-6 col-lg-4 rg-item" data-concern="texture" data-treatment="resurfacing">
+                    <div class="col-md-6 col-lg-4 rg-item" data-concern="face" data-treatment="laser">
                         <figure class="rg-ba" style="margin:0;">
                             <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?q=80&w=700&auto=format&fit=crop"
                                 alt="" aria-hidden="true" loading="lazy" decoding="async">
@@ -565,7 +567,7 @@
                         </div>
                     </div>
 
-                    <div class="col-md-6 col-lg-4 rg-item" data-concern="hair" data-treatment="regenerative">
+                    <div class="col-md-6 col-lg-4 rg-item" data-concern="hair" data-treatment="hair">
                         <figure class="rg-ba" style="margin:0;">
                             <img src="https://images.unsplash.com/photo-1559757148-5c350d0d3c56?q=80&w=700&auto=format&fit=crop"
                                 alt="" aria-hidden="true" loading="lazy" decoding="async">
@@ -591,7 +593,7 @@
                         </div>
                     </div>
 
-                    <div class="col-md-6 col-lg-4 rg-item" data-concern="ageing" data-treatment="regenerative">
+                    <div class="col-md-6 col-lg-4 rg-item" data-concern="ageing" data-treatment="injectables">
                         <figure class="rg-ba" style="margin:0;">
                             <img src="https://images.unsplash.com/photo-1594744803329-e58b31de8bf5?q=80&w=700&auto=format&fit=crop"
                                 alt="" aria-hidden="true" loading="lazy" decoding="async">
@@ -617,7 +619,7 @@
                         </div>
                     </div>
 
-                    <div class="col-md-6 col-lg-4 rg-item" data-concern="pigmentation" data-treatment="resurfacing">
+                    <div class="col-md-6 col-lg-4 rg-item" data-concern="face" data-treatment="laser">
                         <figure class="rg-ba" style="margin:0;">
                             <img src="https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?q=80&w=700&auto=format&fit=crop"
                                 alt="" aria-hidden="true" loading="lazy" decoding="async">
@@ -643,7 +645,7 @@
                         </div>
                     </div>
 
-                    <div class="col-md-6 col-lg-4 rg-item" data-concern="texture" data-treatment="medifacial">
+                    <div class="col-md-6 col-lg-4 rg-item" data-concern="face" data-treatment="peels-facials">
                         <figure class="rg-ba" style="margin:0;">
                             <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?q=80&w=700&auto=format&fit=crop"
                                 alt="" aria-hidden="true" loading="lazy" decoding="async">
@@ -669,7 +671,7 @@
                         </div>
                     </div>
 
-                    <div class="col-md-6 col-lg-4 rg-item" data-concern="acne" data-treatment="medifacial">
+                    <div class="col-md-6 col-lg-4 rg-item" data-concern="face" data-treatment="regenerative">
                         <figure class="rg-ba" style="margin:0;">
                             <img src="https://images.unsplash.com/photo-1589903308904-1010c2294adc?q=80&w=700&auto=format&fit=crop"
                                 alt="" aria-hidden="true" loading="lazy" decoding="async">
@@ -714,7 +716,7 @@
                         <img src="logo-header.png" alt="" aria-hidden="true" class="nemonic-icon" />
                         <div class="nemonic-line"></div>
                     </div>
-                    <h2 class="section-title" id="by-treatment-title">The Same Results, <span class="scribble">By Protocol</span></h2>
+                    <h2 class="section-title" id="by-treatment-title">Results by <span class="scribble">Treatment</span></h2>
                     <p class="mx-auto"
                         style="max-width: 62ch; color: rgba(43, 26, 18, 0.7); font-size: 1.05rem; line-height: 1.7;">
                         The identical cases grouped by what was actually done, so you can see which protocol produced which kind of change.
@@ -727,14 +729,16 @@
                         <div class="concerns-tabs" role="tablist" aria-label="Filter by treatment">
                         <button type="button" class="concern-tab-btn active" data-value="all"
                             role="tab" aria-selected="true">ALL</button>
-                        <button type="button" class="concern-tab-btn" data-value="medifacial"
-                            role="tab" aria-selected="false">MEDIFACIALS</button>
-                        <button type="button" class="concern-tab-btn" data-value="resurfacing"
-                            role="tab" aria-selected="false">RESURFACING</button>
+                        <button type="button" class="concern-tab-btn" data-value="injectables"
+                            role="tab" aria-selected="false">INJECTABLES &amp; CONTOURING</button>
+                        <button type="button" class="concern-tab-btn" data-value="laser"
+                            role="tab" aria-selected="false">LASER &amp; ENERGY BASED</button>
+                        <button type="button" class="concern-tab-btn" data-value="peels-facials"
+                            role="tab" aria-selected="false">PEELS &amp; FACIALS</button>
                         <button type="button" class="concern-tab-btn" data-value="regenerative"
                             role="tab" aria-selected="false">REGENERATIVE</button>
-                        <button type="button" class="concern-tab-btn" data-value="injectables"
-                            role="tab" aria-selected="false">INJECTABLES</button>
+                        <button type="button" class="concern-tab-btn" data-value="hair"
+                            role="tab" aria-selected="false">HAIR TREATMENTS</button>
                         </div>
                     </div>
                 </div>
@@ -743,7 +747,7 @@
                      negative top margin, which cancels the first row's g-4 gutter. -->
                 <div class="row g-4" data-grid>
 
-                    <div class="col-md-6 col-lg-4 rg-item" data-concern="pigmentation" data-treatment="medifacial">
+                    <div class="col-md-6 col-lg-4 rg-item" data-concern="face" data-treatment="peels-facials">
                         <figure class="rg-ba" style="margin:0;">
                             <img src="https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?q=80&w=700&auto=format&fit=crop"
                                 alt="" aria-hidden="true" loading="lazy" decoding="async">
@@ -769,7 +773,7 @@
                         </div>
                     </div>
 
-                    <div class="col-md-6 col-lg-4 rg-item" data-concern="acne" data-treatment="resurfacing">
+                    <div class="col-md-6 col-lg-4 rg-item" data-concern="face" data-treatment="peels-facials">
                         <figure class="rg-ba" style="margin:0;">
                             <img src="https://images.unsplash.com/photo-1620331311520-246422fd82f9?q=80&w=700&auto=format&fit=crop"
                                 alt="" aria-hidden="true" loading="lazy" decoding="async">
@@ -821,7 +825,7 @@
                         </div>
                     </div>
 
-                    <div class="col-md-6 col-lg-4 rg-item" data-concern="texture" data-treatment="resurfacing">
+                    <div class="col-md-6 col-lg-4 rg-item" data-concern="face" data-treatment="laser">
                         <figure class="rg-ba" style="margin:0;">
                             <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?q=80&w=700&auto=format&fit=crop"
                                 alt="" aria-hidden="true" loading="lazy" decoding="async">
@@ -847,7 +851,7 @@
                         </div>
                     </div>
 
-                    <div class="col-md-6 col-lg-4 rg-item" data-concern="hair" data-treatment="regenerative">
+                    <div class="col-md-6 col-lg-4 rg-item" data-concern="hair" data-treatment="hair">
                         <figure class="rg-ba" style="margin:0;">
                             <img src="https://images.unsplash.com/photo-1559757148-5c350d0d3c56?q=80&w=700&auto=format&fit=crop"
                                 alt="" aria-hidden="true" loading="lazy" decoding="async">
@@ -873,7 +877,7 @@
                         </div>
                     </div>
 
-                    <div class="col-md-6 col-lg-4 rg-item" data-concern="ageing" data-treatment="regenerative">
+                    <div class="col-md-6 col-lg-4 rg-item" data-concern="ageing" data-treatment="injectables">
                         <figure class="rg-ba" style="margin:0;">
                             <img src="https://images.unsplash.com/photo-1594744803329-e58b31de8bf5?q=80&w=700&auto=format&fit=crop"
                                 alt="" aria-hidden="true" loading="lazy" decoding="async">
@@ -899,7 +903,7 @@
                         </div>
                     </div>
 
-                    <div class="col-md-6 col-lg-4 rg-item" data-concern="pigmentation" data-treatment="resurfacing">
+                    <div class="col-md-6 col-lg-4 rg-item" data-concern="face" data-treatment="laser">
                         <figure class="rg-ba" style="margin:0;">
                             <img src="https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?q=80&w=700&auto=format&fit=crop"
                                 alt="" aria-hidden="true" loading="lazy" decoding="async">
@@ -925,7 +929,7 @@
                         </div>
                     </div>
 
-                    <div class="col-md-6 col-lg-4 rg-item" data-concern="texture" data-treatment="medifacial">
+                    <div class="col-md-6 col-lg-4 rg-item" data-concern="face" data-treatment="peels-facials">
                         <figure class="rg-ba" style="margin:0;">
                             <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?q=80&w=700&auto=format&fit=crop"
                                 alt="" aria-hidden="true" loading="lazy" decoding="async">
@@ -951,7 +955,7 @@
                         </div>
                     </div>
 
-                    <div class="col-md-6 col-lg-4 rg-item" data-concern="acne" data-treatment="medifacial">
+                    <div class="col-md-6 col-lg-4 rg-item" data-concern="face" data-treatment="regenerative">
                         <figure class="rg-ba" style="margin:0;">
                             <img src="https://images.unsplash.com/photo-1589903308904-1010c2294adc?q=80&w=700&auto=format&fit=crop"
                                 alt="" aria-hidden="true" loading="lazy" decoding="async">
@@ -1009,7 +1013,7 @@
                     </p>
                 </div>
 
-                <!-- .tst-video-card comes from styles.css?v=13.6, shared with the
+                <!-- .tst-video-card comes from styles.css?v=14.0, shared with the
                      homepage testimonials. Playback is wired up on this page
                      separately — see the script at the foot of the file. -->
                 <div class="tst-video-grid">
