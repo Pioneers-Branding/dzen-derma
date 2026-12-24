@@ -111,6 +111,41 @@
             margin-bottom: clamp(30px, 3.4vw, 46px);
         }
 
+        /* Sticky filter bar. styles.css gives html/body `overflow-x: hidden`,
+           which turns body into a scroll container and silently disables
+           position:sticky. `clip` hides sideways overflow the same way without
+           creating a scroll container, so sticky works on this page. */
+        html:has(body.rg-page),
+        body.rg-page {
+            overflow-x: clip !important;
+            overflow-y: visible !important;
+        }
+
+        .rg-page .rg-filters {
+            position: sticky;
+            top: 80px;
+            z-index: 60;
+            padding: 14px 0;
+            background: #FDF8F3;
+            /* paint the bar full-bleed so cards never show at its sides */
+            box-shadow: 0 0 0 100vmax #FDF8F3;
+            clip-path: inset(0 -100vmax);
+            transition: box-shadow .25s ease;
+        }
+
+        .rg-page .rg-filters.is-stuck {
+            box-shadow: 0 0 0 100vmax #FDF8F3, 0 14px 22px -18px rgba(75, 43, 32, 0.35);
+            clip-path: inset(0 -100vmax -30px);
+        }
+
+        @media (max-width: 992px) {
+            .rg-page .rg-filters {
+                top: 62px;
+                gap: 10px;
+                padding: 10px 0;
+            }
+        }
+
         .rg-filter-row {
             display: flex;
             align-items: center;
@@ -271,13 +306,17 @@
 
         .rc-group__head {
             display: flex;
+            flex-direction: column;
             align-items: center;
-            gap: 14px;
-            /* Same bordered heading box as the category headings on the treatments page */
-            padding: 12px 20px;
-            margin-bottom: 18px;
-            border: 1px solid rgba(139, 69, 19, 0.58);
-            border-radius: 12px;
+            justify-content: center;
+            gap: 10px;
+            padding: 0;
+            margin-bottom: 24px;
+            text-align: center;
+        }
+
+        .rc-group__sep {
+            margin: 0;
         }
 
         .rc-group__title {
@@ -285,7 +324,7 @@
             font-family: 'Playfair Display', Georgia, serif;
             font-style: italic;
             font-weight: 400;
-            font-size: clamp(20px, 1.6vw, 22px);
+            font-size: clamp(26px, 2.5vw, 36px);
             line-height: 1.2;
             color: #4B2B20;
         }
@@ -736,16 +775,14 @@
         <section class="breadcrumb-header rg-hero position-relative d-flex align-items-center justify-content-center">
 
             <div class="container position-relative text-center rg-hero__inner">
-                <span class="section-subtitle rg-hero__eyebrow">RESULTS
-                    ARCHIVE</span>
+                <h1 class="page-title mb-3 rg-hero__title">
+                    Results by Concern
+                </h1>
                 <div class="nemonic-separator mt-2 mb-4">
                     <div class="nemonic-line rg-hero__line"></div>
                     <img src="logo-header.png" alt="nemonic" class="nemonic-icon rg-hero__icon" />
                     <div class="nemonic-line rg-hero__line"></div>
                 </div>
-                <h1 class="page-title mb-3 rg-hero__title">
-                    Results by Concern
-                </h1>
             </div>
 
             <!-- Curvy Bottom Separator -->
@@ -803,7 +840,12 @@
 
                     <div class="rc-group" data-cat="face" data-name="acne scars face">
                         <div class="rc-group__head">
-                            <h3 class="rc-group__title"><a href="acne-scars">Acne Scars</a></h3>
+                            <h3 class="rc-group__title">Acne Scars</h3>
+                            <div class="nemonic-separator rc-group__sep" aria-hidden="true">
+                                <div class="nemonic-line"></div>
+                                <img src="logo-header.png" alt="" class="nemonic-icon" />
+                                <div class="nemonic-line"></div>
+                            </div>
                         </div>
                         <div class="rc-track" aria-label="Acne Scars results">
                             <figure class="rc-card"><img src="images/before-after/acne-scars/acne-scars-1.webp"
@@ -821,7 +863,12 @@
 
                     <div class="rc-group" data-cat="face" data-name="pigmentation face">
                         <div class="rc-group__head">
-                            <h3 class="rc-group__title"><a href="pigmentation">Pigmentation</a></h3>
+                            <h3 class="rc-group__title">Pigmentation</h3>
+                            <div class="nemonic-separator rc-group__sep" aria-hidden="true">
+                                <div class="nemonic-line"></div>
+                                <img src="logo-header.png" alt="" class="nemonic-icon" />
+                                <div class="nemonic-line"></div>
+                            </div>
                         </div>
                         <div class="rc-track" aria-label="Pigmentation results">
                             <figure class="rc-card"><img src="images/before-after/pigmentation/pigmentation-1.webp"
@@ -842,6 +889,11 @@
                     <div class="rc-group" data-cat="face" data-name="under-eye darkness face">
                         <div class="rc-group__head">
                             <h3 class="rc-group__title">Under-Eye Darkness</h3>
+                            <div class="nemonic-separator rc-group__sep" aria-hidden="true">
+                                <div class="nemonic-line"></div>
+                                <img src="logo-header.png" alt="" class="nemonic-icon" />
+                                <div class="nemonic-line"></div>
+                            </div>
                         </div>
                         <div class="rc-track" aria-label="Under-Eye Darkness results">
                             <figure class="rc-card"><img src="images/before-after/under-eye-darkness/under-eyes-1.webp"
@@ -864,7 +916,12 @@
 
                     <div class="rc-group" data-cat="face ageing" data-name="double chin face ageing aging">
                         <div class="rc-group__head">
-                            <h3 class="rc-group__title"><a href="double-chin">Double Chin</a></h3>
+                            <h3 class="rc-group__title">Double Chin</h3>
+                            <div class="nemonic-separator rc-group__sep" aria-hidden="true">
+                                <div class="nemonic-line"></div>
+                                <img src="logo-header.png" alt="" class="nemonic-icon" />
+                                <div class="nemonic-line"></div>
+                            </div>
                         </div>
                         <div class="rc-track" aria-label="Double Chin results">
                             <div class="rc-card rc-card--soon">
@@ -877,8 +934,12 @@
 
                     <div class="rc-group" data-cat="face ageing" data-name="fine lines & wrinkles face ageing aging">
                         <div class="rc-group__head">
-                            <h3 class="rc-group__title"><a href="fine-lines-and-wrinkles">Fine Lines &amp; Wrinkles</a>
-                            </h3>
+                            <h3 class="rc-group__title">Fine Lines &amp; Wrinkles</h3>
+                            <div class="nemonic-separator rc-group__sep" aria-hidden="true">
+                                <div class="nemonic-line"></div>
+                                <img src="logo-header.png" alt="" class="nemonic-icon" />
+                                <div class="nemonic-line"></div>
+                            </div>
                         </div>
                         <div class="rc-track" aria-label="Fine Lines & Wrinkles results">
                             <figure class="rc-card"><img src="images/before-after/botox/botox-1.webp"
@@ -905,6 +966,11 @@
                     <div class="rc-group" data-cat="face body" data-name="unwanted hair growth face body">
                         <div class="rc-group__head">
                             <h3 class="rc-group__title">Unwanted Hair Growth</h3>
+                            <div class="nemonic-separator rc-group__sep" aria-hidden="true">
+                                <div class="nemonic-line"></div>
+                                <img src="logo-header.png" alt="" class="nemonic-icon" />
+                                <div class="nemonic-line"></div>
+                            </div>
                         </div>
                         <div class="rc-track" aria-label="Unwanted Hair Growth results">
                             <figure class="rc-card"><img src="images/before-after/lhr/lhr-1.webp"
@@ -931,6 +997,11 @@
                     <div class="rc-group" data-cat="face" data-name="lip enhancement face">
                         <div class="rc-group__head">
                             <h3 class="rc-group__title">Lip Enhancement</h3>
+                            <div class="nemonic-separator rc-group__sep" aria-hidden="true">
+                                <div class="nemonic-line"></div>
+                                <img src="logo-header.png" alt="" class="nemonic-icon" />
+                                <div class="nemonic-line"></div>
+                            </div>
                         </div>
                         <div class="rc-track" aria-label="Lip Enhancement results">
                             <figure class="rc-card"><img src="images/concerns/before-after/lip-enchancement-face.webp"
@@ -941,7 +1012,12 @@
 
                     <div class="rc-group" data-cat="face" data-name="dark lips face">
                         <div class="rc-group__head">
-                            <h3 class="rc-group__title"><a href="dark-lips">Dark Lips</a></h3>
+                            <h3 class="rc-group__title">Dark Lips</h3>
+                            <div class="nemonic-separator rc-group__sep" aria-hidden="true">
+                                <div class="nemonic-line"></div>
+                                <img src="logo-header.png" alt="" class="nemonic-icon" />
+                                <div class="nemonic-line"></div>
+                            </div>
                         </div>
                         <div class="rc-track" aria-label="Dark Lips results">
                             <div class="rc-card rc-card--soon">
@@ -954,7 +1030,12 @@
 
                     <div class="rc-group" data-cat="face" data-name="facial fullness face">
                         <div class="rc-group__head">
-                            <h3 class="rc-group__title"><a href="bulky-face">Facial Fullness</a></h3>
+                            <h3 class="rc-group__title">Facial Fullness</h3>
+                            <div class="nemonic-separator rc-group__sep" aria-hidden="true">
+                                <div class="nemonic-line"></div>
+                                <img src="logo-header.png" alt="" class="nemonic-icon" />
+                                <div class="nemonic-line"></div>
+                            </div>
                         </div>
                         <div class="rc-track" aria-label="Facial Fullness results">
                             <div class="rc-card rc-card--soon">
@@ -968,11 +1049,17 @@
                     <div class="rc-group" data-cat="face body" data-name="uneven skin tone & tanning face body">
                         <div class="rc-group__head">
                             <h3 class="rc-group__title">Uneven Skin Tone &amp; Tanning</h3>
+                            <div class="nemonic-separator rc-group__sep" aria-hidden="true">
+                                <div class="nemonic-line"></div>
+                                <img src="logo-header.png" alt="" class="nemonic-icon" />
+                                <div class="nemonic-line"></div>
+                            </div>
                         </div>
                         <div class="rc-track" aria-label="Uneven Skin Tone & Tanning results">
                             <div class="rc-card rc-card--soon">
                                 <span class="rc-soon__eyebrow">Results coming soon</span>
-                                <p class="rc-soon__text">Ask our doctors about real outcomes for Uneven Skin Tone &amp; Tanning.</p>
+                                <p class="rc-soon__text">Ask our doctors about real outcomes for Uneven Skin Tone &amp;
+                                    Tanning.</p>
                                 <a href="contact" class="rc-soon__cta">Book a Consultation</a>
                             </div>
                         </div>
@@ -980,7 +1067,12 @@
 
                     <div class="rc-group" data-cat="face" data-name="dull skin face">
                         <div class="rc-group__head">
-                            <h3 class="rc-group__title"><a href="dull-skin">Dull Skin</a></h3>
+                            <h3 class="rc-group__title">Dull Skin</h3>
+                            <div class="nemonic-separator rc-group__sep" aria-hidden="true">
+                                <div class="nemonic-line"></div>
+                                <img src="logo-header.png" alt="" class="nemonic-icon" />
+                                <div class="nemonic-line"></div>
+                            </div>
                         </div>
                         <div class="rc-track" aria-label="Dull Skin results">
                             <div class="rc-card rc-card--soon">
@@ -993,7 +1085,12 @@
 
                     <div class="rc-group" data-cat="face" data-name="burn scars face">
                         <div class="rc-group__head">
-                            <h3 class="rc-group__title"><a href="burns-scars">Burn Scars</a></h3>
+                            <h3 class="rc-group__title">Burn Scars</h3>
+                            <div class="nemonic-separator rc-group__sep" aria-hidden="true">
+                                <div class="nemonic-line"></div>
+                                <img src="logo-header.png" alt="" class="nemonic-icon" />
+                                <div class="nemonic-line"></div>
+                            </div>
                         </div>
                         <div class="rc-track" aria-label="Burn Scars results">
                             <div class="rc-card rc-card--soon">
@@ -1006,7 +1103,12 @@
 
                     <div class="rc-group" data-cat="face" data-name="enlarged pores face">
                         <div class="rc-group__head">
-                            <h3 class="rc-group__title"><a href="enlarged-pores">Enlarged Pores</a></h3>
+                            <h3 class="rc-group__title">Enlarged Pores</h3>
+                            <div class="nemonic-separator rc-group__sep" aria-hidden="true">
+                                <div class="nemonic-line"></div>
+                                <img src="logo-header.png" alt="" class="nemonic-icon" />
+                                <div class="nemonic-line"></div>
+                            </div>
                         </div>
                         <div class="rc-track" aria-label="Enlarged Pores results">
                             <div class="rc-card rc-card--soon">
@@ -1020,6 +1122,11 @@
                     <div class="rc-group" data-cat="face" data-name="undefined jawline face">
                         <div class="rc-group__head">
                             <h3 class="rc-group__title">Undefined Jawline</h3>
+                            <div class="nemonic-separator rc-group__sep" aria-hidden="true">
+                                <div class="nemonic-line"></div>
+                                <img src="logo-header.png" alt="" class="nemonic-icon" />
+                                <div class="nemonic-line"></div>
+                            </div>
                         </div>
                         <div class="rc-track" aria-label="Undefined Jawline results">
                             <figure class="rc-card"><img src="images/concerns/before-after/jaw-definition-face.webp"
@@ -1031,6 +1138,11 @@
                     <div class="rc-group" data-cat="face" data-name="droopy eyelids face">
                         <div class="rc-group__head">
                             <h3 class="rc-group__title">Droopy Eyelids</h3>
+                            <div class="nemonic-separator rc-group__sep" aria-hidden="true">
+                                <div class="nemonic-line"></div>
+                                <img src="logo-header.png" alt="" class="nemonic-icon" />
+                                <div class="nemonic-line"></div>
+                            </div>
                         </div>
                         <div class="rc-track" aria-label="Droopy Eyelids results">
                             <div class="rc-card rc-card--soon">
@@ -1043,7 +1155,12 @@
 
                     <div class="rc-group" data-cat="face" data-name="laugh lines (nasolabial folds) face">
                         <div class="rc-group__head">
-                            <h3 class="rc-group__title"><a href="laugh-lines">Laugh Lines (Nasolabial Folds)</a></h3>
+                            <h3 class="rc-group__title">Laugh Lines (Nasolabial Folds)</h3>
+                            <div class="nemonic-separator rc-group__sep" aria-hidden="true">
+                                <div class="nemonic-line"></div>
+                                <img src="logo-header.png" alt="" class="nemonic-icon" />
+                                <div class="nemonic-line"></div>
+                            </div>
                         </div>
                         <div class="rc-track" aria-label="Laugh Lines (Nasolabial Folds) results">
                             <figure class="rc-card"><img src="images/concerns/before-after/laughline-face.webp"
@@ -1055,6 +1172,11 @@
                     <div class="rc-group" data-cat="face" data-name="chin enhancement face">
                         <div class="rc-group__head">
                             <h3 class="rc-group__title">Chin Enhancement</h3>
+                            <div class="nemonic-separator rc-group__sep" aria-hidden="true">
+                                <div class="nemonic-line"></div>
+                                <img src="logo-header.png" alt="" class="nemonic-icon" />
+                                <div class="nemonic-line"></div>
+                            </div>
                         </div>
                         <div class="rc-track" aria-label="Chin Enhancement results">
                             <div class="rc-card rc-card--soon">
@@ -1068,6 +1190,11 @@
                     <div class="rc-group" data-cat="face" data-name="xanthelasma face">
                         <div class="rc-group__head">
                             <h3 class="rc-group__title">Xanthelasma</h3>
+                            <div class="nemonic-separator rc-group__sep" aria-hidden="true">
+                                <div class="nemonic-line"></div>
+                                <img src="logo-header.png" alt="" class="nemonic-icon" />
+                                <div class="nemonic-line"></div>
+                            </div>
                         </div>
                         <div class="rc-track" aria-label="Xanthelasma results">
                             <div class="rc-card rc-card--soon">
@@ -1081,6 +1208,11 @@
                     <div class="rc-group" data-cat="face" data-name="acne face">
                         <div class="rc-group__head">
                             <h3 class="rc-group__title">Acne</h3>
+                            <div class="nemonic-separator rc-group__sep" aria-hidden="true">
+                                <div class="nemonic-line"></div>
+                                <img src="logo-header.png" alt="" class="nemonic-icon" />
+                                <div class="nemonic-line"></div>
+                            </div>
                         </div>
                         <div class="rc-track" aria-label="Acne results">
                             <div class="rc-card rc-card--soon">
@@ -1094,6 +1226,11 @@
                     <div class="rc-group" data-cat="face" data-name="non-surgical nose definition face">
                         <div class="rc-group__head">
                             <h3 class="rc-group__title">Non-Surgical Nose Definition</h3>
+                            <div class="nemonic-separator rc-group__sep" aria-hidden="true">
+                                <div class="nemonic-line"></div>
+                                <img src="logo-header.png" alt="" class="nemonic-icon" />
+                                <div class="nemonic-line"></div>
+                            </div>
                         </div>
                         <div class="rc-track" aria-label="Non-Surgical Nose Definition results">
                             <div class="rc-card rc-card--soon">
@@ -1108,6 +1245,11 @@
                     <div class="rc-group" data-cat="face" data-name="brow lift face">
                         <div class="rc-group__head">
                             <h3 class="rc-group__title">Brow Lift</h3>
+                            <div class="nemonic-separator rc-group__sep" aria-hidden="true">
+                                <div class="nemonic-line"></div>
+                                <img src="logo-header.png" alt="" class="nemonic-icon" />
+                                <div class="nemonic-line"></div>
+                            </div>
                         </div>
                         <div class="rc-track" aria-label="Brow Lift results">
                             <div class="rc-card rc-card--soon">
@@ -1121,6 +1263,11 @@
                     <div class="rc-group" data-cat="body" data-name="body contouring body">
                         <div class="rc-group__head">
                             <h3 class="rc-group__title">Body Contouring</h3>
+                            <div class="nemonic-separator rc-group__sep" aria-hidden="true">
+                                <div class="nemonic-line"></div>
+                                <img src="logo-header.png" alt="" class="nemonic-icon" />
+                                <div class="nemonic-line"></div>
+                            </div>
                         </div>
                         <div class="rc-track" aria-label="Body Contouring results">
                             <div class="rc-card rc-card--soon">
@@ -1134,6 +1281,11 @@
                     <div class="rc-group" data-cat="body" data-name="stubborn fat reduction body">
                         <div class="rc-group__head">
                             <h3 class="rc-group__title">Stubborn Fat Reduction</h3>
+                            <div class="nemonic-separator rc-group__sep" aria-hidden="true">
+                                <div class="nemonic-line"></div>
+                                <img src="logo-header.png" alt="" class="nemonic-icon" />
+                                <div class="nemonic-line"></div>
+                            </div>
                         </div>
                         <div class="rc-track" aria-label="Stubborn Fat Reduction results">
                             <div class="rc-card rc-card--soon">
@@ -1148,6 +1300,11 @@
                     <div class="rc-group" data-cat="" data-name="body skin rejuvenation">
                         <div class="rc-group__head">
                             <h3 class="rc-group__title">Body Skin Rejuvenation</h3>
+                            <div class="nemonic-separator rc-group__sep" aria-hidden="true">
+                                <div class="nemonic-line"></div>
+                                <img src="logo-header.png" alt="" class="nemonic-icon" />
+                                <div class="nemonic-line"></div>
+                            </div>
                         </div>
                         <div class="rc-track" aria-label="Body Skin Rejuvenation results">
                             <div class="rc-card rc-card--soon">
@@ -1162,6 +1319,11 @@
                     <div class="rc-group" data-cat="body" data-name="tattoo removal body">
                         <div class="rc-group__head">
                             <h3 class="rc-group__title">Tattoo Removal</h3>
+                            <div class="nemonic-separator rc-group__sep" aria-hidden="true">
+                                <div class="nemonic-line"></div>
+                                <img src="logo-header.png" alt="" class="nemonic-icon" />
+                                <div class="nemonic-line"></div>
+                            </div>
                         </div>
                         <div class="rc-track" aria-label="Tattoo Removal results">
                             <div class="rc-card rc-card--soon">
@@ -1174,7 +1336,12 @@
 
                     <div class="rc-group" data-cat="body" data-name="stretch marks body">
                         <div class="rc-group__head">
-                            <h3 class="rc-group__title"><a href="stretch-marks">Stretch Marks</a></h3>
+                            <h3 class="rc-group__title">Stretch Marks</h3>
+                            <div class="nemonic-separator rc-group__sep" aria-hidden="true">
+                                <div class="nemonic-line"></div>
+                                <img src="logo-header.png" alt="" class="nemonic-icon" />
+                                <div class="nemonic-line"></div>
+                            </div>
                         </div>
                         <div class="rc-track" aria-label="Stretch Marks results">
                             <div class="rc-card rc-card--soon">
@@ -1188,6 +1355,11 @@
                     <div class="rc-group" data-cat="body" data-name="warts, skin tags & moles body">
                         <div class="rc-group__head">
                             <h3 class="rc-group__title">Warts, Skin Tags &amp; Moles</h3>
+                            <div class="nemonic-separator rc-group__sep" aria-hidden="true">
+                                <div class="nemonic-line"></div>
+                                <img src="logo-header.png" alt="" class="nemonic-icon" />
+                                <div class="nemonic-line"></div>
+                            </div>
                         </div>
                         <div class="rc-track" aria-label="Warts, Skin Tags & Moles results">
                             <div class="rc-card rc-card--soon">
@@ -1202,6 +1374,11 @@
                     <div class="rc-group" data-cat="body" data-name="neck lines & bands body">
                         <div class="rc-group__head">
                             <h3 class="rc-group__title">Neck Lines &amp; Bands</h3>
+                            <div class="nemonic-separator rc-group__sep" aria-hidden="true">
+                                <div class="nemonic-line"></div>
+                                <img src="logo-header.png" alt="" class="nemonic-icon" />
+                                <div class="nemonic-line"></div>
+                            </div>
                         </div>
                         <div class="rc-track" aria-label="Neck Lines & Bands results">
                             <div class="rc-card rc-card--soon">
@@ -1216,6 +1393,11 @@
                     <div class="rc-group" data-cat="body" data-name="excessive sweating (hyperhidrosis) body">
                         <div class="rc-group__head">
                             <h3 class="rc-group__title">Excessive Sweating (Hyperhidrosis)</h3>
+                            <div class="nemonic-separator rc-group__sep" aria-hidden="true">
+                                <div class="nemonic-line"></div>
+                                <img src="logo-header.png" alt="" class="nemonic-icon" />
+                                <div class="nemonic-line"></div>
+                            </div>
                         </div>
                         <div class="rc-track" aria-label="Excessive Sweating (Hyperhidrosis) results">
                             <div class="rc-card rc-card--soon">
@@ -1230,6 +1412,11 @@
                     <div class="rc-group" data-cat="body" data-name="breast & buttock enhancement body">
                         <div class="rc-group__head">
                             <h3 class="rc-group__title">Breast &amp; Buttock Enhancement</h3>
+                            <div class="nemonic-separator rc-group__sep" aria-hidden="true">
+                                <div class="nemonic-line"></div>
+                                <img src="logo-header.png" alt="" class="nemonic-icon" />
+                                <div class="nemonic-line"></div>
+                            </div>
                         </div>
                         <div class="rc-track" aria-label="Breast & Buttock Enhancement results">
                             <div class="rc-card rc-card--soon">
@@ -1244,6 +1431,11 @@
                     <div class="rc-group" data-cat="body" data-name="dark underarms, neck & back body">
                         <div class="rc-group__head">
                             <h3 class="rc-group__title">Dark Underarms, Neck &amp; Back</h3>
+                            <div class="nemonic-separator rc-group__sep" aria-hidden="true">
+                                <div class="nemonic-line"></div>
+                                <img src="logo-header.png" alt="" class="nemonic-icon" />
+                                <div class="nemonic-line"></div>
+                            </div>
                         </div>
                         <div class="rc-track" aria-label="Dark Underarms, Neck & Back results">
                             <div class="rc-card rc-card--soon">
@@ -1258,6 +1450,11 @@
                     <div class="rc-group" data-cat="body" data-name="earlobe repair body">
                         <div class="rc-group__head">
                             <h3 class="rc-group__title">Earlobe Repair</h3>
+                            <div class="nemonic-separator rc-group__sep" aria-hidden="true">
+                                <div class="nemonic-line"></div>
+                                <img src="logo-header.png" alt="" class="nemonic-icon" />
+                                <div class="nemonic-line"></div>
+                            </div>
                         </div>
                         <div class="rc-track" aria-label="Earlobe Repair results">
                             <div class="rc-card rc-card--soon">
@@ -1271,6 +1468,11 @@
                     <div class="rc-group" data-cat="hair" data-name="hair fall & thinning hair">
                         <div class="rc-group__head">
                             <h3 class="rc-group__title">Hair Fall &amp; Thinning</h3>
+                            <div class="nemonic-separator rc-group__sep" aria-hidden="true">
+                                <div class="nemonic-line"></div>
+                                <img src="logo-header.png" alt="" class="nemonic-icon" />
+                                <div class="nemonic-line"></div>
+                            </div>
                         </div>
                         <div class="rc-track" aria-label="Hair Fall & Thinning results">
                             <figure class="rc-card"><img src="images/concerns/before-after/hair-1.webp"
@@ -1288,6 +1490,11 @@
                     <div class="rc-group" data-cat="hair" data-name="persistent dandruff hair">
                         <div class="rc-group__head">
                             <h3 class="rc-group__title">Persistent Dandruff</h3>
+                            <div class="nemonic-separator rc-group__sep" aria-hidden="true">
+                                <div class="nemonic-line"></div>
+                                <img src="logo-header.png" alt="" class="nemonic-icon" />
+                                <div class="nemonic-line"></div>
+                            </div>
                         </div>
                         <div class="rc-track" aria-label="Persistent Dandruff results">
                             <div class="rc-card rc-card--soon">
@@ -1302,6 +1509,11 @@
                     <div class="rc-group" data-cat="hair" data-name="alopecia (areata & androgenetic) hair">
                         <div class="rc-group__head">
                             <h3 class="rc-group__title">Alopecia (Areata &amp; Androgenetic)</h3>
+                            <div class="nemonic-separator rc-group__sep" aria-hidden="true">
+                                <div class="nemonic-line"></div>
+                                <img src="logo-header.png" alt="" class="nemonic-icon" />
+                                <div class="nemonic-line"></div>
+                            </div>
                         </div>
                         <div class="rc-track" aria-label="Alopecia (Areata & Androgenetic) results">
                             <figure class="rc-card"><img src="images/concerns/before-after/alopecia-hair.webp"
@@ -1313,6 +1525,11 @@
                     <div class="rc-group" data-cat="hair" data-name="scalp concerns hair">
                         <div class="rc-group__head">
                             <h3 class="rc-group__title">Scalp Concerns</h3>
+                            <div class="nemonic-separator rc-group__sep" aria-hidden="true">
+                                <div class="nemonic-line"></div>
+                                <img src="logo-header.png" alt="" class="nemonic-icon" />
+                                <div class="nemonic-line"></div>
+                            </div>
                         </div>
                         <div class="rc-track" aria-label="Scalp Concerns results">
                             <div class="rc-card rc-card--soon">
@@ -1325,7 +1542,12 @@
 
                     <div class="rc-group" data-cat="ageing" data-name="sagging skin ageing aging">
                         <div class="rc-group__head">
-                            <h3 class="rc-group__title"><a href="sagging-skin">Sagging Skin</a></h3>
+                            <h3 class="rc-group__title">Sagging Skin</h3>
+                            <div class="nemonic-separator rc-group__sep" aria-hidden="true">
+                                <div class="nemonic-line"></div>
+                                <img src="logo-header.png" alt="" class="nemonic-icon" />
+                                <div class="nemonic-line"></div>
+                            </div>
                         </div>
                         <div class="rc-track" aria-label="Sagging Skin results">
                             <figure class="rc-card"><img src="images/before-after/sagging-skin/sagging-skin-1.webp"
@@ -1365,6 +1587,11 @@
                     <div class="rc-group" data-cat="ageing" data-name="loss of facial volume ageing aging">
                         <div class="rc-group__head">
                             <h3 class="rc-group__title">Loss of Facial Volume</h3>
+                            <div class="nemonic-separator rc-group__sep" aria-hidden="true">
+                                <div class="nemonic-line"></div>
+                                <img src="logo-header.png" alt="" class="nemonic-icon" />
+                                <div class="nemonic-line"></div>
+                            </div>
                         </div>
                         <div class="rc-track" aria-label="Loss of Facial Volume results">
                             <div class="rc-card rc-card--soon">
@@ -1379,6 +1606,11 @@
                     <div class="rc-group" data-cat="ageing" data-name="ageing hands ageing aging">
                         <div class="rc-group__head">
                             <h3 class="rc-group__title">Ageing Hands</h3>
+                            <div class="nemonic-separator rc-group__sep" aria-hidden="true">
+                                <div class="nemonic-line"></div>
+                                <img src="logo-header.png" alt="" class="nemonic-icon" />
+                                <div class="nemonic-line"></div>
+                            </div>
                         </div>
                         <div class="rc-track" aria-label="Ageing Hands results">
                             <div class="rc-card rc-card--soon">
@@ -1392,6 +1624,11 @@
                     <div class="rc-group" data-cat="ageing" data-name="neck laxity ageing aging">
                         <div class="rc-group__head">
                             <h3 class="rc-group__title">Neck Laxity</h3>
+                            <div class="nemonic-separator rc-group__sep" aria-hidden="true">
+                                <div class="nemonic-line"></div>
+                                <img src="logo-header.png" alt="" class="nemonic-icon" />
+                                <div class="nemonic-line"></div>
+                            </div>
                         </div>
                         <div class="rc-track" aria-label="Neck Laxity results">
                             <div class="rc-card rc-card--soon">
@@ -1405,6 +1642,11 @@
                     <div class="rc-group" data-cat="ageing" data-name="under-eye ageing ageing aging">
                         <div class="rc-group__head">
                             <h3 class="rc-group__title">Under-Eye Ageing</h3>
+                            <div class="nemonic-separator rc-group__sep" aria-hidden="true">
+                                <div class="nemonic-line"></div>
+                                <img src="logo-header.png" alt="" class="nemonic-icon" />
+                                <div class="nemonic-line"></div>
+                            </div>
                         </div>
                         <div class="rc-track" aria-label="Under-Eye Ageing results">
                             <div class="rc-card rc-card--soon">
@@ -1665,6 +1907,20 @@
             })();
         </script>
 
+        <script>
+            /* Shadow under the sticky filter bar only while it is pinned. */
+            (function () {
+                var bar = document.querySelector('.rg-filters');
+                if (!bar) return;
+                function check() {
+                    var top = parseFloat(getComputedStyle(bar).top) || 0;
+                    bar.classList.toggle('is-stuck', bar.getBoundingClientRect().top <= top + 0.5 && window.scrollY > 0);
+                }
+                window.addEventListener('scroll', check, { passive: true });
+                window.addEventListener('resize', check);
+                check();
+            })();
+        </script>
         <script src="include/include.js?v=11"></script>
         <script src="script.js?v=3.3"></script>
 
