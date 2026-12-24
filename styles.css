@@ -17561,3 +17561,476 @@ html body .fc-bucket .fc-bucket__head .fc-bucket__count {
         scroll-snap-type: none;
     }
 }
+
+/* =====================================================================
+   ABOUT THE CLINIC: design refresh
+   - "The Space": a gallery of the clinics' own rooms replaces the slider
+   - one continuous background from the gallery into Space & Technology
+   - Our Commitment: numbered glass cards on the bronze band
+   ===================================================================== */
+html body.dz-page-about-clinic #clinic-hero:not(#dz-x) {
+    background: #FDF8F3 !important;
+}
+
+html body.dz-page-about-clinic #clinic-hero .ac-gallery:not(#dz-x) {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-rows: repeat(2, clamp(190px, 17vw, 250px));
+    gap: clamp(12px, 1.3vw, 18px);
+    margin: 30px 0 26px;
+}
+
+html body.dz-page-about-clinic #clinic-hero .ac-gallery__item:not(#dz-x) {
+    position: relative;
+    margin: 0;
+    overflow: hidden;
+    border-radius: 20px;
+    background: #EFE7DE;
+    border: 1px solid rgba(196, 146, 74, 0.22);
+    box-shadow: 0 22px 50px -30px rgba(43, 26, 18, 0.4);
+}
+
+html body.dz-page-about-clinic #clinic-hero .ac-gallery__item--lead:not(#dz-x) {
+    grid-column: 1 / 3;
+    grid-row: 1 / 3;
+    border-radius: 26px;
+}
+
+html body.dz-page-about-clinic #clinic-hero .ac-gallery__item img:not(#dz-x) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+
+html body.dz-page-about-clinic #clinic-hero .ac-gallery__item:hover img:not(#dz-x) {
+    transform: scale(1.045);
+}
+
+/* soft shade at the foot of each photo so the label always reads */
+html body.dz-page-about-clinic #clinic-hero .ac-gallery__item:not(#dz-x)::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0 0;
+    height: 45%;
+    background: linear-gradient(to top, rgba(43, 26, 18, 0.28), transparent);
+    pointer-events: none;
+}
+
+html body.dz-page-about-clinic #clinic-hero .ac-gallery__item figcaption:not(#dz-x) {
+    position: absolute;
+    left: 14px;
+    bottom: 14px;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 14px;
+    border-radius: 999px;
+    background: rgba(253, 248, 243, 0.94);
+    box-shadow: 0 8px 22px -10px rgba(43, 26, 18, 0.35);
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 12.5px;
+    font-weight: 500;
+    line-height: 1.2;
+    color: #2B1A12;
+    white-space: nowrap;
+}
+
+html body.dz-page-about-clinic #clinic-hero .ac-gallery__item figcaption span:not(#dz-x) {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.6px;
+    text-transform: uppercase;
+    color: #8B4513;
+    padding-right: 8px;
+    border-right: 1px solid rgba(139, 69, 19, 0.25);
+}
+
+html body.dz-page-about-clinic #clinic-hero .ac-gallery__item--lead figcaption:not(#dz-x) {
+    left: 20px;
+    bottom: 20px;
+    font-size: 14px;
+    padding: 9px 18px;
+}
+
+@media (max-width: 767.98px) {
+    html body.dz-page-about-clinic #clinic-hero .ac-gallery:not(#dz-x) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-rows: none;
+        gap: 10px;
+        margin: 22px 0 20px;
+    }
+
+    html body.dz-page-about-clinic #clinic-hero .ac-gallery__item:not(#dz-x) {
+        aspect-ratio: 1 / 1;
+        border-radius: 16px;
+    }
+
+    html body.dz-page-about-clinic #clinic-hero .ac-gallery__item--lead:not(#dz-x) {
+        grid-column: 1 / -1;
+        grid-row: auto;
+        aspect-ratio: 4 / 3;
+        border-radius: 20px;
+    }
+
+    html body.dz-page-about-clinic #clinic-hero .ac-gallery__item figcaption:not(#dz-x) {
+        left: 8px;
+        bottom: 8px;
+        padding: 5px 10px;
+        gap: 6px;
+        font-size: 11px;
+    }
+
+    html body.dz-page-about-clinic #clinic-hero .ac-gallery__item figcaption span:not(#dz-x) {
+        font-size: 9px;
+        letter-spacing: 1.2px;
+        padding-right: 6px;
+    }
+
+    html body.dz-page-about-clinic #clinic-hero .ac-gallery__item--lead figcaption:not(#dz-x) {
+        left: 12px;
+        bottom: 12px;
+        font-size: 12.5px;
+        padding: 7px 14px;
+    }
+}
+
+/* Space & Technology: gold point numbers */
+html body.dz-page-about-clinic #clinic-space .ac-list b:not(#dz-x) {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-style: italic;
+    font-size: 18px;
+    font-weight: 400;
+    letter-spacing: 0;
+    line-height: 1;
+    color: #C4924A;
+}
+
+/* Our Commitment: numbered glass cards */
+html body.dz-page-about-clinic #clinic-commitment .ac-vows:not(#dz-x) {
+    gap: clamp(16px, 1.8vw, 24px);
+    margin-top: 12px;
+}
+
+html body.dz-page-about-clinic #clinic-commitment .ac-vow:not(#dz-x) {
+    align-items: flex-start;
+    text-align: left;
+    padding: clamp(26px, 2.4vw, 34px) clamp(22px, 2vw, 28px) clamp(24px, 2.2vw, 30px) !important;
+    border: 1px solid rgba(232, 201, 154, 0.22) !important;
+    border-radius: 22px;
+    background: linear-gradient(160deg, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0.03));
+    box-shadow: 0 24px 50px -32px rgba(0, 0, 0, 0.55);
+    transition: transform 0.45s cubic-bezier(0.25, 0.46, 0.45, 0.94), border-color 0.45s ease, background 0.45s ease;
+}
+
+html body.dz-page-about-clinic #clinic-commitment .ac-vow:hover:not(#dz-x) {
+    transform: translateY(-5px);
+    border-color: rgba(232, 201, 154, 0.5) !important;
+    background: linear-gradient(160deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.05));
+}
+
+html body.dz-page-about-clinic #clinic-commitment .ac-vow__num:not(#dz-x) {
+    display: block;
+    margin-bottom: 18px;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-style: italic;
+    font-size: 40px;
+    line-height: 1;
+    color: #E8C99A;
+    -webkit-text-fill-color: #E8C99A;
+}
+
+html body.dz-page-about-clinic #clinic-commitment .ac-vow h3:not(#dz-x) {
+    display: block;
+    min-height: 2.7em;
+    text-align: left;
+}
+
+html body.dz-page-about-clinic #clinic-commitment .ac-vow__rule:not(#dz-x) {
+    width: 36px;
+    background: #E8C99A;
+    margin: 0 0 16px;
+}
+
+html body.dz-page-about-clinic #clinic-commitment .ac-vow p:not(#dz-x) {
+    max-width: none;
+    margin: 0;
+    text-align: left;
+}
+
+@media (max-width: 991.98px) {
+    html body.dz-page-about-clinic #clinic-commitment .ac-vows:not(#dz-x) {
+        gap: 16px;
+        padding-bottom: 26px;
+    }
+}
+
+/* =====================================================================
+   ABOUT THE CLINIC: Space & Technology refresh
+   - room below the section so the photo's shadow is no longer clipped
+   - a gold arch outline offset behind the photo
+   - the four points as small cards: icon, number, text
+   - a Book a Consultation button under the points
+   ===================================================================== */
+html body.dz-page-about-clinic #clinic-space:not(#dz-x) {
+    padding-top: clamp(56px, 6vw, 84px);
+    padding-bottom: clamp(70px, 7vw, 104px);
+}
+
+html body.dz-page-about-clinic #clinic-space .ac-split:not(#dz-x) {
+    align-items: center;
+}
+
+html body.dz-page-about-clinic #clinic-space .ac-split figure:not(#dz-x) {
+    isolation: isolate;
+}
+
+html body.dz-page-about-clinic #clinic-space .ac-split figure:not(#dz-x)::before {
+    content: "";
+    position: absolute;
+    top: -18px;
+    left: 18px;
+    right: -18px;
+    bottom: 18px;
+    border: 1px solid rgba(196, 146, 74, 0.5);
+    border-radius: 280px 280px 24px 24px;
+    z-index: -1;
+    pointer-events: none;
+}
+
+html body.dz-page-about-clinic #clinic-space .ac-split figure:not(#dz-x)::after {
+    content: "";
+    position: absolute;
+    left: -8%;
+    right: -8%;
+    top: 12%;
+    bottom: -6%;
+    background: radial-gradient(closest-side, rgba(196, 146, 74, 0.16), transparent);
+    z-index: -2;
+    pointer-events: none;
+}
+
+html body.dz-page-about-clinic #clinic-space .ac-split figure img:not(#dz-x) {
+    position: relative;
+}
+
+html body.dz-page-about-clinic #clinic-space .ac-split figure figcaption:not(#dz-x) {
+    z-index: 2;
+}
+
+/* the four points as cards */
+html body.dz-page-about-clinic #clinic-space .ac-list:not(#dz-x) {
+    gap: 14px;
+    margin-top: 30px;
+}
+
+html body.dz-page-about-clinic #clinic-space .ac-list li:not(#dz-x) {
+    display: grid;
+    grid-template-columns: 46px minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    column-gap: 16px;
+    row-gap: 4px;
+    align-items: start;
+    text-align: left;
+    padding: 20px 20px 20px 18px;
+    border: 1px solid rgba(196, 146, 74, 0.22);
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.62);
+    box-shadow: 0 14px 34px -26px rgba(43, 26, 18, 0.35);
+    transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94), border-color 0.4s ease, box-shadow 0.4s ease;
+}
+
+html body.dz-page-about-clinic #clinic-space .ac-list li:hover:not(#dz-x) {
+    transform: translateY(-3px);
+    border-color: rgba(196, 146, 74, 0.45);
+    box-shadow: 0 20px 40px -24px rgba(43, 26, 18, 0.35);
+}
+
+html body.dz-page-about-clinic #clinic-space .ac-list__icon:not(#dz-x) {
+    grid-row: 1 / 3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: linear-gradient(145deg, #F7ECDF, #EEDCC6);
+    border: 1px solid rgba(196, 146, 74, 0.3);
+    color: #8B4513;
+}
+
+html body.dz-page-about-clinic #clinic-space .ac-list__icon svg:not(#dz-x) {
+    width: 22px;
+    height: 22px;
+}
+
+html body.dz-page-about-clinic #clinic-space .ac-list b:not(#dz-x) {
+    grid-column: 2;
+    font-size: 15px;
+}
+
+html body.dz-page-about-clinic #clinic-space .ac-list span:not(.ac-list__icon):not(#dz-x) {
+    grid-column: 2;
+    font-size: 14.5px;
+    line-height: 1.6;
+    color: #3A2A20;
+}
+
+html body.dz-page-about-clinic #clinic-space .ac-space-cta:not(#dz-x) {
+    margin-top: 30px;
+}
+
+@media (max-width: 991.98px) {
+    html body.dz-page-about-clinic #clinic-space:not(#dz-x) {
+        padding-top: 50px;
+        padding-bottom: 60px;
+    }
+
+    html body.dz-page-about-clinic #clinic-space .ac-list li:not(#dz-x) {
+        align-items: start;
+    }
+
+    html body.dz-page-about-clinic #clinic-space .ac-split figure:not(#dz-x)::before {
+        top: -12px;
+        left: 12px;
+        right: -12px;
+        bottom: 12px;
+    }
+
+    html body.dz-page-about-clinic #clinic-space .ac-split figure:not(#dz-x) {
+        max-width: 420px;
+        padding-right: 12px;
+    }
+}
+
+/* =====================================================================
+   ABOUT THE CLINIC: Our Commitment cards, second pass
+   - gold icon medallion top-left, the number as a large faint watermark
+   - title, short gold rule and text sit together (no empty gap)
+   - gold hairline across the top of each card, brighter on hover
+   ===================================================================== */
+html body.dz-page-about-clinic #clinic-commitment .ac-vows:not(#dz-x) {
+    margin-top: 28px;
+}
+
+html body.dz-page-about-clinic #clinic-commitment .ac-vow:not(#dz-x) {
+    position: relative;
+    overflow: hidden;
+    padding: 30px 28px 32px !important;
+    border-radius: 24px;
+    border: 1px solid rgba(232, 201, 154, 0.2) !important;
+    background:
+        radial-gradient(120% 70% at 100% 0%, rgba(232, 201, 154, 0.12), transparent 60%),
+        linear-gradient(165deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.02));
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 30px 60px -36px rgba(0, 0, 0, 0.6);
+}
+
+html body.dz-page-about-clinic #clinic-commitment .ac-vow:not(#dz-x)::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 28px;
+    right: 28px;
+    height: 2px;
+    border-radius: 0 0 2px 2px;
+    background: linear-gradient(90deg, transparent, rgba(232, 201, 154, 0.55), transparent);
+    opacity: 0.5;
+    transition: opacity 0.45s ease, left 0.45s ease, right 0.45s ease;
+}
+
+html body.dz-page-about-clinic #clinic-commitment .ac-vow:hover:not(#dz-x)::before {
+    opacity: 1;
+    left: 0;
+    right: 0;
+}
+
+html body.dz-page-about-clinic #clinic-commitment .ac-vow__top:not(#dz-x) {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    width: 100%;
+    margin-bottom: 26px;
+}
+
+html body.dz-page-about-clinic #clinic-commitment .ac-vow__badge:not(#dz-x) {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    color: #F3DDB8;
+    background: rgba(232, 201, 154, 0.1);
+    border: 1px solid rgba(232, 201, 154, 0.4);
+    box-shadow: 0 0 0 6px rgba(232, 201, 154, 0.05);
+    transition: background 0.45s ease, border-color 0.45s ease;
+}
+
+html body.dz-page-about-clinic #clinic-commitment .ac-vow:hover .ac-vow__badge:not(#dz-x) {
+    background: rgba(232, 201, 154, 0.18);
+    border-color: rgba(232, 201, 154, 0.7);
+}
+
+html body.dz-page-about-clinic #clinic-commitment .ac-vow__badge svg:not(#dz-x) {
+    width: 29px;
+    height: 29px;
+    stroke-width: 1.7;
+}
+
+html body.dz-page-about-clinic #clinic-commitment .ac-vow__num:not(#dz-x) {
+    margin: -8px -4px 0 0;
+    font-size: 64px;
+    line-height: 1;
+    color: rgba(232, 201, 154, 0.22);
+    -webkit-text-fill-color: rgba(232, 201, 154, 0.22);
+}
+
+html body.dz-page-about-clinic #clinic-commitment .ac-vow h3:not(#dz-x) {
+    min-height: 0;
+    margin: 0 0 14px;
+    font-size: 21px;
+}
+
+html body.dz-page-about-clinic #clinic-commitment .ac-vow__rule:not(#dz-x) {
+    width: 40px;
+    margin: 0 0 16px;
+    background: linear-gradient(90deg, #E8C99A, rgba(232, 201, 154, 0));
+}
+
+html body.dz-page-about-clinic #clinic-commitment .ac-vow p:not(#dz-x) {
+    font-size: 14.5px !important;
+    line-height: 1.75 !important;
+}
+
+@media (max-width: 991.98px) {
+    html body.dz-page-about-clinic #clinic-commitment .ac-vow:not(#dz-x) {
+        padding: 26px 24px 28px !important;
+    }
+
+    html body.dz-page-about-clinic #clinic-commitment .ac-vow h3:not(#dz-x) {
+        min-height: 0;
+        font-size: 20px;
+    }
+
+    html body.dz-page-about-clinic #clinic-commitment .ac-vow__num:not(#dz-x) {
+        font-size: 56px;
+    }
+}
+
+/* Our Commitment: keep the rules level when titles wrap to two lines
+   (four columns between 992px and 1399px), and leave room under the
+   swipe row on phones so the card shadows are not cut off */
+@media (min-width: 992px) and (max-width: 1399.98px) {
+    html body.dz-page-about-clinic #clinic-commitment .ac-vow h3:not(#dz-x) {
+        min-height: 2.7em;
+    }
+}
+
+@media (max-width: 767.98px) {
+    html body.dz-page-about-clinic #clinic-commitment:not(#dz-x) {
+        padding-bottom: 44px;
+    }
+}

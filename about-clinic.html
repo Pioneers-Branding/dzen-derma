@@ -67,7 +67,7 @@
 
     <!-- Base variable sheet, shared styles -->
     <link rel="stylesheet" href="main.css" />
-    <link rel="stylesheet" href="styles.css?v=14.2" />
+    <link rel="stylesheet" href="styles.css?v=14.5" />
 
     <!-- Tailwind CSS (without preflight resets) -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -149,50 +149,35 @@
                     </p>
                 </div>
 
-                <!-- Hero imagery slider with luxury controls -->
-                <div class="ac-hero-media" id="clinicSlider" role="region" aria-roledescription="carousel"
-                    aria-label="Clinic imagery">
-
-                    <!-- Prev button -->
-                    <button type="button" class="ac-hero-nav ac-hero-nav--prev" data-slider-prev
-                        aria-label="Previous image">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                            stroke-linecap="round" stroke-linejoin="round">
-                            <polyline points="15 18 9 12 15 6"></polyline>
-                        </svg>
-                    </button>
-
-                    <!-- Slider track -->
-                    <div class="ac-hero-track" data-slider-track>
-                        <figure class="ac-hero-slide">
-                            <img src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?q=80&w=1800&auto=format&fit=crop"
-                                alt="The D'Zen Derma reception" loading="eager" />
-                        </figure>
-                        <figure class="ac-hero-slide">
-                            <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?q=80&w=1800&auto=format&fit=crop"
-                                alt="The calm waiting lounge at D'Zen Derma" loading="eager" />
-                        </figure>
-                        <figure class="ac-hero-slide">
-                            <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?q=80&w=1800&auto=format&fit=crop"
-                                alt="A private treatment suite at D'Zen Derma" loading="eager" />
-                        </figure>
-                        <figure class="ac-hero-slide">
-                            <img src="https://images.unsplash.com/photo-1552693673-1bf958298935?q=80&w=1800&auto=format&fit=crop"
-                                alt="A treatment in progress at D'Zen Derma" loading="eager" />
-                        </figure>
-                    </div>
-
-                    <!-- Next button -->
-                    <button type="button" class="ac-hero-nav ac-hero-nav--next" data-slider-next
-                        aria-label="Next image">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                            stroke-linecap="round" stroke-linejoin="round">
-                            <polyline points="9 18 15 12 9 6"></polyline>
-                        </svg>
-                    </button>
+                <!-- Gallery: the clinics' own rooms (Gurgaon and Delhi) -->
+                <div class="ac-gallery" aria-label="Inside D'Zen Derma">
+                    <figure class="ac-gallery__item ac-gallery__item--lead">
+                        <img src="images/about-clinic/gurgaon-lounge.jpg"
+                            alt="The reception lounge at D'Zen Derma, Golf Course Road, Gurgaon" loading="eager" />
+                        <figcaption><span>Gurgaon</span>Reception lounge</figcaption>
+                    </figure>
+                    <figure class="ac-gallery__item">
+                        <img src="images/about-clinic/delhi-greenwall.jpg"
+                            alt="The garden atrium with a living green wall at D'Zen Derma, Lajpat Nagar, Delhi"
+                            loading="eager" />
+                        <figcaption><span>Delhi</span>Garden atrium</figcaption>
+                    </figure>
+                    <figure class="ac-gallery__item">
+                        <img src="images/about-clinic/gurgaon-consult.jpg"
+                            alt="A private consultation room at D'Zen Derma, Gurgaon" loading="eager" />
+                        <figcaption><span>Gurgaon</span>Consultation room</figcaption>
+                    </figure>
+                    <figure class="ac-gallery__item">
+                        <img src="images/about-clinic/delhi-lounge.jpg"
+                            alt="The reception and lounge at D'Zen Derma, Lajpat Nagar, Delhi" loading="eager" />
+                        <figcaption><span>Delhi</span>Reception</figcaption>
+                    </figure>
+                    <figure class="ac-gallery__item">
+                        <img src="images/about-clinic/gurgaon-treatment.jpg"
+                            alt="A treatment suite prepared for a procedure at D'Zen Derma, Gurgaon" loading="eager" />
+                        <figcaption><span>Gurgaon</span>Treatment suite</figcaption>
+                    </figure>
                 </div>
-
-                <div class="ac-hero-dots" role="tablist" aria-label="Choose image" data-slider-dots></div>
                 <div class="ac-hero-strip">D'Zen Derma &middot; Delhi &amp; Gurgaon</div>
 
             </div>
@@ -232,16 +217,21 @@
                         </p>
 
                         <ul class="ac-list">
-                            <li><span>Medical-grade laser and light platforms for resurfacing, toning and hair
+                            <li><span class="ac-list__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.5"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg></span><b>01</b><span>Medical-grade laser and light platforms for resurfacing, toning and hair
                                     reduction</span></li>
-                            <li><span>Regenerative and injectable suite — bio-remodelling, collagen
+                            <li><span class="ac-list__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2.5l3.5 3.5M16.2 4.3l3.5 3.5M19.4 6.1L9.6 15.9 6.1 12.4l9.8-9.8M6.1 12.4l-1.8 1.8 3.5 3.5 1.8-1.8M5.2 16.9L2.5 21.5"/><path d="M11.4 10.6l1.6 1.6M13.6 8.4l1.6 1.6"/></svg></span><b>02</b><span>Regenerative and injectable suite — bio-remodelling, collagen
                                     stimulation,
                                     PRP and GFC</span></li>
-                            <li><span>Diagnostic skin analysis and imaging, so progress is measured rather than
+                            <li><span class="ac-list__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8V5a2 2 0 0 1 2-2h3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3"/><circle cx="12" cy="12" r="4"/><path d="M12 10v2l1.3 1.3"/></svg></span><b>03</b><span>Diagnostic skin analysis and imaging, so progress is measured rather than
                                     guessed</span></li>
-                            <li><span>Dedicated sterile procedure rooms with single-use consumables
+                            <li><span class="ac-list__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8l7.5 3v5.6c0 4.7-3.2 8.3-7.5 9.8-4.3-1.5-7.5-5.1-7.5-9.8V5.8z"/><path d="M8.8 12.2l2.2 2.2 4.3-4.4"/></svg></span><b>04</b><span>Dedicated sterile procedure rooms with single-use consumables
                                     throughout</span></li>
                         </ul>
+
+                        <a href="contact" class="dz-cta ac-space-cta">
+                            <span>Book a Consultation</span>
+                            <img src="nemonic1.png" class="btn-icon" alt="" aria-hidden="true" />
+                        </a>
                     </div>
                 </div>
             </div>
@@ -282,6 +272,7 @@
 
                     <!-- Vow 1 -->
                     <article class="ac-vow">
+                        <div class="ac-vow__top"><span class="ac-vow__badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8l7.5 3v5.6c0 4.7-3.2 8.3-7.5 9.8-4.3-1.5-7.5-5.1-7.5-9.8V5.8z"/><path d="M12 8.5v6M9 11.5h6"/></svg></span><span class="ac-vow__num" aria-hidden="true">01</span></div>
                         <h3>Sterility, Without Exception</h3>
                         <div class="ac-vow__rule"></div>
                         <p>Every procedure room is sealed and prepared from scratch, with single-use consumables opened
@@ -291,6 +282,7 @@
 
                     <!-- Vow 2 -->
                     <article class="ac-vow">
+                        <div class="ac-vow__top"><span class="ac-vow__badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3H5a1 1 0 0 0-1 1v5a5 5 0 0 0 10 0V4a1 1 0 0 0-1-1h-1"/><path d="M9 14v1.5a5.5 5.5 0 0 0 11 0V13"/><circle cx="20" cy="11" r="2"/></svg></span><span class="ac-vow__num" aria-hidden="true">02</span></div>
                         <h3>Doctor-Led, Start to Finish</h3>
                         <div class="ac-vow__rule"></div>
                         <p>A qualified doctor assesses your skin, explains your options and designs your protocol. The
@@ -300,6 +292,7 @@
 
                     <!-- Vow 3 -->
                     <article class="ac-vow">
+                        <div class="ac-vow__top"><span class="ac-vow__badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 10.5h7M8.5 13.5h4.5"/></svg></span><span class="ac-vow__num" aria-hidden="true">03</span></div>
                         <h3>Honest Counsel</h3>
                         <div class="ac-vow__rule"></div>
                         <p>We explain what each treatment can and cannot achieve, along with its costs, downtime and
@@ -309,6 +302,7 @@
 
                     <!-- Vow 4 -->
                     <article class="ac-vow">
+                        <div class="ac-vow__top"><span class="ac-vow__badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10.5" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/><path d="M12 14.5v2.5"/></svg></span><span class="ac-vow__num" aria-hidden="true">04</span></div>
                         <h3>Discretion by Default</h3>
                         <div class="ac-vow__rule"></div>
                         <p>Private entry and exit routes, no shared waiting during procedures and appointments that
@@ -319,150 +313,6 @@
             </div>
         </section>
 
-        <!-- ═══════════════════════════════════════════════════════════
-             4. DELHI + GURGAON LOCATION CARDS
-             ═══════════════════════════════════════════════════════════ -->
-        <section class="clinic-locations-section" id="locations" aria-labelledby="locations-heading">
-            <div class="container">
-                <div class="text-center max-w-3xl mx-auto mb-4 mb-lg-4">
-                    <span class="section-subtitle">TWO LOCATIONS</span>
-                    <div class="nemonic-separator mt-2 mb-3">
-                        <div class="nemonic-line"></div>
-                        <img src="logo-header.png" alt="nemonic" class="nemonic-icon" />
-                        <div class="nemonic-line"></div>
-                    </div>
-                    <h2 id="locations-heading" class="section-title">
-                        Two Sanctuaries, One <span class="scribble">Standard</span>
-                    </h2>
-                    <p class="mx-auto"
-                        style="max-width: 720px; color: var(--ac-body, #5C4A3A); font-size: 1.02rem; line-height: 1.75;">
-                        Visit our aesthetic sanctuaries in South Delhi and Gurgaon. Experience personalized
-                        protocol consultation, advanced regenerative technologies, and serene luxury.
-                    </p>
-                </div>
-
-                <!-- Tab Pills for Mobile View -->
-                <div class="clinic-tabs" role="tablist" aria-label="Select Clinic Location">
-                    <div class="clinic-tabs__pill">
-                        <button class="clinic-tab active" role="tab" aria-selected="true" data-clinic="0">
-                            <img class="clinic-tab__img"
-                                src="https://images.unsplash.com/photo-1587351021759-3e566b6af7cc?q=80&amp;w=200&amp;auto=format&amp;fit=crop"
-                                alt="Delhi Clinic" />
-                            <span class="clinic-tab__info">
-                                <span class="clinic-tab__name">New Delhi</span>
-                                <span class="clinic-tab__role">Lajpat Nagar 4</span>
-                            </span>
-                        </button>
-                        <button class="clinic-tab" role="tab" aria-selected="false" data-clinic="1">
-                            <img class="clinic-tab__img"
-                                src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?q=80&amp;w=200&amp;auto=format&amp;fit=crop"
-                                alt="Gurgaon Clinic" />
-                            <span class="clinic-tab__info">
-                                <span class="clinic-tab__name">Gurgaon</span>
-                                <span class="clinic-tab__role">Golf Course Rd</span>
-                            </span>
-                        </button>
-                    </div>
-                </div>
-
-                <div class="row g-4 justify-content-center clinic-locations-grid">
-                    <!-- Delhi Clinic Card -->
-                    <div class="col-lg-6 col-md-6 clinic-loc-col active" data-clinic-index="0">
-                        <article class="clinic-loc-card">
-                            <div class="clinic-loc-card__media">
-                                <img src="https://images.unsplash.com/photo-1587351021759-3e566b6af7cc?q=80&w=800&auto=format&fit=crop"
-                                    alt="D'Zen Derma Clinic, Lajpat Nagar 4, New Delhi" class="clinic-loc-card__img"
-                                    loading="eager" />
-
-                            </div>
-                            <div class="clinic-loc-card__body">
-                                <span class="clinic-loc-card__eyebrow">NEW DELHI</span>
-                                <h3 class="clinic-loc-card__title">D'Zen Derma, Lajpat Nagar</h3>
-                                <ul class="clinic-loc-card__info">
-                                    <li>
-                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
-                                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
-                                            <circle cx="12" cy="10" r="3" />
-                                        </svg>
-                                        <span>18A, Ring Rd, Near Havells, Lajpat Nagar 4, New Delhi</span>
-                                    </li>
-                                    <li>
-                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
-                                                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z" />
-                                        </svg>
-                                        <a href="tel:+919773771610">+91-9773771610</a>
-                                    </li>
-                                    <li>
-                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
-                                                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                            <rect x="2" y="4" width="20" height="16" rx="2" />
-                                            <path d="m22 7-10 6L2 7" />
-                                        </svg>
-                                        <a href="mailto:care@dzenderma.com">care@dzenderma.com</a>
-                                    </li>
-                                </ul>
-                                <div class="clinic-loc-card__actions mt-auto">
-                                    <a href="https://www.google.com/maps/place/D'Zen+Derma+by+Dr.+Aarushi+Passi:+Cosmetic+%26+Integrative+Skin+Clinic+in+Lajpat+Nagar,+Delhi/@28.5607867,77.2357829,728m/data=!3m2!1e3!4b1!4m6!3m5!1s0x390ce3e6ec57fafb:0xdad55619fcec33ab!8m2!3d28.5607867!4d77.2383578!16s%2Fg%2F11vxtv92jj?entry=ttu&amp;g_ep=EgoyMDI2MTEwOC4wIKXMDSoASAFQAw%3D%3D"
-                                        target="_blank" rel="noopener" class="dz-cta w-100">
-                                        <span>Get Directions</span>
-                                        <img src="nemonic1.png" class="btn-icon" alt="icon" />
-                                    </a>
-                                </div>
-                            </div>
-                        </article>
-                    </div>
-
-                    <!-- Gurgaon Clinic Card -->
-                    <div class="col-lg-6 col-md-6 clinic-loc-col" data-clinic-index="1">
-                        <article class="clinic-loc-card">
-                            <div class="clinic-loc-card__media">
-                                <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?q=80&w=800&auto=format&fit=crop"
-                                    alt="D'Zen Derma Clinic, Golf Course Road, Gurgaon" class="clinic-loc-card__img"
-                                    loading="eager" />
-                            </div>
-                            <div class="clinic-loc-card__body">
-                                <span class="clinic-loc-card__eyebrow">GURUGRAM</span>
-                                <h3 class="clinic-loc-card__title">D'Zen Derma, Golf Course Road</h3>
-                                <ul class="clinic-loc-card__info">
-                                    <li>
-                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
-                                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
-                                            <circle cx="12" cy="10" r="3" />
-                                        </svg>
-                                        <span>Golf Course Road, Near DLF Phase 1, Sector 28, Gurugram, Haryana</span>
-                                    </li>
-                                    <li>
-                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
-                                                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z" />
-                                        </svg>
-                                        <a href="tel:+919773771610">+91-9773771610</a>
-                                    </li>
-                                    <li>
-                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
-                                                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                            <rect x="2" y="4" width="20" height="16" rx="2" />
-                                            <path d="m22 7-10 6L2 7" />
-                                        </svg>
-                                        <a href="mailto:care@dzenderma.com">care@dzenderma.com</a>
-                                    </li>
-                                </ul>
-                                <div class="clinic-loc-card__actions mt-auto">
-                                    <a href="https://www.google.com/maps/place/D'Zen+Derma+by+Dr.+Aarushi+Passi:+Cosmetic+%26+Integrative+Skin+Clinic+in+Gurgaon/@28.4719351,77.0908131,729m/data=!3m2!1e3!4b1!4m6!3m5!1s0x390d1960b0f6defd:0x3b2b5d165c87cb08!8m2!3d28.4719304!4d77.093388!16s%2Fg%2F11ll_3fb86?entry=ttu&amp;g_ep=EgoyMDI2MTEwOC4wIKXMDSoASAFQAw%3D%3D"
-                                        target="_blank" rel="noopener" class="dz-cta w-100">
-                                        <span>Get Directions</span>
-                                        <img src="nemonic1.png" class="btn-icon" alt="icon" />
-                                    </a>
-                                </div>
-                            </div>
-                        </article>
-                    </div>
-                </div>
-            </div>
-        </section>
 
     </main>
 
@@ -472,76 +322,6 @@
     <!-- Scripts -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
     <script src="include/include.js?v=11"></script>
-
-    <!-- Clinic Imagery Slider Controller -->
-    <script>
-            (function () {
-                var root = document.getElementById('clinicSlider');
-                if (!root) return;
-
-                var track = root.querySelector('[data-slider-track]');
-                var slides = Array.prototype.slice.call(track.children);
-                var dotsBox = document.querySelector('[data-slider-dots]');
-                var count = slides.length;
-                if (count < 2) return;
-
-                var index = 0;
-                var timer = null;
-                var DELAY = 5500;
-                var calm = window.matchMedia('(prefers-reduced-motion: reduce)');
-
-                // Build indicator dots
-                dotsBox.innerHTML = '';
-                var dots = slides.map(function (_, i) {
-                    var b = document.createElement('button');
-                    b.type = 'button';
-                    b.className = 'ac-hero-dot';
-                    b.setAttribute('role', 'tab');
-                    b.setAttribute('aria-label', 'Image ' + (i + 1) + ' of ' + count);
-                    b.addEventListener('click', function () { go(i); restart(); });
-                    dotsBox.appendChild(b);
-                    return b;
-                });
-
-                function go(i) {
-                    index = (i + count) % count;
-                    track.style.transform = 'translateX(' + (-index * 100) + '%)';
-                    slides.forEach(function (s, n) { s.setAttribute('aria-hidden', n !== index); });
-                    dots.forEach(function (d, n) { d.setAttribute('aria-selected', n === index); });
-                }
-
-                function start() {
-                    if (calm.matches) return;
-                    timer = setInterval(function () { go(index + 1); }, DELAY);
-                }
-                function stop() { clearInterval(timer); timer = null; }
-                function restart() { stop(); start(); }
-
-                var prevBtn = root.querySelector('[data-slider-prev]');
-                var nextBtn = root.querySelector('[data-slider-next]');
-                if (prevBtn) prevBtn.addEventListener('click', function () { go(index - 1); restart(); });
-                if (nextBtn) nextBtn.addEventListener('click', function () { go(index + 1); restart(); });
-
-                root.addEventListener('mouseenter', stop);
-                root.addEventListener('mouseleave', start);
-                root.addEventListener('focusin', stop);
-                root.addEventListener('focusout', start);
-
-                // Touch Swipe Support
-                var x0 = null;
-                root.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; stop(); }, { passive: true });
-                root.addEventListener('touchend', function (e) {
-                    if (x0 === null) return;
-                    var dx = e.changedTouches[0].clientX - x0;
-                    if (Math.abs(dx) > 40) go(index + (dx < 0 ? 1 : -1));
-                    x0 = null;
-                    start();
-                }, { passive: true });
-
-                go(0);
-                start();
-            })();
-    </script>
 
     <!-- Global Site Scripts -->
     <script src="script.js?v=3.3"></script>
