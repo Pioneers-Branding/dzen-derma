@@ -127,15 +127,27 @@
             z-index: 60;
             padding: 14px 0;
             background: #FDF8F3;
-            /* paint the bar full-bleed so cards never show at its sides */
-            box-shadow: 0 0 0 100vmax #FDF8F3;
-            clip-path: inset(0 -100vmax);
+        }
+
+        /* Full-bleed bar background, so cards never show at its sides. Drawn on a
+           pseudo-element (not a spread box-shadow) so that, when pinned, only the
+           soft shadow shows below the bar, not an extra band of cream. */
+        .rg-page .rg-filters::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            width: 100vw;
+            transform: translateX(-50%);
+            background: #FDF8F3;
+            z-index: -1;
+            pointer-events: none;
             transition: box-shadow .25s ease;
         }
 
-        .rg-page .rg-filters.is-stuck {
-            box-shadow: 0 0 0 100vmax #FDF8F3, 0 14px 22px -18px rgba(75, 43, 32, 0.35);
-            clip-path: inset(0 -100vmax -30px);
+        .rg-page .rg-filters.is-stuck::before {
+            box-shadow: 0 14px 22px -18px rgba(75, 43, 32, 0.35);
         }
 
         @media (max-width: 992px) {

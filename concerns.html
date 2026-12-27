@@ -551,6 +551,17 @@
                 height: auto;
                 margin-bottom: 10px;
             }
+
+            /* All five area tabs fit in the bar and share it evenly (same as the
+               results gallery), instead of the shared ~29%-wide scrolling tabs */
+            #hubTabs {
+                width: 100%;
+            }
+
+            #hubTabs .concern-tab-btn {
+                flex: 1 0 auto;
+                text-align: center;
+            }
         }
 
         /* ═══════ Concern hub: arch cards in a Bootstrap grid, 4 / 3 / 1 per row ═══════ */
