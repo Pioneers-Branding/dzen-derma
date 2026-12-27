@@ -834,8 +834,9 @@
                 display: none;
             }
 
-            .fc-bucket__count {
-                flex: 0 0 auto;
+            /* No "N treatments" counts under the category headings on mobile */
+            html body .fc-bucket .fc-bucket__head .fc-bucket__count {
+                display: none !important;
             }
         }
 
