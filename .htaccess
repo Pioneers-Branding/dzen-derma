@@ -66,3 +66,5 @@
     AddType image/webp .webp
     AddType video/mp4 .mp4
 </IfModule>
+
+Redirect 301 '/index' 'https://dzenderma.com/
