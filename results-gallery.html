@@ -438,6 +438,20 @@
             object-position: center;
         }
 
+        /* Wide results: the card is only as tall as the photo */
+        .rc-card--wide {
+            align-self: flex-start;
+        }
+
+        .rc-card--wide img {
+            aspect-ratio: 1.74 / 1;
+        }
+
+        /* Extra-wide photo: keep its own shape so the sides are not cut */
+        .rc-card--natural img {
+            aspect-ratio: auto;
+        }
+
         .rc-card--soon {
             display: flex;
             flex-direction: column;
@@ -860,15 +874,15 @@
                             </div>
                         </div>
                         <div class="rc-track" aria-label="Acne Scars results">
-                            <figure class="rc-card"><img src="images/before-after/acne-scars/acne-scars-1.webp"
+                            <figure class="rc-card rc-card--wide"><img src="images/before-after/acne-scars/new/acne-scars-1.webp"
                                     alt="Acne Scars before and after result 1" loading="lazy" decoding="async"></figure>
-                            <figure class="rc-card"><img src="images/before-after/acne-scars/acne-scars-2.webp"
+                            <figure class="rc-card rc-card--wide"><img src="images/before-after/acne-scars/new/acne-scars-2.webp"
                                     alt="Acne Scars before and after result 2" loading="lazy" decoding="async"></figure>
-                            <figure class="rc-card"><img src="images/before-after/acne-scars/acne-scars-3.webp"
+                            <figure class="rc-card rc-card--wide"><img src="images/before-after/acne-scars/new/acne-scars-3.webp"
                                     alt="Acne Scars before and after result 3" loading="lazy" decoding="async"></figure>
-                            <figure class="rc-card"><img src="images/before-after/acne-scars/acne-scars-4.webp"
+                            <figure class="rc-card rc-card--wide"><img src="images/before-after/acne-scars/new/acne-scars-4.webp"
                                     alt="Acne Scars before and after result 4" loading="lazy" decoding="async"></figure>
-                            <figure class="rc-card"><img src="images/concerns/before-after/acne-scars-face.webp"
+                            <figure class="rc-card rc-card--wide"><img src="images/before-after/acne-scars/new/acne-scars-5.webp"
                                     alt="Acne Scars before and after result 5" loading="lazy" decoding="async"></figure>
                         </div>
                     </div>
@@ -883,17 +897,8 @@
                             </div>
                         </div>
                         <div class="rc-track" aria-label="Pigmentation results">
-                            <figure class="rc-card"><img src="images/before-after/pigmentation/pigmentation-1.webp"
+                            <figure class="rc-card rc-card--wide"><img src="images/before-after/pigmentation/new/pigmentation-1.webp"
                                     alt="Pigmentation before and after result 1" loading="lazy" decoding="async">
-                            </figure>
-                            <figure class="rc-card"><img src="images/before-after/pigmentation/pigmentation-2.webp"
-                                    alt="Pigmentation before and after result 2" loading="lazy" decoding="async">
-                            </figure>
-                            <figure class="rc-card"><img src="images/before-after/pigmentation/pigmentation-3.webp"
-                                    alt="Pigmentation before and after result 3" loading="lazy" decoding="async">
-                            </figure>
-                            <figure class="rc-card"><img src="images/before-after/pigmentation/pigmentation-4.webp"
-                                    alt="Pigmentation before and after result 4" loading="lazy" decoding="async">
                             </figure>
                         </div>
                     </div>
@@ -908,20 +913,11 @@
                             </div>
                         </div>
                         <div class="rc-track" aria-label="Under-Eye Darkness results">
-                            <figure class="rc-card"><img src="images/before-after/under-eye-darkness/under-eyes-1.webp"
+                            <figure class="rc-card rc-card--wide"><img src="images/before-after/under-eye-darkness/new/under-eye-darkness-1.webp"
                                     alt="Under-Eye Darkness before and after result 1" loading="lazy" decoding="async">
                             </figure>
-                            <figure class="rc-card"><img src="images/before-after/under-eye-darkness/under-eyes-2.webp"
+                            <figure class="rc-card rc-card--wide rc-card--natural"><img src="images/before-after/under-eye-darkness/new/under-eye-darkness-2.webp"
                                     alt="Under-Eye Darkness before and after result 2" loading="lazy" decoding="async">
-                            </figure>
-                            <figure class="rc-card"><img src="images/before-after/under-eye-darkness/under-eyes-3.webp"
-                                    alt="Under-Eye Darkness before and after result 3" loading="lazy" decoding="async">
-                            </figure>
-                            <figure class="rc-card"><img src="images/before-after/under-eye-darkness/under-eyes-4.webp"
-                                    alt="Under-Eye Darkness before and after result 4" loading="lazy" decoding="async">
-                            </figure>
-                            <figure class="rc-card"><img src="images/concerns/before-after/under-eyes-face.webp"
-                                    alt="Under-Eye Darkness before and after result 5" loading="lazy" decoding="async">
                             </figure>
                         </div>
                     </div>
@@ -954,23 +950,11 @@
                             </div>
                         </div>
                         <div class="rc-track" aria-label="Fine Lines & Wrinkles results">
-                            <figure class="rc-card"><img src="images/before-after/botox/botox-1.webp"
-                                    alt="Fine Lines & Wrinkles before and after result 1" loading="lazy"
-                                    decoding="async"></figure>
-                            <figure class="rc-card"><img src="images/before-after/botox/botox-2.webp"
+                            <figure class="rc-card rc-card--wide"><img src="images/before-after/fine-lines-wrinkles/new/fine-lines-wrinkles-1.webp"
+                                    alt="Fine Lines &amp; Wrinkles before and after result 1" loading="lazy" decoding="async">
+                            </figure>
+                            <figure class="rc-card rc-card--wide"><img src="images/before-after/fine-lines-wrinkles/new/fine-lines-wrinkles-2.webp"
                                     alt="Fine Lines & Wrinkles before and after result 2" loading="lazy"
-                                    decoding="async"></figure>
-                            <figure class="rc-card"><img src="images/before-after/botox/botox-3.webp"
-                                    alt="Fine Lines & Wrinkles before and after result 3" loading="lazy"
-                                    decoding="async"></figure>
-                            <figure class="rc-card"><img src="images/before-after/botox/botox-4.webp"
-                                    alt="Fine Lines & Wrinkles before and after result 4" loading="lazy"
-                                    decoding="async"></figure>
-                            <figure class="rc-card"><img src="images/before-after/botox/botox-5.webp"
-                                    alt="Fine Lines & Wrinkles before and after result 5" loading="lazy"
-                                    decoding="async"></figure>
-                            <figure class="rc-card"><img src="images/before-after/botox/botox-6.webp"
-                                    alt="Fine Lines & Wrinkles before and after result 6" loading="lazy"
                                     decoding="async"></figure>
                         </div>
                     </div>
@@ -985,24 +969,12 @@
                             </div>
                         </div>
                         <div class="rc-track" aria-label="Unwanted Hair Growth results">
-                            <figure class="rc-card"><img src="images/before-after/lhr/lhr-1.webp"
-                                    alt="Unwanted Hair Growth before and after result 1" loading="lazy"
-                                    decoding="async"></figure>
-                            <figure class="rc-card"><img src="images/before-after/lhr/lhr-2.webp"
-                                    alt="Unwanted Hair Growth before and after result 2" loading="lazy"
-                                    decoding="async"></figure>
-                            <figure class="rc-card"><img src="images/before-after/lhr/lhr-3.webp"
-                                    alt="Unwanted Hair Growth before and after result 3" loading="lazy"
-                                    decoding="async"></figure>
-                            <figure class="rc-card"><img src="images/before-after/lhr/lhr-4.webp"
-                                    alt="Unwanted Hair Growth before and after result 4" loading="lazy"
-                                    decoding="async"></figure>
-                            <figure class="rc-card"><img src="images/before-after/lhr/lhr-5.webp"
-                                    alt="Unwanted Hair Growth before and after result 5" loading="lazy"
-                                    decoding="async"></figure>
-                            <figure class="rc-card"><img src="images/before-after/lhr/lhr-6.webp"
-                                    alt="Unwanted Hair Growth before and after result 6" loading="lazy"
-                                    decoding="async"></figure>
+                            <div class="rc-card rc-card--soon">
+                                <span class="rc-soon__eyebrow">Results coming soon</span>
+                                <p class="rc-soon__text">Ask our doctors about real outcomes for Unwanted Hair Growth.
+                                </p>
+                                <a href="contact" class="rc-soon__cta">Book a Consultation</a>
+                            </div>
                         </div>
                     </div>
 
@@ -1016,8 +988,14 @@
                             </div>
                         </div>
                         <div class="rc-track" aria-label="Lip Enhancement results">
-                            <figure class="rc-card"><img src="images/concerns/before-after/lip-enchancement-face.webp"
+                            <figure class="rc-card rc-card--wide"><img src="images/before-after/lip-augementatioin/new/lip-augmentation-1.webp"
                                     alt="Lip Enhancement before and after result 1" loading="lazy" decoding="async">
+                            </figure>
+                            <figure class="rc-card rc-card--wide"><img src="images/before-after/lip-augementatioin/new/lip-augmentation-2.webp"
+                                    alt="Lip Enhancement before and after result 2" loading="lazy" decoding="async">
+                            </figure>
+                            <figure class="rc-card rc-card--wide"><img src="images/before-after/lip-augementatioin/new/lip-augmentation-3.webp"
+                                    alt="Lip Enhancement before and after result 3" loading="lazy" decoding="async">
                             </figure>
                         </div>
                     </div>
@@ -1141,7 +1119,7 @@
                             </div>
                         </div>
                         <div class="rc-track" aria-label="Undefined Jawline results">
-                            <figure class="rc-card"><img src="images/concerns/before-after/jaw-definition-face.webp"
+                            <figure class="rc-card rc-card--wide"><img src="images/before-after/undefine-jawlines/new/undefine-jawlines-1.webp"
                                     alt="Undefined Jawline before and after result 1" loading="lazy" decoding="async">
                             </figure>
                         </div>
@@ -1175,7 +1153,7 @@
                             </div>
                         </div>
                         <div class="rc-track" aria-label="Laugh Lines (Nasolabial Folds) results">
-                            <figure class="rc-card"><img src="images/concerns/before-after/laughline-face.webp"
+                            <figure class="rc-card rc-card--wide"><img src="images/before-after/laughline-correction/new/laughline-correction-1.webp"
                                     alt="Laugh Lines before and after result 1" loading="lazy" decoding="async">
                             </figure>
                         </div>
@@ -1393,12 +1371,9 @@
                             </div>
                         </div>
                         <div class="rc-track" aria-label="Neck Lines & Bands results">
-                            <div class="rc-card rc-card--soon">
-                                <span class="rc-soon__eyebrow">Results coming soon</span>
-                                <p class="rc-soon__text">Ask our doctors about real outcomes for Neck Lines &amp; Bands.
-                                </p>
-                                <a href="contact" class="rc-soon__cta">Book a Consultation</a>
-                            </div>
+                            <figure class="rc-card rc-card--wide"><img src="images/before-after/neck-lines-bands/new/neck-lines-bands-1.webp"
+                                    alt="Neck Lines &amp; Bands before and after result 1" loading="lazy" decoding="async">
+                            </figure>
                         </div>
                     </div>
 
@@ -1487,15 +1462,12 @@
                             </div>
                         </div>
                         <div class="rc-track" aria-label="Hair Fall & Thinning results">
-                            <figure class="rc-card"><img src="images/concerns/before-after/hair-1.webp"
-                                    alt="Hair Fall & Thinning before and after result 1" loading="lazy"
-                                    decoding="async"></figure>
-                            <figure class="rc-card"><img src="images/concerns/before-after/hair-2.webp"
-                                    alt="Hair Fall & Thinning before and after result 2" loading="lazy"
-                                    decoding="async"></figure>
-                            <figure class="rc-card"><img src="images/concerns/before-after/hair-3.webp"
-                                    alt="Hair Fall & Thinning before and after result 3" loading="lazy"
-                                    decoding="async"></figure>
+                            <div class="rc-card rc-card--soon">
+                                <span class="rc-soon__eyebrow">Results coming soon</span>
+                                <p class="rc-soon__text">Ask our doctors about real outcomes for Hair Fall &amp; Thinning.
+                                </p>
+                                <a href="contact" class="rc-soon__cta">Book a Consultation</a>
+                            </div>
                         </div>
                     </div>
 
@@ -1528,9 +1500,12 @@
                             </div>
                         </div>
                         <div class="rc-track" aria-label="Alopecia (Areata & Androgenetic) results">
-                            <figure class="rc-card"><img src="images/concerns/before-after/alopecia-hair.webp"
-                                    alt="Alopecia (Areata & Androgenetic) before and after result 1" loading="lazy"
-                                    decoding="async"></figure>
+                            <div class="rc-card rc-card--soon">
+                                <span class="rc-soon__eyebrow">Results coming soon</span>
+                                <p class="rc-soon__text">Ask our doctors about real outcomes for Alopecia (Areata &amp; Androgenetic).
+                                </p>
+                                <a href="contact" class="rc-soon__cta">Book a Consultation</a>
+                            </div>
                         </div>
                     </div>
 
@@ -1562,36 +1537,8 @@
                             </div>
                         </div>
                         <div class="rc-track" aria-label="Sagging Skin results">
-                            <figure class="rc-card"><img src="images/before-after/sagging-skin/sagging-skin-1.webp"
+                            <figure class="rc-card rc-card--wide"><img src="images/before-after/sagging-skin/new/sagging-skin-1.webp"
                                     alt="Sagging Skin before and after result 1" loading="lazy" decoding="async">
-                            </figure>
-                            <figure class="rc-card"><img src="images/before-after/sagging-skin/sagging-skin-2.webp"
-                                    alt="Sagging Skin before and after result 2" loading="lazy" decoding="async">
-                            </figure>
-                            <figure class="rc-card"><img src="images/before-after/sagging-skin/sagging-skin-3.webp"
-                                    alt="Sagging Skin before and after result 3" loading="lazy" decoding="async">
-                            </figure>
-                            <figure class="rc-card"><img src="images/before-after/sagging-skin/sagging-skin-4.webp"
-                                    alt="Sagging Skin before and after result 4" loading="lazy" decoding="async">
-                            </figure>
-                            <figure class="rc-card"><img src="images/before-after/sagging-skin/sagging-skin-5.webp"
-                                    alt="Sagging Skin before and after result 5" loading="lazy" decoding="async">
-                            </figure>
-                            <figure class="rc-card"><img src="images/concerns/before-after/facial-sagging-ageing.webp"
-                                    alt="Sagging Skin before and after result 6" loading="lazy" decoding="async">
-                            </figure>
-                            <figure class="rc-card"><img src="images/concerns/before-after/facelift-ageing.webp"
-                                    alt="Sagging Skin before and after result 7" loading="lazy" decoding="async">
-                            </figure>
-                            <figure class="rc-card"><img src="images/concerns/before-after/facelift1-ageing.webp"
-                                    alt="Sagging Skin before and after result 8" loading="lazy" decoding="async">
-                            </figure>
-                            <figure class="rc-card"><img src="images/concerns/before-after/facelift2-ageing.webp"
-                                    alt="Sagging Skin before and after result 9" loading="lazy" decoding="async">
-                            </figure>
-                            <figure class="rc-card"><img
-                                    src="images/concerns/before-after/face-lift-threadlift-face-and-ageing.webp"
-                                    alt="Sagging Skin before and after result 10" loading="lazy" decoding="async">
                             </figure>
                         </div>
                     </div>
