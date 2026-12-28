@@ -18,7 +18,7 @@
     </div>
 
     <!-- Center: logo -->
-    <a href="index" class="pnav__logo" aria-label="Home">
+    <a href="https://dzenderma.com/" class="pnav__logo" aria-label="Home">
         <img src="photos/logo1.png" alt="D'Zen Derma" />
     </a>
 
@@ -117,7 +117,7 @@
             <div class="footer-top">
                 <!-- Brand column -->
                 <div class="footer-brand">
-                    <a href="index" class="footer-logo" aria-label="D'Zen Derma home">
+                    <a href="https://dzenderma.com/" class="footer-logo" aria-label="D'Zen Derma home">
                         <img src="photos/logo1.png" alt="D'Zen Derma" style="display: block; height: 64px; width: auto; margin: 0 0 18px;" />
                     </a>
                     <p class="footer-tagline">
