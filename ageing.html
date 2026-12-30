@@ -460,6 +460,22 @@
             line-height: 1.5;
         }
 
+        /* Concern hub: image and heading link to the concern page */
+        .dz-treatments-page .dz-card-media-link {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+
+        .dz-treatments-page .dz-card-title-link {
+            color: inherit !important;
+            text-decoration: none !important;
+        }
+
+        .dz-treatments-page .dz-card-title-link:hover {
+            color: #8B4513 !important;
+        }
+
         /* Same as the concern pages: cards stretch to equal height, title at the top,
            buttons on one line at the bottom (styles.css?v=14.5 handles it) */
         .dz-treatments-page .dz-treatment-section .dz-carousel-track {
@@ -1361,12 +1377,12 @@
                     <div class="col-12 col-md-4 col-xl-3 d-flex">
                         <article class="dz-treatment-card" id="c-un-defined-jawline">
                             <div class="dz-card-media">
-                                <img src="images/concerns/undefine-jawline1.webp" alt="Un-defined Jawline"
-                                    class="dz-card-img" loading="lazy" />
+                                <a href="undefined-jawline" class="dz-card-media-link" tabindex="-1" aria-hidden="true"><img src="images/concerns/undefine-jawline1.webp" alt="Un-defined Jawline"
+                                    class="dz-card-img" loading="lazy" /></a>
                             </div>
                             <div class="dz-card-body">
                                 <div class="dz-card-main">
-                                    <h3 class="dz-card-title">Un-defined Jawline</h3>
+                                    <h3 class="dz-card-title"><a href="undefined-jawline" class="dz-card-title-link">Un-defined Jawline</a></h3>
                                     <p class="dz-card-text">
                                         Improve jawline definition and lower-face contours affected by age-related
                                         volume changes, tissue descent or reduced skin firmness.
@@ -1377,7 +1393,7 @@
                                         <span>Book Now</span>
                                         <img src="nemonic1.png" class="btn-icon" alt="" />
                                     </a>
-                                    <a href="#" class="dz-card-more-btn">
+                                    <a href="undefined-jawline" class="dz-card-more-btn">
                                         <span>Read More</span>
                                         <img src="nemonic1.png" class="btn-icon" alt="" />
                                     </a>
