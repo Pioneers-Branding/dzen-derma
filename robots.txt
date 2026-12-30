@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /include/
+Disallow: /includes/
+Disallow: /scratch/
+Disallow: /old-page/
+
+Sitemap: https://dzenderma.com/sitemap.xml

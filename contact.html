@@ -29,6 +29,56 @@
     <meta name="twitter:description"
         content="Contact D'Zen Derma to book your skin consultation and explore personalized dermatology, skincare, and aesthetic services in Gurgaon and Delhi." />
     <meta name="twitter:image" content="https://dzenderma.com/logo-header.png" />
+    <!-- Schema Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "ContactPage",
+          "@id": "https://dzenderma.com/contact#webpage",
+          "url": "https://dzenderma.com/contact",
+          "name": "Contact Us | D'Zen Derma",
+          "description": "Contact D'Zen Derma to book your skin consultation and explore personalized dermatology, skincare, and aesthetic services in Gurgaon and Delhi.",
+          "mainEntity": { "@id": "https://dzenderma.com/#clinic" }
+        },
+        {
+          "@type": "MedicalClinic",
+          "@id": "https://dzenderma.com/#clinic",
+          "name": "D'Zen Derma",
+          "url": "https://dzenderma.com/",
+          "telephone": "+91-9773771610",
+          "medicalSpecialty": ["Dermatology", "Aesthetic Medicine"],
+          "address": [
+            {
+              "@type": "PostalAddress",
+              "streetAddress": "18A, Ring Rd, Near Havells, Vikram Vihar, Lajpat Nagar 4",
+              "addressLocality": "New Delhi",
+              "addressRegion": "Delhi",
+              "postalCode": "110024",
+              "addressCountry": "IN"
+            },
+            {
+              "@type": "PostalAddress",
+              "streetAddress": "Golf Course Road, Near DLF Phase 1, Sector 28",
+              "addressLocality": "Gurugram",
+              "addressRegion": "Haryana",
+              "postalCode": "122002",
+              "addressCountry": "IN"
+            }
+          ]
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://dzenderma.com/" },
+            { "@type": "ListItem", "position": 2, "name": "Contact Us", "item": "https://dzenderma.com/contact" }
+          ]
+        }
+      ]
+    }
+    </script>
+
 
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
